@@ -98,6 +98,7 @@ MAUI projesi `api/KelimeOyunu/` altında duruyor ve en son, Flutter tarafı pari
 ### Aşama 10 — MAUI kaldırma
 - **Amaç:** `api/KelimeOyunu/` altındaki MAUI projesi (`Views/`, `ViewModels/`, `Controls/`, `Platforms/`, `Resources/Styles/`, `Metinler/`, `Infrastructure/`) silinir. Sln'den çıkarılır.
 - **Yapan:** backend-developer (dosya ve sln düzeni).
+- **CLAUDE.md:** Proje kökündeki CLAUDE.md bu aşamada, MAUI kaldırılırken Flutter'a göre yeniden yazılır; o zamana kadar değiştirilmez. Kapsam için aşağıdaki "CLAUDE.md'de değişmesi gerekenler" bölümüne bakılır.
 - **Bitti kriteri:** Aşama 9 bitti. `maui-v1` etiketi yedek olarak duruyor. `api/` ve `app/` derleniyor.
 - **Risk:** Geri alma için yalnızca `maui-v1` etiketi var. Kaldırma ayrı commit olur.
 

@@ -16,12 +16,12 @@ Kullanılabilir yükseklik ~730 dp (durum çubuğu ve gezinme çubuğu hariç). 
 
 | # | Bölüm | Yükseklik | Kontroller ve içerik |
 |---|-------|-----------|----------------------|
-| 1 | Skor satırı | 48 | `Grid` 3 eşit `Star` sütun: "Puan 12", "Hamle 7/10", "Kök 2/3" (`ToplamSkor`, `KalanHamle`, `KokIlerlemesi`). Sütunlar ortalı, 16 sp Medium, arka plan `Surface` renginde `Border` (RoundRectangle 12). Hamle 3 ve altına inince metin `Warn` renginde. |
+| 1 | Skor satırı | 48 | `Grid` 3 eşit `Star` sütun: "Puan 12", "Kalan 7", "Kök 2/3" (`ToplamSkor`, `KalanHamle`, `KokIlerlemesi`). "Kalan N" kalan hamle sayısıdır (10 hamlelik turda N/10 yazılmaz). Sütunlar ortalı, 16 sp, `Metin` rengi, arka plan `Surface` renginde `Border` (RoundRectangle 12). Kalan 3 ve altına inince metin `Warn` renginde. |
 | 2 | Kök kutusu | 72 | `Border` (RoundRectangle 16), `Primary` dolgu, ortada `Label` `Kok` 32 sp Bold beyaz. Tüm genişlik. Kökün tek büyük yazıldığı yer. |
 | 3 | Bu kökün kelimeleri | Auto, ~3 x 44 = 132 | `VerticalStackLayout` (Spacing 4). Önce `BulunanKelimeler`, sonra `KalanKelimeYerTutuculari`. Satır = ek kutuları + yanında "(N ekli)" ya da bulundu metni. Bu bölümde satırdaki kök kutusu gizlenir (kök bölüm 2'de görünüyor); ek kutuları soldan başlar. |
-| 4 | Mesaj | 24 (sabit) | Tek `Label`, `Mesaj`, 14 sp, `MaxLines=1`, `TailTruncation`. Boşken de yer ayırır ki alt kısım zıplamasın. |
+| 4 | Mesaj | 24 (sabit) | Tek `Label`, `Mesaj`, 14 sp, `MaxLines=1`, `TailTruncation`. Renk sonuca göre: geçerli kelime yeşil (`Bulundu`), geçersiz ve zaten bulundu kırmızı (`Warn`); varsayılan `Metin`. Boşken de yer ayırır ki alt kısım zıplamasın. |
 | 5 | Önizleme (seçilen kartlar) | 56 | `HorizontalStackLayout` Spacing 8, 3 sabit yuva (`Border` 56 x 48) ve sağda "2/3" sayacı (12 sp). Dolu yuva seçilen kartı gösterir, boş yuva kesik gri çerçeve. Kök tekrar yazılmaz. 3 yuva sınırı görünür kılar. |
-| 6 | Ek kartları | Auto, 2 x 52 + 8 = 112 | `Grid` 4 sütun `Star`, 2 satır `Auto`, Spacing 8. Her kart `Button` (HeightRequest 52, CornerRadius 12, 18 sp SemiBold). `BindableLayout` ile `Kartlar`. 3 kart seçilince tüm kartlar pasif (`KartEklenebilirMi` false). |
+| 6 | Ek kartları | Auto, 2 x 52 + 8 = 112 | `Grid` 4 sütun `Star`, 2 satır `Auto`, Spacing 8. Her kart `Button` (HeightRequest 52, CornerRadius 12, 18 sp SemiBold; `FontFamily` OpenSansSemibold). `BindableLayout` ile `Kartlar`. 3 kart seçilince tüm kartlar pasif (`KartEklenebilirMi` false). |
 | 7 | Gönder / Temizle | 52 | `Grid` 2 sütun (Star 2 ve Star 1), Spacing 12. Gönder: `Primary` dolgu, Temizle: kenarlıklı ikincil. HeightRequest 52. Alt yarıda, başparmak erişiminde. |
 | 8 | Bu turda bulunanlar | 96 (sabit, sınırlı) | Başlık `Label` 12 sp + `ScrollView` HeightRequest 80, içinde `OncekiKoklerinKelimeleri`. Başlangıçta açık; başlığa dokunarak daraltılır. Bu satırlarda kök kutusu görünür (farklı kökler). Liste boşsa bölüm gizlenir. |
 | 9 | Tur sonu paneli | Üst katman | `TurBitti` iken tüm oyun alanının üzerine `Border` panel: "Tur bitti!" 22 sp Bold, tur skoru, en yüksek skor, "Yeni oyun" `Button` 52 dp. Oyun alanı pasif. |
@@ -34,13 +34,13 @@ Dikey bütçe: 24 (üst) + 48 + 72 + 132 + 24 + 56 + 112 + 52 + 96 + 16 (alt) = 
 | Primary | mevcut `Primary` (koyu mor) | Kök kutusu, Gönder, kök kutuları |
 | KartMor | #E4DDF7 | Ek kartı dolgusu |
 | KartYazi | #2B2140 | Ek kartı metni |
-| Bulundu | #2E9E4F | Bulunan kelime kutusu (mevcut) |
+| Bulundu | #2E9E4F | Bulunan kelime kutusu; geçerli kelime mesajı |
 | BosCerceve | #9E9E9E | Kesik çizgili boş kutu ve yuva |
 | BosYazi | #616161 | "?" ve "(N ekli)" |
 | Surface | #F3F1F8 | Skor satırı zemini |
 | Zemin | #FAFAFA | Sayfa arka planı |
 | Metin | #1A1A1A | Ana metin |
-| Warn | #C62828 | Az hamle, geçersiz mesaj |
+| Warn | #C62828 | Az kalan hamle (3 ve altı); geçersiz ve zaten bulundu mesajı |
 | Pasif | #9E9E9E, %40 opaklık | Pasif kart ve düğme |
 
 Not: boş kutuda mevcut mor kesik çizgi (`Primary`) gri yapılır. Gerekçe: mor yalnız seçilebilir/etkin öğeleri belirtsin. `StrokeDashArray` zaten kodda kullanılıyor, destekleniyor.
@@ -81,7 +81,8 @@ Not: boş kutuda mevcut mor kesik çizgi (`Primary`) gri yapılır. Gerekçe: mo
 | Gönder | pasif | Kart seçilmediğinde ya da tur bittiğinde; %40 opaklık |
 | Temizle | normal / pasif | Kenarlıklı; seçim yoksa pasif |
 | Gönder / Temizle | basılı | Dolgu bir ton koyu |
-| Skor satırı hamle | uyarı | Hamle 3 ve altı: Warn metin rengi |
+| Skor satırı kalan hamle | uyarı | Kalan 3 ve altı: Warn metin rengi |
+| Mesaj | geçerli / geçersiz | Geçerli: yeşil (Bulundu); geçersiz ve zaten bulundu: kırmızı (Warn) |
 
 ## Öncelik sırası (yer azalırsa)
 1. Hiç kesilmez: skor satırı, kök kutusu, ek kartları, Gönder/Temizle.

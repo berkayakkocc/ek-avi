@@ -22,6 +22,7 @@ public static class MauiProgram
 
 		builder.Services.AddSingleton<IEnYuksekSkorDeposu, PreferencesYuksekSkorDeposu>();
 		builder.Services.AddSingleton<IKelimeAkisSaglayici, UygulamaPaketiKelimeAkisSaglayici>();
+		builder.Services.AddSingleton<IKelimeVerisiSaglayici, KelimeVerisiSaglayici>();
 		builder.Services.AddSingleton<OyunServisi>();
 		builder.Services.AddSingleton<OyunViewModel>();
 		builder.Services.AddTransient<MainPage>();

@@ -4,7 +4,6 @@ using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using KelimeOyunu.Application.Ports;
 using KelimeOyunu.Application.Services;
-using KelimeOyunu.Infrastructure.Veri;
 using KelimeOyunu.Domain.Models;
 using KelimeOyunu.Domain.Rules;
 using KelimeOyunu.Domain.Services;
@@ -22,7 +21,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	private static readonly Color GecerliMesajRengi = Color.FromArgb("#2E9E4F");
 	private static readonly Color HataMesajRengi = Color.FromArgb("#C62828");
 
-	private readonly IKelimeAkisSaglayici _akisSaglayici;
+	private readonly IKelimeVerisiSaglayici _veriSaglayici;
 	private readonly OyunServisi _oyun;
 	private readonly ILogger<OyunViewModel> _logger;
 	private readonly Random _rastgele;
@@ -46,9 +45,9 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	private readonly Command _bulunanlariDegistirKomutu;
 	private bool _bulunanlarAcikMi = true;
 
-	public OyunViewModel(IKelimeAkisSaglayici akisSaglayici, OyunServisi oyun, ILogger<OyunViewModel> logger, Random? rastgele = null)
+	public OyunViewModel(IKelimeVerisiSaglayici veriSaglayici, OyunServisi oyun, ILogger<OyunViewModel> logger, Random? rastgele = null)
 	{
-		_akisSaglayici = akisSaglayici ?? throw new ArgumentNullException(nameof(akisSaglayici));
+		_veriSaglayici = veriSaglayici ?? throw new ArgumentNullException(nameof(veriSaglayici));
 		_oyun = oyun ?? throw new ArgumentNullException(nameof(oyun));
 		_logger = logger ?? throw new ArgumentNullException(nameof(logger));
 		_rastgele = rastgele ?? Random.Shared;
@@ -193,8 +192,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		_yukleniyor = true;
 		try
 		{
-			await using var akis = await _akisSaglayici.AkisAcAsync(iptalBelirteci);
-			var veri = KelimeDeposu.Yukle(akis);
+			var veri = await _veriSaglayici.YukleAsync(iptalBelirteci);
 			_oyun.Baslat(veri, _rastgele);
 		}
 		catch (OperationCanceledException)

@@ -5,7 +5,7 @@ Bu dosya proje kökünden okunur. Genel geliştirme akışı kullanıcının `~/
 ## Proje
 
 - Ek Avı: .NET MAUI ile yazılmış Türkçe kelime oyunu. Oyuncu bir kök kelimeye ek kartı ekleyerek kelime türetir.
-- Projeler: `KelimeOyunu` (MAUI uygulaması), `KelimeOyunu.Core` (UI bağımlılığı olmayan C#), `KelimeOyunu.Core.Tests` (xUnit).
+- Projeler: `KelimeOyunu` (MAUI uygulaması; sunum ve composition root), `KelimeOyunu.Domain`, `KelimeOyunu.Application`, `KelimeOyunu.Infrastructure` ve her birinin `.Tests` projesi (xUnit).
 - Hedef platformlar: Windows ve Android.
 
 ## Kaynaklar
@@ -34,13 +34,14 @@ Bu dosya proje kökünden okunur. Genel geliştirme akışı kullanıcının `~/
 
 ## Mimari sınırlar
 
-- `KelimeOyunu.Core` UI bağımlılığı taşımaz. MAUI kodu yalnızca `KelimeOyunu` projesinde bulunur.
+- Katmanlar: `KelimeOyunu.Domain` (hiçbir projeye referans vermez), `KelimeOyunu.Application` (yalnızca Domain'e), `KelimeOyunu.Infrastructure` (saf net10.0, yalnızca Domain'e), `KelimeOyunu` (MAUI kökü; composition root, hepsine referans verebilir). Her katmanın `.Tests` projesi vardır.
+- UI bağımlılığı yalnızca `KelimeOyunu` projesindedir. MAUI'ye bağlı altyapı (Preferences, uygulama paketi akışı, `KelimeVerisiSaglayici`) kökteki `Infrastructure/` klasöründedir.
 - Arayüzde `FlexLayout` kullanılmaz; Android'de çöküyor. `Grid`, `HorizontalStackLayout` ve `VerticalStackLayout` kullanılır.
 - Mesaj rengi ViewModel'de seçilir ve XAML'e bağlanır; ViewModel rengi hex olarak değil, `Colors.xaml` anahtarıyla (ör. `Bulundu`, `Warn`, `Metin`) okur. Renk, mesaj metni atandıktan sonra ayarlanır; çünkü `Mesaj` ataması rengi varsayılana sıfırlar.
 
 ## Komutlar
 
-- Core testleri: `dotnet test KelimeOyunu.Core.Tests/KelimeOyunu.Core.Tests.csproj`
+- Tüm testler: `dotnet test KelimeOyunu.sln` (ya da tek proje: `dotnet test KelimeOyunu.Domain.Tests/KelimeOyunu.Domain.Tests.csproj`; aynı şekilde Application ve Infrastructure)
 - Windows derlemesi: `dotnet build KelimeOyunu.csproj -f net10.0-windows10.0.19041.0`
 - Android çalıştırma: `dotnet build KelimeOyunu.csproj -t:Run -f net10.0-android` (`ANDROID_HOME` kullanıcı ortamında tanımlı; emülatörün açık olması gerekir)
 
@@ -54,7 +55,7 @@ Bu dosya proje kökünden okunur. Genel geliştirme akışı kullanıcının `~/
 
 ## Tek kaynak (DRY)
 
-- Oyun sabitleri (hamle sınırı, en fazla ek sayısı, puan formülü) Domain'de tek bir sabitler sınıfında tanımlanır; başka yerde sayı olarak yazılmaz. (Domain katmanı henüz yok; bugün bu sabitler `KelimeOyunu.Core` içinde.)
+- Oyun sabitleri (hamle sınırı, en fazla ek sayısı, puan formülü) Domain'de `OyunKurallari` sınıfında tanımlanır; başka yerde sayı olarak yazılmaz.
 - Türkçe metin işlemleri yalnızca `TurkceMetin` üzerinden yapılır.
 - Renkler yalnızca `Resources/Styles/Colors.xaml` içinde tanımlanır. C# kodunda hex değeri yazılmaz; kaynak anahtarıyla erişilir.
 - Görsel stiller `Resources/Styles/Styles.xaml` içinde tanımlanır.

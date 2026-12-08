@@ -29,56 +29,6 @@ public class KelimeTuruTests
     }
 
     [Fact]
-    public void Gonder_GecerliKelime_FormuleGorePuanVerir()
-    {
-        var tur = Olustur();
-
-        Assert.Equal(2, tur.Gonder(new[] { "lük" }).Puan);
-        Assert.Equal(3, tur.Gonder(new[] { "lük", "cü" }).Puan);
-        Assert.Equal(4, tur.Gonder(new[] { "lük", "cü", "ler" }).Puan);
-        Assert.Equal(9, tur.ToplamSkor);
-        Assert.Equal(1, OyunKurallari.PuanHesapla(0));
-    }
-
-    [Fact]
-    public void Gonder_Gecersiz_PuanSifirHamleSayilir()
-    {
-        var tur = Olustur();
-
-        var sonuc = tur.Gonder(new[] { "cü" });
-
-        Assert.Equal(GonderimDurumu.Gecersiz, sonuc.Durum);
-        Assert.Equal(0, sonuc.Puan);
-        Assert.Equal(9, tur.KalanHamle);
-    }
-
-    [Fact]
-    public void Gonder_AyniKelimeIkinciKez_ZatenBulundu()
-    {
-        var tur = Olustur();
-        tur.Gonder(new[] { "lük" });
-
-        var sonuc = tur.Gonder(new[] { "LÜK" });
-
-        Assert.Equal(GonderimDurumu.ZatenBulundu, sonuc.Durum);
-        Assert.Equal(0, sonuc.Puan);
-        Assert.Equal(2, tur.ToplamSkor);
-        Assert.Equal(8, tur.KalanHamle);
-    }
-
-    [Fact]
-    public void Gonder_DortKart_GecersizVeBirHamleDuser()
-    {
-        var tur = Olustur();
-
-        var sonuc = tur.Gonder(new[] { "lük", "cü", "ler", "lük" });
-
-        Assert.Equal(GonderimDurumu.Gecersiz, sonuc.Durum);
-        Assert.Equal(0, sonuc.Puan);
-        Assert.Equal(9, tur.KalanHamle);
-    }
-
-    [Fact]
     public void Gonder_OnuncuHamledeTurBiter_OnBirinciReddedilir()
     {
         var tur = Olustur();

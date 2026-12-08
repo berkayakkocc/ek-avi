@@ -1,0 +1,53 @@
+{
+  "_aciklama": "Dile bagimsiz ortak test vakalari. normalizasyon: girdi -> beklenen (Normalize, tr-TR; girdi null olabilir). denetleme: 'denetlemeVeri' ile kurulan tek turda kok (buyuk/kucuk harf fark etmez) + oncekiGonderimler (sirayla gonderilen ek listeleri) sonrasinda 'ekler' gonderilir; beklenenDurum (Gecerli|Gecersiz|ZatenBulundu), beklenenPuan (son gonderimin puani), beklenenToplamSkor (opsiyonel). Her gonderim 1 hamle. Kok denetlemeVeri'de yoksa yalniz durum/puan kontrol edilir. puan: ekSayisi -> beklenenPuan (ek sayisi + 1). 'kaynak': vakanin tasindigi C# test adi.",
+  "normalizasyon": [
+    { "kaynak": "TurkceMetinTests.Normalize_BuyukIsik_KucukIsigaEsittir", "aciklama": "IŞIK, ışık'a normalize olur", "girdi": "IŞIK", "beklenen": "ışık" },
+    { "kaynak": "TurkceMetinTests.Normalize_BuyukIsik_KucukIsigaEsittir; TurkceNormalizasyonTestleri.Normalize_BuyukIsikVeKucukIsik_Esit", "aciklama": "ışık değişmez; IŞIK ile eşit", "girdi": "ışık", "beklenen": "ışık" },
+    { "kaynak": "TurkceMetinTests.Normalize_BuyukIsik_KucukIsigaEsittir; TurkceNormalizasyonTestleri.Normalize_ISIKileIsik_Farkli", "aciklama": "ISIK -> ısık (ışık'tan farklı)", "girdi": "ISIK", "beklenen": "ısık" },
+    { "kaynak": "TurkceMetinTests.Normalize_NoktaliIVeNoktasizI_Karismaz; TurkceNormalizasyonTestleri.Normalize_NoktaliVeNoktasizI_Karismaz", "aciklama": "İ == i", "girdi": "İ", "beklenen": "i" },
+    { "kaynak": "TurkceMetinTests.Normalize_NoktaliIVeNoktasizI_Karismaz; TurkceNormalizasyonTestleri.Normalize_NoktaliVeNoktasizI_Karismaz", "aciklama": "I == ı", "girdi": "I", "beklenen": "ı" },
+    { "kaynak": "TurkceMetinTests.Normalize_NoktaliIVeNoktasizI_Karismaz; TurkceNormalizasyonTestleri.Normalize_NoktaliVeNoktasizI_Karismaz", "aciklama": "i değişmez (ı'dan farklı)", "girdi": "i", "beklenen": "i" },
+    { "kaynak": "TurkceMetinTests.Normalize_NoktaliIVeNoktasizI_Karismaz; TurkceNormalizasyonTestleri.Normalize_NoktaliVeNoktasizI_Karismaz", "aciklama": "ı değişmez (i'den farklı)", "girdi": "ı", "beklenen": "ı" },
+    { "kaynak": "TurkceMetinTests.Normalize_BosGiris_BosDizeDoner(null)", "aciklama": "null girdi boş dize", "girdi": null, "beklenen": "" },
+    { "kaynak": "TurkceMetinTests.Normalize_BosGiris_BosDizeDoner(\"\")", "aciklama": "boş girdi boş dize", "girdi": "", "beklenen": "" },
+    { "kaynak": "TurkceMetinTests.Normalize_BosGiris_BosDizeDoner(\"   \")", "aciklama": "yalnız boşluk boş dize", "girdi": "   ", "beklenen": "" },
+    { "kaynak": "TurkceMetinTests.Normalize_BasSonBosluklariKirpar", "aciklama": "baş/son boşluk kırpılır, küçük harfe çevrilir", "girdi": "  GÖZ ", "beklenen": "göz" }
+  ],
+  "denetlemeVeri": {
+    "roots": ["göz", "ışık", "kitap"],
+    "cards": ["lük", "çü", "ler", "x", "lı", "lık"],
+    "words": [
+      { "word": "gözlük", "root": "göz", "affixes": ["lük"] },
+      { "word": "gözlükçü", "root": "göz", "affixes": ["lük", "çü"] },
+      { "word": "gözlükçüler", "root": "göz", "affixes": ["lük", "çü", "ler"] },
+      { "word": "gözlükçülerx", "root": "göz", "affixes": ["lük", "çü", "ler", "x"] },
+      { "word": "ışıklı", "root": "ışık", "affixes": ["lı"] },
+      { "word": "kitaplık", "root": "kitap", "affixes": ["lık"] }
+    ]
+  },
+  "denetleme": [
+    { "kaynak": "KelimeDenetleyiciTests.GecerliMi_GozLukCu_Kabul", "aciklama": "göz+lük+çü listede, kabul", "kok": "göz", "ekler": ["lük", "çü"], "oncekiGonderimler": [], "beklenenDurum": "Gecerli", "beklenenPuan": 3 },
+    { "kaynak": "KelimeDenetleyiciTests.GecerliMi_ListedeOlmayan_Ret", "aciklama": "kitap+lük listede yok, ret", "kok": "kitap", "ekler": ["lük"], "oncekiGonderimler": [], "beklenenDurum": "Gecersiz", "beklenenPuan": 0 },
+    { "kaynak": "KelimeDenetleyiciTests.GecerliMi_EkSirasiTers_Ret", "aciklama": "ek sırası ters, ret", "kok": "göz", "ekler": ["çü", "lük"], "oncekiGonderimler": [], "beklenenDurum": "Gecersiz", "beklenenPuan": 0 },
+    { "kaynak": "TurKurallariTestleri.Gonder_GecersizKelime_SifirPuanGecersizDondurur", "aciklama": "ters sıralı geçersiz gönderim 0 puan", "kok": "göz", "ekler": ["çü", "lük"], "oncekiGonderimler": [], "beklenenDurum": "Gecersiz", "beklenenPuan": 0, "beklenenToplamSkor": 0 },
+    { "kaynak": "KelimeDenetleyiciTests.GecerliMi_DortEk_Ret", "aciklama": "4 ek (listede olmayan), ret", "kok": "göz", "ekler": ["lük", "çü", "lı", "lük"], "oncekiGonderimler": [], "beklenenDurum": "Gecersiz", "beklenenPuan": 0 },
+    { "kaynak": "KelimeDenetleyiciTests.GecerliMi_BuyukHarfIsik_Kabul; KelimeDenetleyiciTests.GecerliMi_BuyukIVeIyiAyirir", "aciklama": "IŞIK+LI, ışık+lı ile eşleşir", "kok": "IŞIK", "ekler": ["LI"], "oncekiGonderimler": [], "beklenenDurum": "Gecerli", "beklenenPuan": 2 },
+    { "kaynak": "KelimeDenetleyiciTests.GecerliMi_BuyukIVeIyiAyirir", "aciklama": "İŞİK+Lİ, ışıklı ile eşleşmez (İ=i, I=ı)", "kok": "İŞİK", "ekler": ["Lİ"], "oncekiGonderimler": [], "beklenenDurum": "Gecersiz", "beklenenPuan": 0 },
+    { "kaynak": "KelimeDenetleyiciTests.GecerliMi_BuyukHarfGoz_Kabul", "aciklama": "GÖZ+LÜK büyük harfle kabul", "kok": "GÖZ", "ekler": ["LÜK"], "oncekiGonderimler": [], "beklenenDurum": "Gecerli", "beklenenPuan": 2 },
+    { "kaynak": "KelimeTuruTests.Gonder_Gecersiz_PuanSifirHamleSayilir", "aciklama": "geçersiz gönderim 0 puan, 1 hamle düşer", "kok": "göz", "ekler": ["çü"], "oncekiGonderimler": [], "beklenenDurum": "Gecersiz", "beklenenPuan": 0, "beklenenToplamSkor": 0 },
+    { "kaynak": "KelimeTuruTests.Gonder_AyniKelimeIkinciKez_ZatenBulundu", "aciklama": "aynı kelime (büyük harfle) ikinci kez: zaten bulundu, 0 puan", "kok": "göz", "ekler": ["LÜK"], "oncekiGonderimler": [["lük"]], "beklenenDurum": "ZatenBulundu", "beklenenPuan": 0, "beklenenToplamSkor": 2 },
+    { "kaynak": "TurKurallariTestleri.Gonder_AyniGecerliKelimeTekrar_ZatenBulunduSifirPuan", "aciklama": "2 ekli kelime tekrar: zaten bulundu, skor değişmez", "kok": "göz", "ekler": ["lük", "çü"], "oncekiGonderimler": [["lük", "çü"]], "beklenenDurum": "ZatenBulundu", "beklenenPuan": 0, "beklenenToplamSkor": 3 },
+    { "kaynak": "KelimeTuruTests.Gonder_DortKart_GecersizVeBirHamleDuser", "aciklama": "4 kart geçersiz, 1 hamle düşer", "kok": "göz", "ekler": ["lük", "çü", "ler", "lük"], "oncekiGonderimler": [], "beklenenDurum": "Gecersiz", "beklenenPuan": 0, "beklenenToplamSkor": 0 },
+    { "kaynak": "TurKurallariTestleri.Gonder_DortKart_GecersizSayilirBirHamleDuserPuanSifir; GecerliKelimeKabulTestleri.GecerliMi_DortKartliVeriIleListedeOlsaBile_Reddedilir", "aciklama": "4 ekli kelime veride olsa bile 4 kart reddedilir", "kok": "göz", "ekler": ["lük", "çü", "ler", "x"], "oncekiGonderimler": [], "beklenenDurum": "Gecersiz", "beklenenPuan": 0, "beklenenToplamSkor": 0 },
+    { "kaynak": "KelimeTuruTests.Gonder_GecerliKelime_FormuleGorePuanVerir; TurKurallariTestleri.Gonder_GecerliKelime_PuanHesaplaKadarPuanVerir(1, 2)", "aciklama": "1 ek: 2 puan", "kok": "göz", "ekler": ["lük"], "oncekiGonderimler": [], "beklenenDurum": "Gecerli", "beklenenPuan": 2, "beklenenToplamSkor": 2 },
+    { "kaynak": "KelimeTuruTests.Gonder_GecerliKelime_FormuleGorePuanVerir; TurKurallariTestleri.Gonder_GecerliKelime_PuanHesaplaKadarPuanVerir(2, 3)", "aciklama": "2 ek: 3 puan", "kok": "göz", "ekler": ["lük", "çü"], "oncekiGonderimler": [], "beklenenDurum": "Gecerli", "beklenenPuan": 3, "beklenenToplamSkor": 3 },
+    { "kaynak": "KelimeTuruTests.Gonder_GecerliKelime_FormuleGorePuanVerir; TurKurallariTestleri.Gonder_GecerliKelime_PuanHesaplaKadarPuanVerir(3, 4)", "aciklama": "3 ek: 4 puan", "kok": "göz", "ekler": ["lük", "çü", "ler"], "oncekiGonderimler": [], "beklenenDurum": "Gecerli", "beklenenPuan": 4, "beklenenToplamSkor": 4 },
+    { "kaynak": "KelimeTuruTests.Gonder_GecerliKelime_FormuleGorePuanVerir", "aciklama": "kümülatif: 2+3+4 = 9 toplam skor", "kok": "göz", "ekler": ["lük", "çü", "ler"], "oncekiGonderimler": [["lük"], ["lük", "çü"]], "beklenenDurum": "Gecerli", "beklenenPuan": 4, "beklenenToplamSkor": 9 }
+  ],
+  "puan": [
+    { "kaynak": "OyunKurallariTests.PuanHesapla_EkSayisiArtiBir(0, 1)", "aciklama": "0 ek: 1 puan", "ekSayisi": 0, "beklenenPuan": 1 },
+    { "kaynak": "OyunKurallariTests.PuanHesapla_EkSayisiArtiBir(1, 2)", "aciklama": "1 ek: 2 puan", "ekSayisi": 1, "beklenenPuan": 2 },
+    { "kaynak": "OyunKurallariTests.PuanHesapla_EkSayisiArtiBir(2, 3)", "aciklama": "2 ek: 3 puan", "ekSayisi": 2, "beklenenPuan": 3 },
+    { "kaynak": "OyunKurallariTests.PuanHesapla_EkSayisiArtiBir(3, 4)", "aciklama": "3 ek: 4 puan", "ekSayisi": 3, "beklenenPuan": 4 }
+  ]
+}

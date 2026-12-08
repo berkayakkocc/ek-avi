@@ -23,4 +23,8 @@
     <ProjectReference Include="..\KelimeOyunu.TestHelpers\KelimeOyunu.TestHelpers.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="..\..\shared\test-vakalari.json" Link="test-vakalari.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

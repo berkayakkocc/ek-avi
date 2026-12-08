@@ -2,6 +2,7 @@ using KelimeOyunu.Domain.Rules;
 
 namespace KelimeOyunu.Domain.Tests.Rules;
 
+// PuanHesapla vakaları shared/test-vakalari.json "puan" kategorisine taşındı (OrtakVakaTestleri).
 public class OyunKurallariTests
 {
     [Fact]
@@ -10,12 +11,4 @@ public class OyunKurallariTests
         Assert.Equal(10, OyunKurallari.HamleSiniri);
         Assert.Equal(3, OyunKurallari.EnFazlaEkSayisi);
     }
-
-    [Theory]
-    [InlineData(0, 1)]
-    [InlineData(1, 2)]
-    [InlineData(2, 3)]
-    [InlineData(3, 4)]
-    public void PuanHesapla_EkSayisiArtiBir(int ekSayisi, int beklenen)
-        => Assert.Equal(beklenen, OyunKurallari.PuanHesapla(ekSayisi));
 }

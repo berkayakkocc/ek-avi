@@ -80,17 +80,6 @@ public class GecerliKelimeKabulTestleri
 
         Assert.True(hatalar.Count == 0, string.Join(Environment.NewLine, hatalar));
     }
-
-    [Fact]
-    public void GecerliMi_DortKartliVeriIleListedeOlsaBile_Reddedilir()
-    {
-        var veri = new KelimeVerisi(
-            new[] { "a" },
-            new[] { "b", "c", "d", "e" },
-            new[] { new KelimeKaydi("abcde", "a", new[] { "b", "c", "d", "e" }) });
-
-        Assert.False(new KelimeDenetleyici(veri).GecerliMi("a", new[] { "b", "c", "d", "e" }));
-    }
 }
 
 public class TurKurallariTestleri
@@ -136,64 +125,6 @@ public class TurKurallariTestleri
         Assert.Equal(0, tur.KalanHamle);
     }
 
-    [Theory]
-    [InlineData(1, 2)]
-    [InlineData(2, 3)]
-    [InlineData(3, 4)]
-    public void Gonder_GecerliKelime_PuanHesaplaKadarPuanVerir(int ekSayisi, int beklenenPuan)
-    {
-        var tur = Olustur();
-        var kartlar = new[] { "lük", "cü", "ler" }.Take(ekSayisi).ToArray();
-
-        var sonuc = tur.Gonder(kartlar);
-
-        Assert.Equal(GonderimDurumu.Gecerli, sonuc.Durum);
-        Assert.Equal(OyunKurallari.PuanHesapla(ekSayisi), sonuc.Puan);
-        Assert.Equal(beklenenPuan, sonuc.Puan);
-        Assert.Equal(beklenenPuan, tur.ToplamSkor);
-    }
-
-    [Fact]
-    public void Gonder_GecersizKelime_SifirPuanGecersizDondurur()
-    {
-        var tur = Olustur();
-
-        var sonuc = tur.Gonder(new[] { "cü", "lük" });
-
-        Assert.Equal(GonderimDurumu.Gecersiz, sonuc.Durum);
-        Assert.Equal(0, sonuc.Puan);
-        Assert.Equal(0, tur.ToplamSkor);
-        Assert.Equal(9, tur.KalanHamle);
-    }
-
-    [Fact]
-    public void Gonder_AyniGecerliKelimeTekrar_ZatenBulunduSifirPuan()
-    {
-        var tur = Olustur();
-        tur.Gonder(new[] { "lük", "cü" });
-        var skor = tur.ToplamSkor;
-
-        var sonuc = tur.Gonder(new[] { "lük", "cü" });
-
-        Assert.Equal(GonderimDurumu.ZatenBulundu, sonuc.Durum);
-        Assert.Equal(0, sonuc.Puan);
-        Assert.Equal(skor, tur.ToplamSkor);
-    }
-
-    // MVP.md Kararlar madde 5: 3'ten fazla ek gönderimi GEÇERSİZ sayılır, 1 hamle düşer, puan 0.
-    [Fact]
-    public void Gonder_DortKart_GecersizSayilirBirHamleDuserPuanSifir()
-    {
-        var tur = Olustur();
-
-        var sonuc = tur.Gonder(new[] { "lük", "cü", "ler", "x" });
-
-        Assert.Equal(GonderimDurumu.Gecersiz, sonuc.Durum);
-        Assert.Equal(0, sonuc.Puan);
-        Assert.Equal(0, tur.ToplamSkor);
-        Assert.Equal(9, tur.KalanHamle);
-    }
-
     [Fact]
     public void YeniTur_HamleVeSkoruSifirlarVeGecerliTuretmesiOlanKokSecer()
     {
@@ -221,41 +152,6 @@ public class TurKurallariTestleri
 
 public class TurkceNormalizasyonTestleri
 {
-    private static void TrIle(Action eylem)
-    {
-        var onceki = CultureInfo.CurrentCulture;
-        try
-        {
-            CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
-            eylem();
-        }
-        finally
-        {
-            CultureInfo.CurrentCulture = onceki;
-        }
-    }
-
-    [Fact]
-    public void Normalize_BuyukIsikVeKucukIsik_Esit()
-        => TrIle(() => Assert.Equal(TurkceMetin.Normalize("ışık"), TurkceMetin.Normalize("IŞIK")));
-
-    [Fact]
-    public void Normalize_ISIKileIsik_Farkli()
-        => TrIle(() => Assert.NotEqual(TurkceMetin.Normalize("ışık"), TurkceMetin.Normalize("ISIK")));
-
-    // Türkçede "İ" büyük "i"dir; ayrı tutulması gerekenler i/ı çiftleridir (MVP kabul kriteri 3).
-    [Fact]
-    public void Normalize_NoktaliVeNoktasizI_Karismaz()
-        => TrIle(() =>
-        {
-            Assert.NotEqual(TurkceMetin.Normalize("i"), TurkceMetin.Normalize("ı"));
-            Assert.NotEqual(TurkceMetin.Normalize("İ"), TurkceMetin.Normalize("ı"));
-            Assert.NotEqual(TurkceMetin.Normalize("I"), TurkceMetin.Normalize("i"));
-            Assert.NotEqual(TurkceMetin.Normalize("İ"), TurkceMetin.Normalize("I"));
-            Assert.Equal(TurkceMetin.Normalize("İ"), TurkceMetin.Normalize("i"));
-            Assert.Equal(TurkceMetin.Normalize("I"), TurkceMetin.Normalize("ı"));
-        });
-
     [Fact]
     public void Normalize_MakineKulturuInvariantOlsa_SonucDegismez()
     {

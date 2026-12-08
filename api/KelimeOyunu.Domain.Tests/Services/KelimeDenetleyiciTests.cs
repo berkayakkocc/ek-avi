@@ -3,6 +3,8 @@ using KelimeOyunu.Domain.Services;
 
 namespace KelimeOyunu.Domain.Tests.Services;
 
+// Veri odaklı vakalar (geçerli/geçersiz kombinasyonlar, tr-TR büyük/küçük harf) shared/test-vakalari.json'a taşındı;
+// bkz. OrtakVakaTestleri. Burada C#'a özgü null/boş argüman davranışı kalır.
 public class KelimeDenetleyiciTests
 {
     private static KelimeDenetleyici Olustur()
@@ -18,37 +20,6 @@ public class KelimeDenetleyiciTests
             });
         return new KelimeDenetleyici(veri);
     }
-
-    [Fact]
-    public void GecerliMi_GozLukCu_Kabul()
-        => Assert.True(Olustur().GecerliMi("göz", new[] { "lük", "çü" }));
-
-    [Fact]
-    public void GecerliMi_ListedeOlmayan_Ret()
-        => Assert.False(Olustur().GecerliMi("kitap", new[] { "lük" }));
-
-    [Fact]
-    public void GecerliMi_EkSirasiTers_Ret()
-        => Assert.False(Olustur().GecerliMi("göz", new[] { "çü", "lük" }));
-
-    [Fact]
-    public void GecerliMi_DortEk_Ret()
-        => Assert.False(Olustur().GecerliMi("göz", new[] { "lük", "çü", "lı", "lük" }));
-
-    [Fact]
-    public void GecerliMi_BuyukHarfIsik_Kabul()
-        => Assert.True(Olustur().GecerliMi("IŞIK", new[] { "LI" }));
-
-    [Fact]
-    public void GecerliMi_BuyukIVeIyiAyirir()
-    {
-        Assert.True(Olustur().GecerliMi("IŞIK", new[] { "LI" }));
-        Assert.False(Olustur().GecerliMi("İŞİK", new[] { "Lİ" }));
-    }
-
-    [Fact]
-    public void GecerliMi_BuyukHarfGoz_Kabul()
-        => Assert.True(Olustur().GecerliMi("GÖZ", new[] { "LÜK" }));
 
     [Theory]
     [InlineData(null)]

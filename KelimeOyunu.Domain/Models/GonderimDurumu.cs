@@ -1,4 +1,4 @@
-namespace KelimeOyunu.Core.Services;
+namespace KelimeOyunu.Domain.Models;
 
 public enum GonderimDurumu
 {

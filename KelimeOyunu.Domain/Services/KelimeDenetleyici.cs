@@ -1,11 +1,10 @@
-using KelimeOyunu.Core.Models;
+using KelimeOyunu.Domain.Models;
+using KelimeOyunu.Domain.Rules;
 
-namespace KelimeOyunu.Core.Services;
+namespace KelimeOyunu.Domain.Services;
 
 public sealed class KelimeDenetleyici
 {
-    public const int EnFazlaEkSayisi = 3;
-
     private readonly HashSet<string> _gecerliDizilimler;
 
     public KelimeDenetleyici(KelimeVerisi veri)
@@ -19,7 +18,7 @@ public sealed class KelimeDenetleyici
     public bool GecerliMi(string? kok, IReadOnlyList<string>? ekler)
     {
         if (string.IsNullOrWhiteSpace(kok) || ekler is null
-            || ekler.Count == 0 || ekler.Count > EnFazlaEkSayisi)
+            || ekler.Count == 0 || ekler.Count > OyunKurallari.EnFazlaEkSayisi)
         {
             return false;
         }

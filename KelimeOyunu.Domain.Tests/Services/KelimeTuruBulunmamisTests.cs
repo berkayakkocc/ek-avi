@@ -1,20 +1,11 @@
-using KelimeOyunu.Core.Abstractions;
-using KelimeOyunu.Core.Models;
-using KelimeOyunu.Core.Services;
+using KelimeOyunu.Domain.Models;
+using KelimeOyunu.Domain.Rules;
+using KelimeOyunu.Domain.Services;
 
-namespace KelimeOyunu.Core.Tests.Services;
+namespace KelimeOyunu.Domain.Tests.Services;
 
 public class KelimeTuruBulunmamisTests
 {
-    private sealed class SahteSkorDeposu : IEnYuksekSkorDeposu
-    {
-        public int YuksekSkoriGetir() => 0;
-
-        public void YuksekSkoriKaydet(int skor)
-        {
-        }
-    }
-
     // göz: 3 kelime (1, 2, 3 ek), el: 1 kelime (1 ek).
     private static KelimeVerisi Veri() => new(
         new[] { "göz", "el" },
@@ -31,7 +22,7 @@ public class KelimeTuruBulunmamisTests
     {
         for (var tohum = 0; tohum < 100; tohum++)
         {
-            var tur = new KelimeTuru(Veri(), new SahteSkorDeposu(), new Random(tohum));
+            var tur = new KelimeTuru(Veri(), new Random(tohum));
             if (tur.Kok == kok)
             {
                 return tur;
@@ -107,7 +98,7 @@ public class KelimeTuruBulunmamisTests
             new[] { "göz" },
             new[] { "lük" },
             new[] { new KelimeKaydi("gözlük", "göz", new[] { "lük" }) });
-        var tur = new KelimeTuru(veri, new SahteSkorDeposu(), new Random(1));
+        var tur = new KelimeTuru(veri, new Random(1));
 
         tur.Gonder(new[] { "lük" });
 
@@ -126,7 +117,7 @@ public class KelimeTuruBulunmamisTests
                 new KelimeKaydi("göz", "göz", Array.Empty<string>()),
                 new KelimeKaydi("gözlük", "göz", new[] { "lük" }),
             });
-        var tur = new KelimeTuru(veri, new SahteSkorDeposu(), new Random(1));
+        var tur = new KelimeTuru(veri, new Random(1));
 
         Assert.Equal(new[] { 0, 1 }, tur.BulunmamisEkSayilari.ToArray());
     }

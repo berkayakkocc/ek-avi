@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using KelimeOyunu.Core.Models;
+using KelimeOyunu.Domain.Models;
 
 namespace KelimeOyunu.Core.Infrastructure;
 

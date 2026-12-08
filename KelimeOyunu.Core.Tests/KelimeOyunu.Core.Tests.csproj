@@ -19,6 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\KelimeOyunu.Domain\KelimeOyunu.Domain.csproj" />
     <ProjectReference Include="..\KelimeOyunu.Core\KelimeOyunu.Core.csproj" />
   </ItemGroup>
 

@@ -1,6 +1,6 @@
-using KelimeOyunu.Core.Services;
+using KelimeOyunu.Domain.Services;
 
-namespace KelimeOyunu.Core.Tests.Services;
+namespace KelimeOyunu.Domain.Tests.Services;
 
 public class TurkceMetinTests
 {

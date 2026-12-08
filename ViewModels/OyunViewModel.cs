@@ -5,7 +5,9 @@ using System.Windows.Input;
 using KelimeOyunu.Abstractions;
 using KelimeOyunu.Core.Abstractions;
 using KelimeOyunu.Core.Infrastructure;
-using KelimeOyunu.Core.Services;
+using KelimeOyunu.Domain.Models;
+using KelimeOyunu.Domain.Rules;
+using KelimeOyunu.Domain.Services;
 using KelimeOyunu.Models;
 using Microsoft.Extensions.Logging;
 
@@ -137,11 +139,11 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 
 	/// <summary>Önizlemedeki sabit yuvalar: seçilen ek kadar dolu, kalanı boş.</summary>
 	public IReadOnlyList<EkKutusu> Yuvalar
-		=> Enumerable.Range(0, KelimeDenetleyici.EnFazlaEkSayisi)
+		=> Enumerable.Range(0, OyunKurallari.EnFazlaEkSayisi)
 			.Select(sira => sira < SecilenEkler.Count ? new EkKutusu(SecilenEkler[sira], true) : new EkKutusu(string.Empty, false))
 			.ToList();
 
-	public string SecimSayaci => $"{SecilenEkler.Count}/{KelimeDenetleyici.EnFazlaEkSayisi}";
+	public string SecimSayaci => $"{SecilenEkler.Count}/{OyunKurallari.EnFazlaEkSayisi}";
 
 	/// <summary>Kartların 4 sütunlu ızgaradaki satır ve sütun konumlarıyla listesi.</summary>
 	public IReadOnlyList<KartOgesi> KartOgeleri
@@ -178,7 +180,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 
 	public bool OyunAktifMi => _hazir && !_turBitti;
 
-	public bool KartEklenebilirMi => OyunAktifMi && SecilenEkler.Count < KelimeDenetleyici.EnFazlaEkSayisi;
+	public bool KartEklenebilirMi => OyunAktifMi && SecilenEkler.Count < OyunKurallari.EnFazlaEkSayisi;
 
 	public string Onizleme => Kok + string.Concat(SecilenEkler);
 
@@ -194,7 +196,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		{
 			await using var akis = await _akisSaglayici.AkisAcAsync(iptalBelirteci);
 			var veri = KelimeDeposu.Yukle(akis);
-			_tur = new KelimeTuru(veri, _skorDeposu, _rastgele);
+			_tur = new KelimeTuru(veri, _rastgele);
 		}
 		catch (OperationCanceledException)
 		{
@@ -226,9 +228,9 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 			return;
 		}
 
-		if (SecilenEkler.Count >= KelimeDenetleyici.EnFazlaEkSayisi)
+		if (SecilenEkler.Count >= OyunKurallari.EnFazlaEkSayisi)
 		{
-			Mesaj = $"En fazla {KelimeDenetleyici.EnFazlaEkSayisi} ek seçebilirsin.";
+			Mesaj = $"En fazla {OyunKurallari.EnFazlaEkSayisi} ek seçebilirsin.";
 			return;
 		}
 
@@ -247,6 +249,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 			var gonderilenKok = _tur.Kok;
 			var gonderilenEkler = SecilenEkler.ToList();
 			var sonuc = _tur.Gonder(gonderilenEkler);
+			TurBittiyseSkoruKaydet(_tur);
 			if (sonuc.Durum == GonderimDurumu.Gecerli)
 			{
 				_yeniKayit = new BulunanKelimeKaydi(gonderilenKok, gonderilenEkler);
@@ -316,6 +319,15 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	{
 		Mesaj = mesaj;
 		MesajRengi = renk;
+	}
+
+	// Gecici kopru (Asama 2'de OyunServisi'ne tasinacak): tur artik skor kaydetmez.
+	private void TurBittiyseSkoruKaydet(KelimeTuru tur)
+	{
+		if (tur.TurBittiMi && tur.ToplamSkor > _skorDeposu.YuksekSkoriGetir())
+		{
+			_skorDeposu.YuksekSkoriKaydet(tur.ToplamSkor);
+		}
 	}
 
 	private void TurDurumunuYenile()

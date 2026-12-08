@@ -1,21 +1,12 @@
-using KelimeOyunu.Core.Abstractions;
-using KelimeOyunu.Core.Models;
-using KelimeOyunu.Core.Services;
-using KelimeOyunu.Core.Tests.Integration;
+using KelimeOyunu.Domain.Models;
+using KelimeOyunu.Domain.Rules;
+using KelimeOyunu.Domain.Services;
+using KelimeOyunu.Domain.Tests.Integration;
 
-namespace KelimeOyunu.Core.Tests.Services;
+namespace KelimeOyunu.Domain.Tests.Services;
 
 public class KelimeTuruKokGecisiTests
 {
-    private sealed class SahteSkorDeposu : IEnYuksekSkorDeposu
-    {
-        public int YuksekSkoriGetir() => 0;
-
-        public void YuksekSkoriKaydet(int skor)
-        {
-        }
-    }
-
     // göz: 2 kelime, el: 1 kelime, ev: 1 kelime, ay: 1 kelime.
     private static KelimeVerisi Veri() => new(
         new[] { "göz", "el", "ev", "ay" },
@@ -30,7 +21,7 @@ public class KelimeTuruKokGecisiTests
         });
 
     private static KelimeTuru TurOlustur(int tohum = 11)
-        => new(Veri(), new SahteSkorDeposu(), new Random(tohum));
+        => new(Veri(), new Random(tohum));
 
     // Sabit tohumlar taranır; ilk kökü 2 kelimeli "göz" olan ilk tohum kullanılır (deterministik).
     private static KelimeTuru GozIleBaslayanTur()
@@ -84,8 +75,8 @@ public class KelimeTuruKokGecisiTests
             Gonder(tur, kayit);
         }
 
-        Assert.Equal(KelimeTuru.HamleSiniri - kayitlar.Count, tur.KalanHamle);
-        Assert.Equal(kayitlar.Sum(k => KelimeTuru.PuanHesapla(k.Affixes.Count)), tur.ToplamSkor);
+        Assert.Equal(OyunKurallari.HamleSiniri - kayitlar.Count, tur.KalanHamle);
+        Assert.Equal(kayitlar.Sum(k => OyunKurallari.PuanHesapla(k.Affixes.Count)), tur.ToplamSkor);
         Assert.False(tur.TurBittiMi);
     }
 
@@ -151,7 +142,7 @@ public class KelimeTuruKokGecisiTests
                 new KelimeKaydi("gözlükcü", "göz", new[] { "lük", "cü" }),
                 new KelimeKaydi("gözlükcüler", "göz", new[] { "lük", "cü", "ler" }),
             });
-        var tur = new KelimeTuru(veri, new SahteSkorDeposu(), new Random(1));
+        var tur = new KelimeTuru(veri, new Random(1));
 
         tur.Gonder(new[] { "lük" });
         var sonuc = tur.Gonder(new[] { "lük", "cü" });
@@ -198,7 +189,7 @@ public class KelimeTuruKokGecisiTests
             new[] { "göz" },
             new[] { "lük" },
             new[] { new KelimeKaydi("gözlük", "göz", new[] { "lük" }) });
-        var tur = new KelimeTuru(veri, new SahteSkorDeposu(), new Random(1));
+        var tur = new KelimeTuru(veri, new Random(1));
 
         var sonuc = tur.Gonder(new[] { "lük" });
 
@@ -225,7 +216,7 @@ public class KelimeTuruKokGecisiTests
         Assert.Empty(tur.BulunanKelimeler);
         Assert.Equal(0, tur.KokBulunanSayisi);
         Assert.False(tur.TumKoklerTamamlandi);
-        Assert.Equal(KelimeTuru.HamleSiniri, tur.KalanHamle);
+        Assert.Equal(OyunKurallari.HamleSiniri, tur.KalanHamle);
     }
 
     [Fact]
@@ -236,10 +227,10 @@ public class KelimeTuruKokGecisiTests
         var enAzHamle = veri.Words.Count;
 
         // Tüm köklerin tamamlanması her kelime için en az 1 hamle ister.
-        Assert.True(enAzHamle > KelimeTuru.HamleSiniri, $"{enAzHamle} kelime 10 hamlede bitirilemez");
+        Assert.True(enAzHamle > OyunKurallari.HamleSiniri, $"{enAzHamle} kelime 10 hamlede bitirilemez");
         Assert.True(kokSayisi > 1);
 
-        var tur = new KelimeTuru(veri, new SahteSkorDeposu(), new Random(3));
+        var tur = new KelimeTuru(veri, new Random(3));
         var gorulen = new HashSet<string> { tur.Kok };
         while (!tur.TurBittiMi)
         {
@@ -251,6 +242,6 @@ public class KelimeTuruKokGecisiTests
 
         Assert.False(tur.TumKoklerTamamlandi);
         Assert.True(gorulen.Count < kokSayisi);
-        Assert.Equal(KelimeTuru.HamleSiniri, tur.BulunanKelimeler.Count);
+        Assert.Equal(OyunKurallari.HamleSiniri, tur.BulunanKelimeler.Count);
     }
 }

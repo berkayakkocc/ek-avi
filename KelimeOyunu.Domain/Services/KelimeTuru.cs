@@ -1,14 +1,11 @@
-using KelimeOyunu.Core.Abstractions;
-using KelimeOyunu.Core.Models;
+using KelimeOyunu.Domain.Models;
+using KelimeOyunu.Domain.Rules;
 
-namespace KelimeOyunu.Core.Services;
+namespace KelimeOyunu.Domain.Services;
 
 public sealed class KelimeTuru
 {
-    public const int HamleSiniri = 10;
-
     private readonly KelimeVerisi _veri;
-    private readonly IEnYuksekSkorDeposu _skorDeposu;
     private readonly Random _rastgele;
     private readonly KelimeDenetleyici _denetleyici;
     private readonly HashSet<string> _bulunanlar = new(StringComparer.Ordinal);
@@ -18,10 +15,9 @@ public sealed class KelimeTuru
     private string _kok = string.Empty;
     private IReadOnlyList<string> _kartlar = Array.Empty<string>();
 
-    public KelimeTuru(KelimeVerisi veri, IEnYuksekSkorDeposu skorDeposu, Random rastgele)
+    public KelimeTuru(KelimeVerisi veri, Random rastgele)
     {
         _veri = veri ?? throw new ArgumentNullException(nameof(veri));
-        _skorDeposu = skorDeposu ?? throw new ArgumentNullException(nameof(skorDeposu));
         _rastgele = rastgele ?? throw new ArgumentNullException(nameof(rastgele));
         _denetleyici = new KelimeDenetleyici(veri);
         YeniTur();
@@ -68,9 +64,6 @@ public sealed class KelimeTuru
     /// </summary>
     public bool TumKoklerTamamlandi { get; private set; }
 
-    /// <summary>Puan = ek sayısı + 1.</summary>
-    public static int PuanHesapla(int ekSayisi) => ekSayisi + 1;
-
     /// <summary>Yeni bir kök ve ona ait kart setiyle turu baştan başlatır.</summary>
     /// <exception cref="InvalidOperationException">Hiçbir kökün geçerli türetmesi yoksa.</exception>
     public void YeniTur()
@@ -79,7 +72,7 @@ public sealed class KelimeTuru
         _bulunanKelimeler.Clear();
         TumKoklerTamamlandi = false;
         ToplamSkor = 0;
-        KalanHamle = HamleSiniri;
+        KalanHamle = OyunKurallari.HamleSiniri;
         if (!KokSec())
         {
             throw new InvalidOperationException("Geçerli türetmesi olan kök bulunamadı.");
@@ -130,10 +123,10 @@ public sealed class KelimeTuru
         }
 
         var ekler = kartlar.ToList();
-        var sonuc = ekler.Count > KelimeDenetleyici.EnFazlaEkSayisi
+        var sonuc = ekler.Count > OyunKurallari.EnFazlaEkSayisi
             ? new GonderimSonucu(GonderimDurumu.Gecersiz, 0)
             : Degerlendir(ekler);
-        HamleyiIsle();
+        KalanHamle--;
         return sonuc;
     }
 
@@ -150,7 +143,7 @@ public sealed class KelimeTuru
             return new GonderimSonucu(GonderimDurumu.ZatenBulundu, 0);
         }
 
-        var puan = PuanHesapla(ekler.Count);
+        var puan = OyunKurallari.PuanHesapla(ekler.Count);
         ToplamSkor += puan;
         _bulunanKelimeler.Add(_kokKelimeleri.TryGetValue(anahtar, out var kelime) ? kelime : _kok + string.Concat(ekler));
         var kokDegisti = _bulunanlar.Count >= _kokKelimeleri.Count && YeniKokeGec();
@@ -170,15 +163,6 @@ public sealed class KelimeTuru
 
     private static string EkAnahtari(IEnumerable<string> ekler)
         => string.Join('+', ekler.Select(TurkceMetin.Normalize));
-
-    private void HamleyiIsle()
-    {
-        KalanHamle--;
-        if (TurBittiMi && ToplamSkor > _skorDeposu.YuksekSkoriGetir())
-        {
-            _skorDeposu.YuksekSkoriKaydet(ToplamSkor);
-        }
-    }
 
     private static bool AyniKok(string a, string b)
         => TurkceMetin.Normalize(a) == TurkceMetin.Normalize(b);

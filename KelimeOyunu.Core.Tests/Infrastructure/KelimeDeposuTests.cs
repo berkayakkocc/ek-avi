@@ -1,5 +1,5 @@
 using System.Text;
-using KelimeOyunu.Core.Models;
+using KelimeOyunu.Domain.Models;
 using KelimeOyunu.Core.Infrastructure;
 
 namespace KelimeOyunu.Core.Tests.Infrastructure;

@@ -1,10 +1,10 @@
 using System.Globalization;
-using KelimeOyunu.Core.Abstractions;
-using KelimeOyunu.Core.Models;
-using KelimeOyunu.Core.Services;
+using KelimeOyunu.Domain.Models;
+using KelimeOyunu.Domain.Rules;
+using KelimeOyunu.Domain.Services;
 using KelimeOyunu.Core.Infrastructure;
 
-namespace KelimeOyunu.Core.Tests.Integration;
+namespace KelimeOyunu.Domain.Tests.Integration;
 
 internal static class GercekVeri
 {
@@ -195,19 +195,6 @@ public class VeriTutarliligiTestleri
 
 public class TurKurallariTestleri
 {
-    private sealed class SahteSkorDeposu : IEnYuksekSkorDeposu
-    {
-        public int Skor { get; set; }
-        public List<int> Yazilanlar { get; } = new();
-        public int YuksekSkoriGetir() => Skor;
-
-        public void YuksekSkoriKaydet(int skor)
-        {
-            Yazilanlar.Add(skor);
-            Skor = skor;
-        }
-    }
-
     private static KelimeVerisi Veri() => new(
         new[] { "göz" },
         new[] { "lük", "cü", "ler", "x" },
@@ -218,11 +205,7 @@ public class TurKurallariTestleri
             new KelimeKaydi("gözlükcüler", "göz", new[] { "lük", "cü", "ler" }),
         });
 
-    private static (KelimeTuru Tur, SahteSkorDeposu Depo) Olustur(int mevcutSkor = 0)
-    {
-        var depo = new SahteSkorDeposu { Skor = mevcutSkor };
-        return (new KelimeTuru(Veri(), depo, new Random(42)), depo);
-    }
+    private static KelimeTuru Olustur() => new(Veri(), new Random(42));
 
     private static void Gecersizler(KelimeTuru tur, int adet)
     {
@@ -235,7 +218,7 @@ public class TurKurallariTestleri
     [Fact]
     public void Gonder_HerCagri_TamBirHamleKullanir()
     {
-        var (tur, _) = Olustur();
+        var tur = Olustur();
 
         for (var i = 1; i <= 9; i++)
         {
@@ -252,7 +235,7 @@ public class TurKurallariTestleri
     [Fact]
     public void Gonder_OnBirinciHamle_ReddedilirVeDurumDegismez()
     {
-        var (tur, _) = Olustur();
+        var tur = Olustur();
         tur.Gonder(new[] { "lük" });
         Gecersizler(tur, 9);
         var skor = tur.ToplamSkor;
@@ -269,13 +252,13 @@ public class TurKurallariTestleri
     [InlineData(3, 4)]
     public void Gonder_GecerliKelime_PuanHesaplaKadarPuanVerir(int ekSayisi, int beklenenPuan)
     {
-        var (tur, _) = Olustur();
+        var tur = Olustur();
         var kartlar = new[] { "lük", "cü", "ler" }.Take(ekSayisi).ToArray();
 
         var sonuc = tur.Gonder(kartlar);
 
         Assert.Equal(GonderimDurumu.Gecerli, sonuc.Durum);
-        Assert.Equal(KelimeTuru.PuanHesapla(ekSayisi), sonuc.Puan);
+        Assert.Equal(OyunKurallari.PuanHesapla(ekSayisi), sonuc.Puan);
         Assert.Equal(beklenenPuan, sonuc.Puan);
         Assert.Equal(beklenenPuan, tur.ToplamSkor);
     }
@@ -283,7 +266,7 @@ public class TurKurallariTestleri
     [Fact]
     public void Gonder_GecersizKelime_SifirPuanGecersizDondurur()
     {
-        var (tur, _) = Olustur();
+        var tur = Olustur();
 
         var sonuc = tur.Gonder(new[] { "cü", "lük" });
 
@@ -296,7 +279,7 @@ public class TurKurallariTestleri
     [Fact]
     public void Gonder_AyniGecerliKelimeTekrar_ZatenBulunduSifirPuan()
     {
-        var (tur, _) = Olustur();
+        var tur = Olustur();
         tur.Gonder(new[] { "lük", "cü" });
         var skor = tur.ToplamSkor;
 
@@ -311,7 +294,7 @@ public class TurKurallariTestleri
     [Fact]
     public void Gonder_DortKart_GecersizSayilirBirHamleDuserPuanSifir()
     {
-        var (tur, _) = Olustur();
+        var tur = Olustur();
 
         var sonuc = tur.Gonder(new[] { "lük", "cü", "ler", "x" });
 
@@ -322,44 +305,10 @@ public class TurKurallariTestleri
     }
 
     [Fact]
-    public void TurSonu_SkorStoreDanBuyukse_Kaydedilir()
-    {
-        var (tur, depo) = Olustur(mevcutSkor: 1);
-        tur.Gonder(new[] { "lük" });
-        Gecersizler(tur, 9);
-
-        Assert.Equal(new[] { 2 }, depo.Yazilanlar);
-    }
-
-    [Theory]
-    [InlineData(2)]
-    [InlineData(10)]
-    public void TurSonu_SkorStoreDanBuyukDegilse_Kaydedilmez(int mevcut)
-    {
-        var (tur, depo) = Olustur(mevcutSkor: mevcut);
-        tur.Gonder(new[] { "lük" });
-        Gecersizler(tur, 9);
-
-        Assert.Empty(depo.Yazilanlar);
-        Assert.Equal(mevcut, depo.Skor);
-    }
-
-    [Fact]
-    public void TurSonuGelmeden_Kaydedilmez()
-    {
-        var (tur, depo) = Olustur();
-        tur.Gonder(new[] { "lük" });
-        Gecersizler(tur, 8);
-
-        Assert.Empty(depo.Yazilanlar);
-    }
-
-    [Fact]
     public void YeniTur_HamleVeSkoruSifirlarVeGecerliTuretmesiOlanKokSecer()
     {
         var veri = GercekVeri.Yukle();
-        var depo = new SahteSkorDeposu();
-        var tur = new KelimeTuru(veri, depo, new Random(3));
+        var tur = new KelimeTuru(veri, new Random(3));
         var denetleyici = new KelimeDenetleyici(veri);
 
         for (var i = 0; i < 25; i++)
@@ -373,7 +322,7 @@ public class TurKurallariTestleri
             tur.Gonder(new[] { "zzz" });
             tur.YeniTur();
 
-            Assert.Equal(KelimeTuru.HamleSiniri, tur.KalanHamle);
+            Assert.Equal(OyunKurallari.HamleSiniri, tur.KalanHamle);
             Assert.Equal(0, tur.ToplamSkor);
             Assert.False(tur.TurBittiMi);
         }

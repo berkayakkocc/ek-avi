@@ -1,7 +1,7 @@
-using KelimeOyunu.Core.Models;
-using KelimeOyunu.Core.Services;
+using KelimeOyunu.Domain.Models;
+using KelimeOyunu.Domain.Services;
 
-namespace KelimeOyunu.Core.Tests.Services;
+namespace KelimeOyunu.Domain.Tests.Services;
 
 public class KelimeDenetleyiciTests
 {

@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace KelimeOyunu.Core.Services;
+namespace KelimeOyunu.Domain.Services;
 
 public static class TurkceMetin
 {

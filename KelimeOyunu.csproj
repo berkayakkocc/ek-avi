@@ -63,6 +63,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="KelimeOyunu.Domain\KelimeOyunu.Domain.csproj" />
 		<ProjectReference Include="KelimeOyunu.Core\KelimeOyunu.Core.csproj" />
 	</ItemGroup>
 
@@ -70,10 +71,16 @@
 		<!-- Core ve test projelerinin kaynaklari MAUI uygulamasina dahil edilmez -->
 		<Compile Remove="KelimeOyunu.Core/**" />
 		<Compile Remove="KelimeOyunu.Core.Tests/**" />
+		<Compile Remove="KelimeOyunu.Domain/**" />
+		<Compile Remove="KelimeOyunu.Domain.Tests/**" />
 		<None Remove="KelimeOyunu.Core/**" />
 		<None Remove="KelimeOyunu.Core.Tests/**" />
+		<None Remove="KelimeOyunu.Domain/**" />
+		<None Remove="KelimeOyunu.Domain.Tests/**" />
 		<EmbeddedResource Remove="KelimeOyunu.Core/**" />
 		<EmbeddedResource Remove="KelimeOyunu.Core.Tests/**" />
+		<EmbeddedResource Remove="KelimeOyunu.Domain/**" />
+		<EmbeddedResource Remove="KelimeOyunu.Domain.Tests/**" />
 	</ItemGroup>
 
 </Project>

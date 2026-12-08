@@ -1,4 +1,4 @@
-namespace KelimeOyunu.Core.Models;
+namespace KelimeOyunu.Domain.Models;
 
 public sealed record KelimeVerisi(
     IReadOnlyList<string> Roots,

@@ -97,7 +97,7 @@ public class KelimeTuruTests
     }
 
     [Fact]
-    public void Gonder_DortKart_ReddedilirHamleSayilmaz()
+    public void Gonder_DortKart_GecersizVeBirHamleDuser()
     {
         var (tur, _) = Olustur();
 
@@ -105,7 +105,7 @@ public class KelimeTuruTests
 
         Assert.Equal(GonderimDurumu.Gecersiz, sonuc.Durum);
         Assert.Equal(0, sonuc.Puan);
-        Assert.Equal(10, tur.KalanHamle);
+        Assert.Equal(9, tur.KalanHamle);
     }
 
     [Fact]

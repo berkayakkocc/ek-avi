@@ -63,6 +63,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="KelimeOyunu.Core\KelimeOyunu.Core.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<!-- Core ve test projelerinin kaynaklari MAUI uygulamasina dahil edilmez -->
 		<Compile Remove="KelimeOyunu.Core/**" />
 		<Compile Remove="KelimeOyunu.Core.Tests/**" />

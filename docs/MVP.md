@@ -29,6 +29,7 @@
 2. **Ek zinciri:** Bir kelimede en fazla 3 ek kartı kullanılabilir.
 3. **En yüksek skor:** Cihazda Preferences ile saklanır. Yalnızca en yüksek skor saklanır; tur geçmişi tutulmaz.
 4. **Puan formülü:** Puan = ek sayısı + 1.
+5. 3'ten fazla ek içeren gönderim geçersiz sayılır ve 1 hamle düşer. Arayüz 4. kartın eklenmesini engellemelidir.
 
 ## Varsayımlar
 

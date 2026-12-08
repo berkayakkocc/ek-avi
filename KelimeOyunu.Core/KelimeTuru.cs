@@ -67,8 +67,8 @@ public sealed class KelimeTuru
     }
 
     /// <summary>
-    /// Seçilen ek kartlarıyla türetilen kelimeyi gönderir. Her giriş 1 hamle sayılır;
-    /// ancak 3'ten fazla kart (4 ve üzeri) içeren giriş reddedilir: hamle SAYILMAZ ve sonuç
+    /// Seçilen ek kartlarıyla türetilen kelimeyi gönderir. Her giriş 1 hamle sayılır.
+    /// 3'ten fazla kart (4 ve üzeri) içeren giriş geçersizdir: 1 hamle düşer ve sonuç
     /// Geçersiz (puan 0) olur.
     /// </summary>
     /// <exception cref="InvalidOperationException">Tur bitmişse.</exception>
@@ -81,12 +81,9 @@ public sealed class KelimeTuru
         }
 
         var ekler = kartlar.ToList();
-        if (ekler.Count > KelimeDenetleyici.EnFazlaEkSayisi)
-        {
-            return new GonderimSonucu(GonderimDurumu.Gecersiz, 0);
-        }
-
-        var sonuc = Degerlendir(ekler);
+        var sonuc = ekler.Count > KelimeDenetleyici.EnFazlaEkSayisi
+            ? new GonderimSonucu(GonderimDurumu.Gecersiz, 0)
+            : Degerlendir(ekler);
         HamleyiIsle();
         return sonuc;
     }

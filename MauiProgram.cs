@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using KelimeOyunu.Core;
+using Microsoft.Extensions.Logging;
 
 namespace KelimeOyunu;
 
@@ -14,6 +15,11 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
+
+		builder.Services.AddSingleton<IEnYuksekSkorDeposu, PreferencesYuksekSkorDeposu>();
+		builder.Services.AddSingleton<IKelimeAkisSaglayici, UygulamaPaketiKelimeAkisSaglayici>();
+		builder.Services.AddSingleton<OyunViewModel>();
+		builder.Services.AddTransient<MainPage>();
 
 #if DEBUG
 		builder.Logging.AddDebug();

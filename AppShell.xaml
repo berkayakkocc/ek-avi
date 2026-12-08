@@ -7,7 +7,7 @@
     Title="KelimeOyunu">
 
     <ShellContent
-        Title="Home"
+        Title="Kelime Oyunu"
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 

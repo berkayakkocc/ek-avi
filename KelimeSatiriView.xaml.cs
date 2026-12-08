@@ -6,9 +6,23 @@ public partial class KelimeSatiriView : ContentView
 	private const uint BuyumeSuresiMs = 160;
 	private const uint DonusSuresiMs = 200;
 
+	public static readonly BindableProperty KokGosterProperty = BindableProperty.Create(
+		nameof(KokGoster),
+		typeof(bool),
+		typeof(KelimeSatiriView),
+		true,
+		propertyChanged: (bindable, _, yeniDeger) => ((KelimeSatiriView)bindable).KokKutusu.IsVisible = (bool)yeniDeger);
+
 	public KelimeSatiriView()
 	{
 		InitializeComponent();
+	}
+
+	/// <summary>Satırın başındaki kök kutusunun görünüp görünmeyeceği.</summary>
+	public bool KokGoster
+	{
+		get => (bool)GetValue(KokGosterProperty);
+		set => SetValue(KokGosterProperty, value);
 	}
 
 	protected override void OnBindingContextChanged()

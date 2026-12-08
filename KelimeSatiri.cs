@@ -6,6 +6,9 @@ public sealed record EkKutusu(string Metin, bool Dolu)
 	public bool Bos => !Dolu;
 }
 
+/// <summary>Ek kartı ızgarasındaki bir kart: metni ve 4 sütunlu ızgaradaki konumu.</summary>
+public sealed record KartOgesi(string Metin, int Satir, int Sutun);
+
 /// <summary>Kelime listesindeki tek bir satır: kök kutusu, ek kutuları ve durum bilgisi.</summary>
 public sealed class KelimeSatiri
 {

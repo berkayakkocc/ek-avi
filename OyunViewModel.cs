@@ -10,6 +10,11 @@ namespace KelimeOyunu;
 public sealed class OyunViewModel : INotifyPropertyChanged
 {
 	private const string IslemHataMesaji = "İşlem sırasında bir hata oluştu. Lütfen tekrar dene.";
+	private const int UyariHamleEsigi = 3;
+	private const int KartSutunSayisi = 4;
+	private static readonly Color VarsayilanMesajRengi = Color.FromArgb("#1A1A1A");
+	private static readonly Color GecerliMesajRengi = Color.FromArgb("#2E9E4F");
+	private static readonly Color HataMesajRengi = Color.FromArgb("#C62828");
 
 	private readonly IKelimeAkisSaglayici _akisSaglayici;
 	private readonly IEnYuksekSkorDeposu _skorDeposu;
@@ -22,6 +27,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	private KelimeTuru? _tur;
 	private string _kok = string.Empty;
 	private string _mesaj = string.Empty;
+	private Color _mesajRengi = VarsayilanMesajRengi;
 	private string _kokIlerlemesi = string.Empty;
 	private int _toplamSkor;
 	private int _kalanHamle;
@@ -32,6 +38,8 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	private int _oncekiKoklerinKelimeSayisi;
 	private readonly List<BulunanKelimeKaydi> _bulunanKayitlar = new();
 	private BulunanKelimeKaydi? _yeniKayit;
+	private readonly Command _bulunanlariDegistirKomutu;
+	private bool _bulunanlarAcikMi = true;
 
 	public OyunViewModel(IKelimeAkisSaglayici akisSaglayici, IEnYuksekSkorDeposu skorDeposu, ILogger<OyunViewModel> logger, Random? rastgele = null)
 	{
@@ -43,7 +51,9 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		_gonderKomutu = new Command(Gonder, () => OyunAktifMi && SecilenEkler.Count > 0);
 		_temizleKomutu = new Command(Temizle, () => OyunAktifMi && SecilenEkler.Count > 0);
 		_yeniOyunKomutu = new Command(YeniOyun, () => _hazir);
+		_bulunanlariDegistirKomutu = new Command(() => BulunanlarAcikMi = !BulunanlarAcikMi);
 		SecilenEkler.CollectionChanged += (_, _) => SecimDegisti();
+		OncekiKoklerinKelimeleri.CollectionChanged += (_, _) => BulunanlarBilgisiniBildir();
 	}
 
 	public event PropertyChangedEventHandler? PropertyChanged;
@@ -70,11 +80,68 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 
 	public string Kok { get => _kok; private set => Ayarla(ref _kok, value); }
 
-	public string Mesaj { get => _mesaj; private set => Ayarla(ref _mesaj, value); }
+	public string Mesaj
+	{
+		get => _mesaj;
+		private set
+		{
+			MesajRengi = VarsayilanMesajRengi;
+			Ayarla(ref _mesaj, value);
+		}
+	}
+
+	/// <summary>Mesaj rengi: geçerli kelime yeşil, geçersiz ve zaten bulundu kırmızı, diğerleri varsayılan.</summary>
+	public Color MesajRengi { get => _mesajRengi; private set => Ayarla(ref _mesajRengi, value); }
 
 	public int ToplamSkor { get => _toplamSkor; private set => Ayarla(ref _toplamSkor, value); }
 
-	public int KalanHamle { get => _kalanHamle; private set => Ayarla(ref _kalanHamle, value); }
+	public int KalanHamle
+	{
+		get => _kalanHamle;
+		private set
+		{
+			if (Ayarla(ref _kalanHamle, value))
+			{
+				Bildir(nameof(KalanHamleUyari));
+			}
+		}
+	}
+
+	/// <summary>Hamle azaldığında (3 ve altı) skor satırında uyarı rengi için true olur.</summary>
+	public bool KalanHamleUyari => _hazir && _kalanHamle <= UyariHamleEsigi;
+
+	public ICommand BulunanlariDegistirKomutu => _bulunanlariDegistirKomutu;
+
+	/// <summary>"Bu turda bulunanlar" listesi açık mı; başlığa dokunarak değişir.</summary>
+	public bool BulunanlarAcikMi
+	{
+		get => _bulunanlarAcikMi;
+		private set
+		{
+			if (Ayarla(ref _bulunanlarAcikMi, value))
+			{
+				Bildir(nameof(BulunanlarBasligi));
+			}
+		}
+	}
+
+	/// <summary>Önceki köklerde bulunan kelime varsa bölüm görünür.</summary>
+	public bool BulunanlarVar => OncekiKoklerinKelimeleri.Count > 0;
+
+	public string BulunanlarBasligi
+		=> $"{(_bulunanlarAcikMi ? "▼" : "▶")} Bu turda bulunanlar ({OncekiKoklerinKelimeleri.Count})";
+
+	/// <summary>Önizlemedeki sabit yuvalar: seçilen ek kadar dolu, kalanı boş.</summary>
+	public IReadOnlyList<EkKutusu> Yuvalar
+		=> Enumerable.Range(0, KelimeDenetleyici.EnFazlaEkSayisi)
+			.Select(sira => sira < SecilenEkler.Count ? new EkKutusu(SecilenEkler[sira], true) : new EkKutusu(string.Empty, false))
+			.ToList();
+
+	public string SecimSayaci => $"{SecilenEkler.Count}/{KelimeDenetleyici.EnFazlaEkSayisi}";
+
+	/// <summary>Kartların 4 sütunlu ızgaradaki satır ve sütun konumlarıyla listesi.</summary>
+	public IReadOnlyList<KartOgesi> KartOgeleri
+		=> Kartlar.Select((kart, sira) => new KartOgesi(kart, sira / KartSutunSayisi, sira % KartSutunSayisi)).ToList();
 
 	public int YuksekSkor { get => _yuksekSkor; private set => Ayarla(ref _yuksekSkor, value); }
 
@@ -98,6 +165,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		{
 			if (Ayarla(ref _hazir, value))
 			{
+				Bildir(nameof(KalanHamleUyari));
 				Bildir(nameof(OyunAktifMi));
 				Bildir(nameof(KartEklenebilirMi));
 			}
@@ -231,6 +299,9 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		_ => "Geçersiz kelime.",
 	};
 
+	private static Color SonucRengi(GonderimDurumu durum)
+		=> durum == GonderimDurumu.Gecerli ? GecerliMesajRengi : HataMesajRengi;
+
 	private void TurDurumunuYenile()
 	{
 		if (_tur is null)
@@ -245,7 +316,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 			KalanHamle = _tur.KalanHamle;
 			TurBitti = _tur.TurBittiMi;
 			YuksekSkor = _skorDeposu.YuksekSkoriGetir();
-			KokIlerlemesi = $"Kök ilerlemesi: {_tur.KokBulunanSayisi}/{_tur.KokToplamSayisi}";
+			KokIlerlemesi = $"Kök {_tur.KokBulunanSayisi}/{_tur.KokToplamSayisi}";
 			KelimeListeleriniYenile(_tur);
 
 			Kartlar.Clear();
@@ -253,6 +324,8 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 			{
 				Kartlar.Add(kart);
 			}
+
+			Bildir(nameof(KartOgeleri));
 		}
 		catch (Exception ex)
 		{
@@ -287,8 +360,16 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	private void SecimDegisti()
 	{
 		Bildir(nameof(Onizleme));
+		Bildir(nameof(Yuvalar));
+		Bildir(nameof(SecimSayaci));
 		Bildir(nameof(KartEklenebilirMi));
 		KomutlariYenile();
+	}
+
+	private void BulunanlarBilgisiniBildir()
+	{
+		Bildir(nameof(BulunanlarVar));
+		Bildir(nameof(BulunanlarBasligi));
 	}
 
 	private void KomutlariYenile()

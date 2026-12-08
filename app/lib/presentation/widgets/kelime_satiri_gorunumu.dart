@@ -28,6 +28,7 @@ class _KelimeSatiriGorunumuState extends State<KelimeSatiriGorunumu>
   static const int _donusMs = 200;
 
   late final AnimationController _animasyon;
+  late final CurvedAnimation _opaklikEgrisi;
   late final Animation<double> _opaklik;
   late final Animation<double> _olcek;
 
@@ -39,12 +40,11 @@ class _KelimeSatiriGorunumuState extends State<KelimeSatiriGorunumu>
       duration: const Duration(milliseconds: _buyumeMs + _donusMs),
       value: 1,
     );
-    _opaklik = Tween<double>(begin: 0.4, end: 1).animate(
-      CurvedAnimation(
-        parent: _animasyon,
-        curve: const Interval(0, _buyumeMs / (_buyumeMs + _donusMs)),
-      ),
+    _opaklikEgrisi = CurvedAnimation(
+      parent: _animasyon,
+      curve: const Interval(0, _buyumeMs / (_buyumeMs + _donusMs)),
     );
+    _opaklik = Tween<double>(begin: 0.4, end: 1).animate(_opaklikEgrisi);
     _olcek = TweenSequence<double>([
       TweenSequenceItem(
         tween: Tween<double>(
@@ -72,6 +72,7 @@ class _KelimeSatiriGorunumuState extends State<KelimeSatiriGorunumu>
 
   @override
   void dispose() {
+    _opaklikEgrisi.dispose();
     _animasyon.dispose();
     super.dispose();
   }

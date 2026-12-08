@@ -13,6 +13,7 @@ import 'package:ek_avi/presentation/widgets/kelime_satiri_gorunumu.dart';
 import 'package:ek_avi/presentation/widgets/kok_kutusu.dart';
 import 'package:ek_avi/presentation/widgets/onizleme_kutulari.dart';
 import 'package:ek_avi/presentation/widgets/tur_sonu_paneli.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -21,16 +22,6 @@ import '../test_helpers/ornek_veri.dart';
 import '../test_helpers/sahte_skor_deposu.dart';
 import '../test_helpers/sahte_veri_saglayici.dart';
 import '../test_helpers/sifir_rastgele.dart';
-
-/// En kalabalık durum: iki kökte de üçer kelime, dört kart.
-const _ikiDoluKok = KelimeVerisi(['göz', 'el'], ['lük', 'cü', 'ler', 'siz'], [
-  KelimeKaydi('gözlük', 'göz', ['lük']),
-  KelimeKaydi('gözlükcü', 'göz', ['lük', 'cü']),
-  KelimeKaydi('gözlükcüler', 'göz', ['lük', 'cü', 'ler']),
-  KelimeKaydi('ellük', 'el', ['lük']),
-  KelimeKaydi('elcü', 'el', ['cü']),
-  KelimeKaydi('elsizlerlük', 'el', ['siz', 'ler', 'lük']),
-]);
 
 Future<OyunViewModel> _ac(
   WidgetTester tester, {
@@ -103,6 +94,27 @@ Finder _onizlemede(String metin) => find.descendant(
 
 Color? _renk(WidgetTester tester, String metin) =>
     tester.widget<Text>(find.text(metin)).style?.color;
+
+/// Üstteki panelden bağımsız sınama: oyun katmanı (yığının ilk çocuğu)
+/// [hedef]in merkezine gelen dokunuşu hedefe ulaştırıyor mu?
+bool _oyunKatmaniDokunusAlir(WidgetTester tester, Finder hedef) {
+  final yigin = tester.renderObject<RenderStack>(
+    find
+        .ancestor(
+          of: find.byKey(AnaEkran.oyunAlaniAnahtari),
+          matching: find.byType(Stack),
+        )
+        .first,
+  );
+  final katman = yigin.firstChild!;
+  final sonuc = BoxHitTestResult();
+  katman.hitTest(
+    sonuc,
+    position: katman.globalToLocal(tester.getCenter(hedef)),
+  );
+  final hedefNesnesi = tester.renderObject(hedef);
+  return sonuc.path.any((giris) => giris.target == hedefNesnesi);
+}
 
 /// Kaydırma yedeği devreye girmemiş ve Gönder/Temizle ekranın içinde olmalı.
 void _kaydirmadanSigar(WidgetTester tester, double yukseklik) {
@@ -221,6 +233,15 @@ void main() {
     tester,
   ) async {
     final vm = await _ac(tester);
+    final alttakiler = [
+      _kart('lük'),
+      _dugme(UiMetinleri.gonder),
+      _dugme(UiMetinleri.temizle),
+    ];
+    // Sınama yönteminin kendisi: panel yokken dokunuş hedefe ulaşır.
+    for (final hedef in alttakiler) {
+      expect(_oyunKatmaniDokunusAlir(tester, hedef), isTrue);
+    }
     await _gonder(tester, ['lük']);
     for (var i = 1; i < OyunKurallari.hamleSiniri; i++) {
       await _gonder(tester, ['cü']);
@@ -230,10 +251,10 @@ void main() {
     expect(find.text(UiMetinleri.turBitti), findsOneWidget);
     expect(find.text(UiMetinleri.turSkoru(2)), findsOneWidget);
     expect(find.text(UiMetinleri.yuksekSkor(4)), findsOneWidget);
-    // Alttaki oyun alanı dokunuşları almaz.
-    await tester.tap(_kart('lük'), warnIfMissed: false);
-    await tester.pump();
-    expect(vm.secilenEkler, isEmpty);
+    // Alttaki oyun alanı, panel örtmese de dokunuş almaz.
+    for (final hedef in alttakiler) {
+      expect(_oyunKatmaniDokunusAlir(tester, hedef), isFalse);
+    }
 
     await _dokun(tester, _dugme(UiMetinleri.yeniOyun));
 
@@ -265,6 +286,52 @@ void main() {
 
     await _dokun(tester, find.text(UiMetinleri.bulunanlarBasligi(false, 3)));
     expect(satirlar, findsWidgets);
+  });
+
+  /// İlk kökün üç kelimesini bulur; "bulunanlar" bölümü ortaya çıkar.
+  Future<OyunViewModel> kokDegistir(WidgetTester tester, Size boyut) async {
+    final vm = await _ac(tester, veri: OrnekVeri.ikiDoluKok(), boyut: boyut);
+    await _gonder(tester, ['lük']);
+    await _gonder(tester, ['lük', 'cü']);
+    await _gonder(tester, ['lük', 'cü', 'ler']);
+    return vm;
+  }
+
+  final listeSatirlari = find.descendant(
+    of: find.byType(BulunanlarBolumu),
+    matching: find.byType(KelimeSatiriGorunumu),
+  );
+
+  testWidgets('listeye yer yoksa başlık kapalı görünür ve açılmaz', (
+    tester,
+  ) async {
+    final vm = await kokDegistir(tester, const Size(360, 540));
+
+    expect(listeSatirlari, findsNothing);
+    expect(find.text(UiMetinleri.bulunanlarBasligi(true, 3)), findsNothing);
+    final kapali = find.text(UiMetinleri.bulunanlarBasligi(false, 3));
+    expect(kapali, findsOneWidget);
+
+    await tester.tap(kapali, warnIfMissed: false);
+    await tester.pump();
+
+    expect(kapali, findsOneWidget);
+    expect(listeSatirlari, findsNothing);
+    // Kullanıcının tercihi değişmez; yer açılınca liste yine görünür.
+    expect(vm.bulunanlarAcikMi, isTrue);
+  });
+
+  testWidgets('yalnız dar yerleşimde sığan liste kapatılıp yeniden açılır', (
+    tester,
+  ) async {
+    await kokDegistir(tester, const Size(360, 570));
+    expect(listeSatirlari, findsWidgets);
+
+    await _dokun(tester, find.text(UiMetinleri.bulunanlarBasligi(true, 3)));
+    expect(listeSatirlari, findsNothing);
+
+    await _dokun(tester, find.text(UiMetinleri.bulunanlarBasligi(false, 3)));
+    expect(listeSatirlari, findsWidgets);
   });
 
   testWidgets('kalıcı depo yoksa engellemeyen bilgi satırı görünür', (
@@ -306,7 +373,7 @@ void main() {
     ) async {
       await _ac(
         tester,
-        veri: _ikiDoluKok,
+        veri: OrnekVeri.ikiDoluKok(),
         rekorKalici: false,
         boyut: boyut,
         bosluk: bosluk,

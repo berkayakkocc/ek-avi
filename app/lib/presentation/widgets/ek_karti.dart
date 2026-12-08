@@ -22,7 +22,11 @@ class _EkKartiState extends State<EkKarti> {
 
   bool _basili = false;
 
-  void _basiliAta(bool deger) => setState(() => _basili = deger);
+  void _basiliAta(bool deger) {
+    // Parmak kalkmadan kart ağaçtan çıkarsa olay yine de gelebilir.
+    if (!mounted) return;
+    setState(() => _basili = deger);
+  }
 
   @override
   Widget build(BuildContext context) {

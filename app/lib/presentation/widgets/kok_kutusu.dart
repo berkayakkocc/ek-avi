@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../tema/olculer.dart';
 import '../tema/renkler.dart';
 import '../tema/uygulama_temasi.dart';
+import '../tema/yazi_olcegi.dart';
 
 /// Kökün büyük yazıldığı tek yer.
 class KokKutusu extends StatelessWidget {
@@ -10,14 +11,23 @@ class KokKutusu extends StatelessWidget {
 
   final String kok;
 
+  static double yukseklik(BuildContext context) => YaziOlcegi.yukseklik(
+    context,
+    taban: Olculer.kokYuksekligi,
+    yazi: Yazilar.kok,
+  );
+
   @override
   Widget build(BuildContext context) => Container(
-    height: Olculer.kokYuksekligi,
+    height: yukseklik(context),
     alignment: Alignment.center,
     decoration: BoxDecoration(
       color: Renkler.primary,
       borderRadius: BorderRadius.circular(Olculer.buyukKose),
     ),
-    child: Text(kok, style: Yazilar.kok),
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(kok, style: Yazilar.kok),
+    ),
   );
 }

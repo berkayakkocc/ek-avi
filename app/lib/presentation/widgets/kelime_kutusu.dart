@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../tema/olculer.dart';
 import '../tema/renkler.dart';
 import '../tema/uygulama_temasi.dart';
+import '../tema/yazi_olcegi.dart';
 import 'kesik_cerceve.dart';
 
 /// Kelime satırındaki tek kutucuk: kök, bulunan ek ya da boş "?".
@@ -20,11 +21,17 @@ class KelimeKutusu extends StatelessWidget {
   final String metin;
   final Color? _dolgu;
 
+  static double yukseklik(BuildContext context) => YaziOlcegi.yukseklik(
+    context,
+    taban: Olculer.kutuYuksekligi,
+    yazi: Yazilar.kutu,
+  );
+
   @override
   Widget build(BuildContext context) {
     final dolgu = _dolgu;
     final icerik = Container(
-      height: Olculer.kutuYuksekligi,
+      height: yukseklik(context),
       constraints: const BoxConstraints(minWidth: Olculer.kutuEnAzGenislik),
       padding: const EdgeInsets.symmetric(horizontal: Olculer.bosluk8),
       decoration: dolgu == null

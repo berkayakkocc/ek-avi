@@ -45,6 +45,17 @@ abstract final class OrnekVeri {
     ],
   );
 
+  /// En kalabalık ekran: iki kökte de üçer kelime, dört kart.
+  static KelimeVerisi ikiDoluKok() =>
+      const KelimeVerisi(['göz', 'el'], ['lük', 'cü', 'ler', 'siz'], [
+        KelimeKaydi('gözlük', 'göz', ['lük']),
+        KelimeKaydi('gözlükcü', 'göz', ['lük', 'cü']),
+        KelimeKaydi('gözlükcüler', 'göz', ['lük', 'cü', 'ler']),
+        KelimeKaydi('ellük', 'el', ['lük']),
+        KelimeKaydi('elcü', 'el', ['cü']),
+        KelimeKaydi('elsizlerlük', 'el', ['siz', 'ler', 'lük']),
+      ]);
+
   /// Tek kök, tek kelime.
   static KelimeVerisi tekKelime() => const KelimeVerisi(['göz'], ['lük'], [
     KelimeKaydi('gözlük', 'göz', ['lük']),

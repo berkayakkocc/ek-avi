@@ -1,0 +1,54 @@
+## .NET / MAUI standart .gitignore
+
+# Derleme çıktıları
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userprefs
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.cache
+*.ncrunchsolution
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+*.VC.VC.opendb
+*.VC.db-journal
+*.pidb
+*.pdb.info
+
+# Test sonuçları ve kapsam
+TestResults/
+coverage*.xml
+coverage*.json
+*.trx
+[Ll]ocalTestResults/
+
+# NuGet
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+.nuget/
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# Yerel ayarlar ve gizli dosyalar
+*.env
+*.local.json
+appsettings.Development.json
+secrets.json

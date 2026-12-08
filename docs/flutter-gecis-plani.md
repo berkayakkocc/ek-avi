@@ -1,0 +1,117 @@
+# Ek Avı — Flutter + .NET API geçiş planı
+
+**Durum:** Aşama 1 uygulandı. Yedek: etiket `maui-v1`.
+
+## Hedef yapı
+
+```
+app/        Flutter uygulaması (Windows + Android)
+api/        .NET: Domain, Application, Infrastructure, TestHelpers, Tests, KelimeOyunu (MAUI, Aşama 10'a kadar), + Api (sonraki faz)
+shared/     kelimeler.json (tek veri kaynağı) + testler/ (ortak test vakaları JSON)
+docs/       MVP.md, tasarim.md, bu plan
+```
+
+MAUI projesi `api/KelimeOyunu/` altında duruyor ve en son, Flutter tarafı paritesi kanıtlandıktan sonra kaldırılır (Aşama 10).
+
+## Alınmış kararlar (plan bunlara uyar)
+
+1. Çevrimdışı oyun: kelime denetimi ve tr-TR normalizasyonu Dart'ta da yazılır. API yalnızca günün kökü, skor tablosu ve kelime listesi güncellemelerini sağlar (sonraki faz).
+2. Tek kaynak: kurallar ve kelimeler `shared/` altında. C# ve Dart testleri `shared/testler/` içindeki aynı vakaları çalıştırır.
+3. Flutter katmanları: `domain / application / infrastructure / presentation`. Soyutlar ayrı klasörde.
+4. MVP.md'deki 7 karar ve tasarim.md aynen korunur.
+5. State management: Provider + ChangeNotifier.
+6. Flutter aşamaları için generic `flutter-developer` agent'ı kurulur. Aşama 4'ten önce ayrı adımda kurulur. `mobil-developer` yalnızca MAUI içindir.
+
+## Kurallar (her aşama için geçerli)
+
+- Her aşama küçük, tek başına derlenip test edilebilir ve ayrı commit olur.
+- Test-first: önce başarısız test, sonra en az kod, sonra temizlik.
+- Kapsam hedefi %80 (C# ve Dart). Bitti sayılması için code-reviewer APPROVE şarttır (proje CLAUDE.md ve ~/.claude/CLAUDE.md).
+- Commit yalnızca kullanıcı istediğinde atılır.
+
+## Aşamalar
+
+### Aşama 1 — C# projelerini `api/` altına taşı (uygulandı)
+- **Amaç:** Domain, Application, Infrastructure, TestHelpers, üç test projesi ve MAUI projesi `api/` altına taşındı. `git mv` ile geçmiş korunur. İç klasör yapıları değişmedi.
+- **Yapan:** backend-developer. senior-agent koordine eder.
+- **Bitti kriteri:** `dotnet test` yeşil (96 test). MAUI Windows hedefi derleniyor ve açılıyor. Sln ve csproj yolları güncel.
+- **Risk:** Veri dosyası yolu (`..\KelimeOyunu\Resources\Raw\kelimeler.json`) test csproj'larında bağlandı. Aşama 2'de bu bağlantı `shared/` yoluna geçer.
+- **Flutter notu:** Yok, bu aşama yalnızca .NET.
+
+### Aşama 2 — Kelime verisini `shared/` altına taşı
+- **Amaç:** `Resources/Raw/kelimeler.json` → `shared/kelimeler.json`. Veri yükleyicilerinin ve test csproj bağlantılarının yolu güncellenir.
+- **Yapan:** backend-developer.
+- **Bitti kriteri:** `dotnet test` yeşil. Veri tutarlılık testleri (`root + affixes == word`, tekil kelimeler, geçerli kart ve kök referansları) yeni yoldan okur.
+- **Risk:** MAUI'nin `Resources/Raw` paketlemesi bozulabilir. Geçici olarak MAUI bağlantısı (`MauiAsset`) yeni yola yönlendirilir.
+
+### Aşama 3 — Ortak test vakaları (`shared/testler/`)
+- **Amaç:** Kurallara dayalı test vakalarını JSON'a taşımak: geçerli kelimeler, 4 kart reddi, tur kuralları (10 hamle, puan, "zaten bulundu", yüksek skor), tr-TR normalizasyonu (`İ==i`, `I==ı`, `i!=ı`).
+- **Yapan:** backend-developer. C# testleri bu JSON'u okuyacak şekilde yeniden bağlanır.
+- **Bitti kriteri:** Aynı JSON'daki vakalar C# testlerinde geçer. Vaka dosyası şeması belgelenmiş.
+- **Risk:** JSON şeması C# ile Dart'ta farklı okunabilir. Şema tek bir yerde (`shared/testler/README.md`) tanımlanır.
+- **Flutter notu:** Dart'ta `dart:io` ile bu JSON okunur. Testler `app/` içinden çalıştığı için göreli yol `../shared` olur.
+
+### Aşama 4 — Flutter iskeleti (`app/`)
+- **Amaç:** `flutter create` ile Windows ve Android hedefli proje. Katman klasörleri (`domain/`, `application/`, `infrastructure/`, `presentation/`). Boş bir ekran ve bir örnek test.
+- **Yapan:** flutter-developer (generic). Aşama 4'ten önce kurulur.
+- **Bitti kriteri:** `flutter test` ve `flutter build windows` çalışır. `flutter analyze` hatasız.
+- **Risk:** Flutter sürümü değişirse paketler güncellenir. Sürüm `pubspec.yaml` ve `.fvmrc` ile sabitlenir.
+- **Flutter notu:** `pubspec.yaml` paket bağımlılıklarını, `main()` ise giriş noktasını tanımlar. Widget her şeydir: arayüz ve düzen de widget'tır.
+
+### Aşama 5 — Domain (Dart)
+- **Amaç:** `TurkceMetin` (tr-TR normalizasyonu), `OyunKurallari` sabitleri (10 hamle, en fazla 3 ek, puan = ek + 1), `KelimeDenetleyici`, `KelimeTuru` modelleri.
+- **Yapan:** flutter-developer, test-first.
+- **Bitti kriteri:** Aşama 3'teki ortak vakalar Dart testinde geçer. Domain bağımlılıksız (yalnızca Dart SDK).
+- **Risk:** Dart'ın `toLowerCase()` metodu tr-TR'ye göre çalışmaz. `İ` ve `I` dönüşümü açıkça yazılır: önce `İ→i`, `I→ı`, sonra küçük harf.
+- **Flutter notu:** Dart'ta `String` ve `List` değişmezdir. Sabitler `const` ile tanımlanır.
+
+### Aşama 6 — Application (tur durumu)
+- **Amaç:** Tur kullanım senaryoları: kelime gönderme, kart ekleme (4. kart reddi), hamle sayacı, puan, tekrar kontrolü, kök tamamlanınca yeni kök.
+- **Yapan:** flutter-developer, test-first.
+- **Bitti kriteri:** Tur kuralları testleri geçer. Application yalnızca Domain'e bağlı. Soyut portlar `application/ports/` altında.
+- **Risk:** Kök değişiminde hamle sayacının sıfırlanmaması kritik. Ayrı test yazılır.
+- **Flutter notu:** Saf Dart sınıfları Flutter'a bağlı değildir, bu yüzden kolay test edilir.
+
+### Aşama 7 — Infrastructure (Dart)
+- **Amaç:** Kelime deposu (`shared/kelimeler.json` kopyasını okur) ve yüksek skor deposu (`shared_preferences` paketi).
+- **Yapan:** flutter-developer, test-first.
+- **Bitti kriteri:** Yüksek skor tur sonrası kalıcı. Yeniden açılışta son en yüksek skor okunur (MVP kabul kriteri 8).
+- **Risk:** Flutter asset'leri `app/` dışından okunamaz. Çözüm: `app/assets/kelimeler.json` dosyası `shared/` ile byte-byte eşit olmalı. Bunu Dart testi kontrol eder. Kopyalama betiği gerekmez.
+- **Flutter notu:** `Future` ve `async/await` ile dosya ve kalıcı depolama okunur.
+
+### Aşama 8 — Presentation (ekranlar)
+- **Amaç:** Tasarım (`docs/tasarim.md`) ve MVP kabul kriterlerine göre ekranlar. Türkçe metinler tek bir sınıfta. Renk ve yazı stilleri tek temada (`ThemeData`).
+- **Yapan:** flutter-developer. ui-designer yalnızca tasarım değişirse çağrılır.
+- **Bitti kriteri:** Widget testleri geçer. Gönder ve Temizle alt yarıda; tur sonu paneli üstte. Windows ve Android'de elle kabul testi.
+- **Risk:** Telefonda kaydırmadan sığma. `Grid`, `Row`, `Column` kullanılır. MAUI'deki `FlexLayout` yasağı kalkar ama Android sorunu tekrarlanmaz diye not edilir.
+- **Flutter notu:** `StatelessWidget` ve `StatefulWidget` farkı. State management olarak Provider + ChangeNotifier uygulanır (MAUI'deki ViewModel + `INotifyPropertyChanged` karşılığı).
+
+### Aşama 9 — Kabul ve paralel doğrulama
+- **Amaç:** MVP kabul kriterleri 1–8 Flutter sürümünde tek tek doğrulanır. Uçak modunda Windows ve Android'de tam tur oynanır.
+- **Yapan:** Kullanıcı elle doğrular. flutter-developer kontrol listesini hazırlar.
+- **Bitti kriteri:** Kabul kriterlerinin tamamı işaretli. Tüm testler yeşil.
+- **Risk:** Windows ve Android'de davranış farkı (klavye, yazı tipi).
+
+### Aşama 10 — MAUI kaldırma
+- **Amaç:** `api/KelimeOyunu/` altındaki MAUI projesi (`Views/`, `ViewModels/`, `Controls/`, `Platforms/`, `Resources/Styles/`, `Metinler/`, `Infrastructure/`) silinir. Sln'den çıkarılır.
+- **Yapan:** backend-developer (dosya ve sln düzeni).
+- **Bitti kriteri:** Aşama 9 bitti. `maui-v1` etiketi yedek olarak duruyor. `api/` ve `app/` derleniyor.
+- **Risk:** Geri alma için yalnızca `maui-v1` etiketi var. Kaldırma ayrı commit olur.
+
+### Aşama 11 — API (bu planın dışında, ayrı plan)
+- **Amaç:** ASP.NET Core Api projesi: günün kökü, skor tablosu, kelime listesi güncellemesi.
+- **Bitti kriteri:** Ayrı plan yazılır. Bu planın konusu değildir.
+
+## CLAUDE.md'de değişmesi gerekenler (şimdi değiştirilmez)
+
+Proje CLAUDE.md dosyası:
+- **Proje ve Projeler:** MAUI'den Flutter + `api/` yapısına.
+- **Kaynaklar:** Veri yolu `Resources/Raw/kelimeler.json` → `shared/kelimeler.json`. Ortak testler için `shared/testler/` eklenir.
+- **Alan modeli:** Değişmez.
+- **Zorunlu testler:** Ortak vakaların C# ve Dart'ta aynı şekilde çalıştığı kuralı eklenir.
+- **Mimari sınırlar:** MAUI maddeleri (FlexLayout, `Colors.xaml`, ViewModel renk anahtarı, `KelimeVerisiSaglayici`) Flutter karşılıklarına çevrilir. Proje yolları `api/` altına.
+- **Komutlar:** `dotnet test` ve MAUI build yolları `api/` altına. `flutter test` ve `flutter build windows` eklenir. Android çalıştırma komutu MAUI'den çıkar.
+- **Tek kaynak (DRY):** Renkler `Colors.xaml` yerine Flutter temasında, Türkçe metinler `Metinler/` yerine Dart metin sınıfında.
+
+Kullanıcı CLAUDE.md (`~/.claude/CLAUDE.md`):
+- MAUI ve mobil-developer agent'ına dair satırlar. Flutter aşamaları için flutter-developer akışı eklenir.

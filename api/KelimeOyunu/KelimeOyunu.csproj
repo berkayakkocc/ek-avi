@@ -63,34 +63,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="KelimeOyunu.Domain\KelimeOyunu.Domain.csproj" />
-		<ProjectReference Include="KelimeOyunu.Application\KelimeOyunu.Application.csproj" />
-		<ProjectReference Include="KelimeOyunu.Infrastructure\KelimeOyunu.Infrastructure.csproj" />
+		<ProjectReference Include="..\KelimeOyunu.Domain\KelimeOyunu.Domain.csproj" />
+		<ProjectReference Include="..\KelimeOyunu.Application\KelimeOyunu.Application.csproj" />
+		<ProjectReference Include="..\KelimeOyunu.Infrastructure\KelimeOyunu.Infrastructure.csproj" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<!-- Katman ve test projelerinin kaynaklari MAUI uygulamasina dahil edilmez -->
-		<Compile Remove="KelimeOyunu.Domain/**" />
-		<Compile Remove="KelimeOyunu.Domain.Tests/**" />
-		<Compile Remove="KelimeOyunu.Application/**" />
-		<Compile Remove="KelimeOyunu.Application.Tests/**" />
-		<Compile Remove="KelimeOyunu.Infrastructure/**" />
-		<Compile Remove="KelimeOyunu.Infrastructure.Tests/**" />
-		<Compile Remove="KelimeOyunu.TestHelpers/**" />
-		<None Remove="KelimeOyunu.Domain/**" />
-		<None Remove="KelimeOyunu.Domain.Tests/**" />
-		<None Remove="KelimeOyunu.Application/**" />
-		<None Remove="KelimeOyunu.Application.Tests/**" />
-		<None Remove="KelimeOyunu.Infrastructure/**" />
-		<None Remove="KelimeOyunu.Infrastructure.Tests/**" />
-		<None Remove="KelimeOyunu.TestHelpers/**" />
-		<EmbeddedResource Remove="KelimeOyunu.Domain/**" />
-		<EmbeddedResource Remove="KelimeOyunu.Domain.Tests/**" />
-		<EmbeddedResource Remove="KelimeOyunu.Application/**" />
-		<EmbeddedResource Remove="KelimeOyunu.Application.Tests/**" />
-		<EmbeddedResource Remove="KelimeOyunu.Infrastructure/**" />
-		<EmbeddedResource Remove="KelimeOyunu.Infrastructure.Tests/**" />
-		<EmbeddedResource Remove="KelimeOyunu.TestHelpers/**" />
-	</ItemGroup>
 
 </Project>

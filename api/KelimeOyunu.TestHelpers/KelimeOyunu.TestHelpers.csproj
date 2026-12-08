@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\Resources\Raw\kelimeler.json" Link="kelimeler.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\KelimeOyunu\Resources\Raw\kelimeler.json" Link="kelimeler.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

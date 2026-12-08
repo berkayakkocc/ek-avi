@@ -3,21 +3,21 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu", "KelimeOyunu.csproj", "{505E7B75-717F-4E0C-B404-8292EF5F34BD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu", "api\KelimeOyunu\KelimeOyunu.csproj", "{505E7B75-717F-4E0C-B404-8292EF5F34BD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Domain", "KelimeOyunu.Domain\KelimeOyunu.Domain.csproj", "{B5357022-2A08-4D76-A3E9-B7B08710CEBD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Domain", "api\KelimeOyunu.Domain\KelimeOyunu.Domain.csproj", "{B5357022-2A08-4D76-A3E9-B7B08710CEBD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Domain.Tests", "KelimeOyunu.Domain.Tests\KelimeOyunu.Domain.Tests.csproj", "{5B2F8C54-545A-4B03-8481-46EDE2F6386B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Domain.Tests", "api\KelimeOyunu.Domain.Tests\KelimeOyunu.Domain.Tests.csproj", "{5B2F8C54-545A-4B03-8481-46EDE2F6386B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Application", "KelimeOyunu.Application\KelimeOyunu.Application.csproj", "{19CA1837-FB7F-4FEC-BBA2-F76C2C7C2292}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Application", "api\KelimeOyunu.Application\KelimeOyunu.Application.csproj", "{19CA1837-FB7F-4FEC-BBA2-F76C2C7C2292}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Application.Tests", "KelimeOyunu.Application.Tests\KelimeOyunu.Application.Tests.csproj", "{6A99EC1D-DC7E-4782-A423-ED10B9C1627B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Application.Tests", "api\KelimeOyunu.Application.Tests\KelimeOyunu.Application.Tests.csproj", "{6A99EC1D-DC7E-4782-A423-ED10B9C1627B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Infrastructure", "KelimeOyunu.Infrastructure\KelimeOyunu.Infrastructure.csproj", "{BD529814-35DC-4B5F-B2CB-5DC1509C9E04}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Infrastructure", "api\KelimeOyunu.Infrastructure\KelimeOyunu.Infrastructure.csproj", "{BD529814-35DC-4B5F-B2CB-5DC1509C9E04}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Infrastructure.Tests", "KelimeOyunu.Infrastructure.Tests\KelimeOyunu.Infrastructure.Tests.csproj", "{5062F7AC-DE6D-43CD-BA9F-56CA44B59D0D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Infrastructure.Tests", "api\KelimeOyunu.Infrastructure.Tests\KelimeOyunu.Infrastructure.Tests.csproj", "{5062F7AC-DE6D-43CD-BA9F-56CA44B59D0D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.TestHelpers", "KelimeOyunu.TestHelpers\KelimeOyunu.TestHelpers.csproj", "{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.TestHelpers", "api\KelimeOyunu.TestHelpers\KelimeOyunu.TestHelpers.csproj", "{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -21,7 +21,7 @@ Bu dosya proje kökünden okunur. Genel geliştirme akışı kullanıcının `~/
 - Her gönderim 1 hamledir; tur 10 hamlede biter. Puan = ek sayısı + 1.
 - Aynı kelime bir turda ikinci kez gönderilirse "zaten bulundu" olur ve 0 puan verir.
 - Bir kökün listedeki tüm geçerli kelimeleri bulununca aynı turda yeni kök gelir; hamle sayacı sıfırlanmaz.
-- Veri dosyası: `Resources/Raw/kelimeler.json`. Anahtarlar: `roots`, `cards`, `words` (her kelimede `word`, `root`, `affixes`). Her kökte 3 geçerli kelime var.
+- Veri dosyası: `Resources/Raw/kelimeler.json`. Anahtarlar: `roots`, `cards`, `words` (her kelimede `word`, `root`, `affixes`). Her kökte en az 1 geçerli türetme bulunur; kelime sayısı kökten köke değişebilir.
 - Başlıca tipler: `KelimeDeposu.Yukle`, `KelimeDenetleyici.GecerliMi`, `KelimeTuru`, `IEnYuksekSkorDeposu`.
 - Türkçe metin karşılaştırması `TurkceMetin.Normalize` ile ve `tr-TR` kültürüyle yapılır: `İ` = `i`, `I` = `ı`; `i` ≠ `ı`, `İ` ≠ `ı`, `I` ≠ `i`, `İ` ≠ `I`.
 

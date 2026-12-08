@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\KelimeOyunu.Domain\KelimeOyunu.Domain.csproj" />
     <ProjectReference Include="..\KelimeOyunu.Application\KelimeOyunu.Application.csproj" />
+    <ProjectReference Include="..\KelimeOyunu.TestHelpers\KelimeOyunu.TestHelpers.csproj" />
   </ItemGroup>
 
 </Project>

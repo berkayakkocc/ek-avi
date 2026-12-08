@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:KelimeOyunu.Models"
+             xmlns:metinler="clr-namespace:KelimeOyunu.Metinler"
              xmlns:vm="clr-namespace:KelimeOyunu.ViewModels"
              xmlns:controls="clr-namespace:KelimeOyunu.Controls"
              x:Class="KelimeOyunu.Views.MainPage"
@@ -25,7 +26,7 @@
                         <VisualState x:Name="Normal" />
                         <VisualState x:Name="Pressed">
                             <VisualState.Setters>
-                                <Setter Property="BackgroundColor" Value="#CFC3EE" />
+                                <Setter Property="BackgroundColor" Value="{StaticResource KartMorBasili}" />
                                 <Setter Property="Scale" Value="0.96" />
                             </VisualState.Setters>
                         </VisualState>
@@ -112,10 +113,10 @@
                 </Border.StrokeShape>
                 <Grid ColumnDefinitions="*,*,*">
                     <Label Grid.Column="0" Text="{Binding ToplamSkor, StringFormat='Puan {0}'}"
-                           FontSize="16" TextColor="{StaticResource Metin}"
+                           Style="{StaticResource SkorSatiriYazisi}"
                            HorizontalOptions="Center" VerticalOptions="Center" />
                     <Label Grid.Column="1" Text="{Binding KalanHamle, StringFormat='Kalan {0}'}"
-                           FontSize="16" TextColor="{StaticResource Metin}"
+                           Style="{StaticResource SkorSatiriYazisi}"
                            HorizontalOptions="Center" VerticalOptions="Center">
                         <Label.Triggers>
                             <DataTrigger TargetType="Label" Binding="{Binding KalanHamleUyari}" Value="True">
@@ -124,7 +125,7 @@
                         </Label.Triggers>
                     </Label>
                     <Label Grid.Column="2" Text="{Binding KokIlerlemesi}"
-                           FontSize="16" TextColor="{StaticResource Metin}"
+                           Style="{StaticResource SkorSatiriYazisi}"
                            HorizontalOptions="Center" VerticalOptions="Center" />
                 </Grid>
             </Border>
@@ -171,13 +172,13 @@
                                 <Border IsVisible="{Binding Bos}" Stroke="{StaticResource BosCerceve}"
                                         StrokeThickness="2" StrokeDashArray="3,2" BackgroundColor="Transparent">
                                     <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="8" />
+                                        <RoundRectangle CornerRadius="{StaticResource KutuKoseYaricapi}" />
                                     </Border.StrokeShape>
                                 </Border>
                                 <Border IsVisible="{Binding Dolu}" BackgroundColor="{StaticResource KartMor}"
                                         Stroke="{StaticResource KartMor}" StrokeThickness="2">
                                     <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="8" />
+                                        <RoundRectangle CornerRadius="{StaticResource KutuKoseYaricapi}" />
                                     </Border.StrokeShape>
                                     <Label Text="{Binding Metin}" FontSize="18" FontAttributes="Bold"
                                            TextColor="{StaticResource KartYazi}"
@@ -249,11 +250,11 @@
                 <RoundRectangle CornerRadius="16" />
             </Border.StrokeShape>
             <VerticalStackLayout Spacing="12" VerticalOptions="Center">
-                <Label Text="Tur bitti!" FontSize="22" FontAttributes="Bold"
+                <Label Text="{x:Static metinler:UiMetinleri.TurBitti}" FontSize="22" FontAttributes="Bold"
                        TextColor="{StaticResource Metin}" HorizontalOptions="Center" />
-                <Label Text="{Binding ToplamSkor, StringFormat='Tur skoru: {0}'}" FontSize="18"
+                <Label Text="{Binding ToplamSkor, StringFormat={x:Static metinler:UiMetinleri.TurSkoruBicimi}}" FontSize="18"
                        TextColor="{StaticResource Metin}" HorizontalOptions="Center" />
-                <Label Text="{Binding YuksekSkor, StringFormat='En yüksek skor: {0}'}" FontSize="18"
+                <Label Text="{Binding YuksekSkor, StringFormat={x:Static metinler:UiMetinleri.YuksekSkorBicimi}}" FontSize="18"
                        TextColor="{StaticResource Metin}" HorizontalOptions="Center" />
                 <Button Text="Yeni oyun" Style="{StaticResource GonderDugmesi}"
                         Command="{Binding YeniOyunKomutu}" />

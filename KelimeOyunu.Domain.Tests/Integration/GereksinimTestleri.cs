@@ -2,48 +2,9 @@ using System.Globalization;
 using KelimeOyunu.Domain.Models;
 using KelimeOyunu.Domain.Rules;
 using KelimeOyunu.Domain.Services;
-using KelimeOyunu.Infrastructure.Veri;
+using KelimeOyunu.TestHelpers.Veri;
 
 namespace KelimeOyunu.Domain.Tests.Integration;
-
-internal static class GercekVeri
-{
-    public static KelimeVerisi Yukle()
-    {
-        using var dosya = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "kelimeler.json"));
-        return KelimeDeposu.Yukle(dosya);
-    }
-
-    public static string Norm(string s) => TurkceMetin.Normalize(s);
-
-    public static string Anahtar(string kok, IEnumerable<string> ekler)
-        => string.Join('+', new[] { kok }.Concat(ekler).Select(Norm));
-
-    public static IEnumerable<List<string>> Diziler(IReadOnlyList<string> kartlar, int enAz, int enCok)
-    {
-        var simdiki = new List<List<string>> { new() };
-        for (var uzunluk = 1; uzunluk <= enCok; uzunluk++)
-        {
-            var sonraki = new List<List<string>>();
-            foreach (var onek in simdiki)
-            {
-                foreach (var kart in kartlar)
-                {
-                    sonraki.Add(new List<string>(onek) { kart });
-                }
-            }
-
-            simdiki = sonraki;
-            if (uzunluk >= enAz)
-            {
-                foreach (var dizi in simdiki)
-                {
-                    yield return dizi;
-                }
-            }
-        }
-    }
-}
 
 public class GecerliKelimeKabulTestleri
 {
@@ -134,17 +95,7 @@ public class GecerliKelimeKabulTestleri
 
 public class TurKurallariTestleri
 {
-    private static KelimeVerisi Veri() => new(
-        new[] { "göz" },
-        new[] { "lük", "cü", "ler", "x" },
-        new[]
-        {
-            new KelimeKaydi("gözlük", "göz", new[] { "lük" }),
-            new KelimeKaydi("gözlükcü", "göz", new[] { "lük", "cü" }),
-            new KelimeKaydi("gözlükcüler", "göz", new[] { "lük", "cü", "ler" }),
-        });
-
-    private static KelimeTuru Olustur() => new(Veri(), new Random(42));
+    private static KelimeTuru Olustur() => new(OrnekVeri.Goz(), new Random(42));
 
     private static void Gecersizler(KelimeTuru tur, int adet)
     {

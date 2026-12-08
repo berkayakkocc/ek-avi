@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Infrastructure"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Infrastructure.Tests", "KelimeOyunu.Infrastructure.Tests\KelimeOyunu.Infrastructure.Tests.csproj", "{5062F7AC-DE6D-43CD-BA9F-56CA44B59D0D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.TestHelpers", "KelimeOyunu.TestHelpers\KelimeOyunu.TestHelpers.csproj", "{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -111,6 +113,18 @@ Global
 		{5062F7AC-DE6D-43CD-BA9F-56CA44B59D0D}.Release|x64.Build.0 = Release|Any CPU
 		{5062F7AC-DE6D-43CD-BA9F-56CA44B59D0D}.Release|x86.ActiveCfg = Release|Any CPU
 		{5062F7AC-DE6D-43CD-BA9F-56CA44B59D0D}.Release|x86.Build.0 = Release|Any CPU
+		{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}.Debug|x64.Build.0 = Debug|Any CPU
+		{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}.Debug|x86.Build.0 = Debug|Any CPU
+		{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}.Release|x64.ActiveCfg = Release|Any CPU
+		{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}.Release|x64.Build.0 = Release|Any CPU
+		{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}.Release|x86.ActiveCfg = Release|Any CPU
+		{1659255E-2ADB-4C72-B0A9-66E5113ADA1F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

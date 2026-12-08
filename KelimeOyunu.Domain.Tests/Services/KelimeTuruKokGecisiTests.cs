@@ -1,27 +1,14 @@
 using KelimeOyunu.Domain.Models;
 using KelimeOyunu.Domain.Rules;
 using KelimeOyunu.Domain.Services;
-using KelimeOyunu.Domain.Tests.Integration;
+using KelimeOyunu.TestHelpers.Veri;
 
 namespace KelimeOyunu.Domain.Tests.Services;
 
 public class KelimeTuruKokGecisiTests
 {
-    // göz: 2 kelime, el: 1 kelime, ev: 1 kelime, ay: 1 kelime.
-    private static KelimeVerisi Veri() => new(
-        new[] { "göz", "el", "ev", "ay" },
-        new[] { "lük", "cü", "ci", "ler", "lar", "x" },
-        new[]
-        {
-            new KelimeKaydi("gözlük", "göz", new[] { "lük" }),
-            new KelimeKaydi("gözlükcü", "göz", new[] { "lük", "cü" }),
-            new KelimeKaydi("elci", "el", new[] { "ci" }),
-            new KelimeKaydi("evler", "ev", new[] { "ler" }),
-            new KelimeKaydi("aylar", "ay", new[] { "lar" }),
-        });
-
     private static KelimeTuru TurOlustur(int tohum = 11)
-        => new(Veri(), new Random(tohum));
+        => new(OrnekVeri.DortKok(), new Random(tohum));
 
     // Sabit tohumlar taranır; ilk kökü 2 kelimeli "göz" olan ilk tohum kullanılır (deterministik).
     private static KelimeTuru GozIleBaslayanTur()
@@ -39,7 +26,7 @@ public class KelimeTuruKokGecisiTests
     }
 
     private static IReadOnlyList<KelimeKaydi> KokKayitlari(string kok)
-        => Veri().Words.Where(k => k.Root == kok).ToList();
+        => OrnekVeri.DortKok().Words.Where(k => k.Root == kok).ToList();
 
     private static GonderimSonucu Gonder(KelimeTuru tur, KelimeKaydi kayit)
         => tur.Gonder(kayit.Affixes);

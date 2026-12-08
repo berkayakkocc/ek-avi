@@ -2,6 +2,7 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:KelimeOyunu.Models"
+             xmlns:metinler="clr-namespace:KelimeOyunu.Metinler"
              x:Class="KelimeOyunu.Controls.KelimeSatiriView"
              x:DataType="local:KelimeSatiri">
 
@@ -10,9 +11,9 @@
         <Border x:Name="KokKutusu" BackgroundColor="{StaticResource Primary}" Stroke="{StaticResource Primary}"
                 StrokeThickness="2" Padding="10,4" Margin="0,2,6,2" Grid.Column="0">
             <Border.StrokeShape>
-                <RoundRectangle CornerRadius="8" />
+                <RoundRectangle CornerRadius="{StaticResource KutuKoseYaricapi}" />
             </Border.StrokeShape>
-            <Label Text="{Binding Kok}" TextColor="White" FontSize="16" FontAttributes="Bold"
+            <Label Text="{Binding Kok}" Style="{StaticResource KutuYazisi}"
                    VerticalOptions="Center" HorizontalTextAlignment="Center" />
         </Border>
 
@@ -25,9 +26,9 @@
                                 StrokeThickness="2" StrokeDashArray="3,2" BackgroundColor="White"
                                 MinimumWidthRequest="36" Padding="8,4">
                             <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="8" />
+                                <RoundRectangle CornerRadius="{StaticResource KutuKoseYaricapi}" />
                             </Border.StrokeShape>
-                            <Label Text="?" FontSize="16" FontAttributes="Bold"
+                            <Label Text="{x:Static metinler:UiMetinleri.BosEk}" Style="{StaticResource KutuYazisi}"
                                    TextColor="{StaticResource BosYazi}"
                                    HorizontalTextAlignment="Center" VerticalOptions="Center" />
                         </Border>
@@ -36,9 +37,9 @@
                                 Stroke="{StaticResource Bulundu}"
                                 StrokeThickness="2" MinimumWidthRequest="36" Padding="8,4">
                             <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="8" />
+                                <RoundRectangle CornerRadius="{StaticResource KutuKoseYaricapi}" />
                             </Border.StrokeShape>
-                            <Label Text="{Binding Metin}" TextColor="White" FontSize="16" FontAttributes="Bold"
+                            <Label Text="{Binding Metin}" Style="{StaticResource KutuYazisi}"
                                    HorizontalTextAlignment="Center" VerticalOptions="Center" />
                         </Border>
                     </Grid>

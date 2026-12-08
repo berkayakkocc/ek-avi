@@ -32,5 +32,5 @@ public sealed class KelimeDenetleyici
     }
 
     private static string DizilimAnahtari(string kok, IEnumerable<string> ekler)
-        => string.Join('+', new[] { kok }.Concat(ekler).Select(TurkceMetin.Normalize));
+        => KelimeAnahtari.Olustur(new[] { kok }.Concat(ekler));
 }

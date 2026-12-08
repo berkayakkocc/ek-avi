@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KelimeOyunu.Domain\KelimeOyunu.Domain.csproj" />
+    <ProjectReference Include="..\KelimeOyunu.Application\KelimeOyunu.Application.csproj" />
+    <ProjectReference Include="..\KelimeOyunu.Infrastructure\KelimeOyunu.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\Resources\Raw\kelimeler.json" Link="kelimeler.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

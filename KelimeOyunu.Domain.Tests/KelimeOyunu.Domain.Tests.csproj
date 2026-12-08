@@ -20,12 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\KelimeOyunu.Domain\KelimeOyunu.Domain.csproj" />
-    <!-- Gecici: GercekVeri KelimeDeposu.Yukle'yi kullanir; Asama 5'te TestHelpers'a tasinacak -->
-    <ProjectReference Include="..\KelimeOyunu.Infrastructure\KelimeOyunu.Infrastructure.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="..\Resources\Raw\kelimeler.json" Link="kelimeler.json" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="..\KelimeOyunu.TestHelpers\KelimeOyunu.TestHelpers.csproj" />
   </ItemGroup>
 
 </Project>

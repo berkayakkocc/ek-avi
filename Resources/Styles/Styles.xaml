@@ -431,4 +431,24 @@
         <Setter Property="SelectedTabColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource Gray200}}" />
     </Style>
 
+    <!-- Kutu köşe yarıçapı: kök, ek ve kart kutuları için tek kaynak -->
+    <CornerRadius x:Key="KutuKoseYaricapi">8</CornerRadius>
+
+    <!-- Kök ve ek kutularındaki beyaz kalın yazı -->
+    <Style x:Key="KutuYazisi" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource White}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <!-- Skor satırındaki metin -->
+    <Style x:Key="SkorSatiriYazisi" TargetType="Label">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{StaticResource Metin}" />
+    </Style>
+
 </ResourceDictionary>

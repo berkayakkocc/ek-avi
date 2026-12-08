@@ -49,18 +49,16 @@ public sealed class KelimeTuru
     public IReadOnlyList<int> BulunmamisEkSayilari
         => _kokKelimeleri.Keys
             .Where(anahtar => !_bulunanlar.Contains(anahtar))
-            .Select(EkSayisi)
+            .Select(KelimeAnahtari.EkSayisi)
             .Order()
             .ToList();
-
-    private static int EkSayisi(string ekAnahtari)
-        => ekAnahtari.Length == 0 ? 0 : ekAnahtari.Count(karakter => karakter == '+') + 1;
 
     /// <summary>
     /// Yeni kök gerekip de turda kullanılmamış kök kalmadıysa true olur. Bu durumda kök
     /// değişmez, tamamlanmış olarak ekranda kalır (bulunan kelimeler tekrar ZatenBulundu döner)
-    /// ve tur kalan hamlelerle sürer. 10 hamlede bu duruma ulaşmak pratikte mümkün değildir:
-    /// her kelime en az 1 hamle ister ve veride 10'dan çok kelime vardır.
+    /// ve tur kalan hamlelerle sürer. <see cref="OyunKurallari.HamleSiniri"/> hamlede bu duruma
+    /// ulaşmak pratikte mümkün değildir: her kelime en az 1 hamle ister ve veride hamle sınırından
+    /// çok kelime vardır.
     /// </summary>
     public bool TumKoklerTamamlandi { get; private set; }
 
@@ -110,8 +108,8 @@ public sealed class KelimeTuru
 
     /// <summary>
     /// Seçilen ek kartlarıyla türetilen kelimeyi gönderir. Her giriş 1 hamle sayılır.
-    /// 3'ten fazla kart (4 ve üzeri) içeren giriş geçersizdir: 1 hamle düşer ve sonuç
-    /// Geçersiz (puan 0) olur.
+    /// <see cref="OyunKurallari.EnFazlaEkSayisi"/> değerinden fazla kart içeren giriş geçersizdir
+    /// (denetimi <see cref="KelimeDenetleyici"/> yapar): 1 hamle düşer ve sonuç Geçersiz (puan 0) olur.
     /// </summary>
     /// <exception cref="InvalidOperationException">Tur bitmişse.</exception>
     public GonderimSonucu Gonder(IEnumerable<string> kartlar)
@@ -123,9 +121,7 @@ public sealed class KelimeTuru
         }
 
         var ekler = kartlar.ToList();
-        var sonuc = ekler.Count > OyunKurallari.EnFazlaEkSayisi
-            ? new GonderimSonucu(GonderimDurumu.Gecersiz, 0)
-            : Degerlendir(ekler);
+        var sonuc = Degerlendir(ekler);
         KalanHamle--;
         return sonuc;
     }
@@ -162,7 +158,7 @@ public sealed class KelimeTuru
     }
 
     private static string EkAnahtari(IEnumerable<string> ekler)
-        => string.Join('+', ekler.Select(TurkceMetin.Normalize));
+        => KelimeAnahtari.Olustur(ekler);
 
     private static bool AyniKok(string a, string b)
         => TurkceMetin.Normalize(a) == TurkceMetin.Normalize(b);

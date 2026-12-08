@@ -36,6 +36,7 @@
     <Color x:Key="Zemin">#FAFAFA</Color>
     <Color x:Key="Metin">#1A1A1A</Color>
     <Color x:Key="Warn">#C62828</Color>
+    <Color x:Key="KartMorBasili">#CFC3EE</Color>
 
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>

@@ -1,28 +1,17 @@
 using KelimeOyunu.Domain.Models;
 using KelimeOyunu.Domain.Rules;
 using KelimeOyunu.Domain.Services;
+using KelimeOyunu.TestHelpers.Veri;
 
 namespace KelimeOyunu.Domain.Tests.Services;
 
 public class KelimeTuruBulunmamisTests
 {
-    // göz: 3 kelime (1, 2, 3 ek), el: 1 kelime (1 ek).
-    private static KelimeVerisi Veri() => new(
-        new[] { "göz", "el" },
-        new[] { "lük", "cü", "ler", "ci" },
-        new[]
-        {
-            new KelimeKaydi("gözlük", "göz", new[] { "lük" }),
-            new KelimeKaydi("gözlükcü", "göz", new[] { "lük", "cü" }),
-            new KelimeKaydi("gözlükcüler", "göz", new[] { "lük", "cü", "ler" }),
-            new KelimeKaydi("elci", "el", new[] { "ci" }),
-        });
-
     private static KelimeTuru TurOlustur(string kok)
     {
         for (var tohum = 0; tohum < 100; tohum++)
         {
-            var tur = new KelimeTuru(Veri(), new Random(tohum));
+            var tur = new KelimeTuru(OrnekVeri.GozVeEl(), new Random(tohum));
             if (tur.Kok == kok)
             {
                 return tur;

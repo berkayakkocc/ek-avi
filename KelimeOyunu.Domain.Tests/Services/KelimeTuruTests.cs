@@ -1,22 +1,13 @@
 using KelimeOyunu.Domain.Models;
 using KelimeOyunu.Domain.Rules;
 using KelimeOyunu.Domain.Services;
+using KelimeOyunu.TestHelpers.Veri;
 
 namespace KelimeOyunu.Domain.Tests.Services;
 
 public class KelimeTuruTests
 {
-    private static KelimeVerisi Veri() => new(
-        new[] { "göz", "bos" },
-        new[] { "lük", "cü", "ler", "x" },
-        new[]
-        {
-            new KelimeKaydi("gözlük", "göz", new[] { "lük" }),
-            new KelimeKaydi("gözlükçü", "göz", new[] { "lük", "cü" }),
-            new KelimeKaydi("gözlükçüler", "göz", new[] { "lük", "cü", "ler" }),
-        });
-
-    private static KelimeTuru Olustur() => new(Veri(), new Random(7));
+    private static KelimeTuru Olustur() => new(OrnekVeri.Goz(new[] { "göz", "bos" }, "çü"), new Random(7));
 
     private static void HamleDoldur(KelimeTuru tur, int adet)
     {
@@ -123,7 +114,7 @@ public class KelimeTuruTests
         var koksuz = new KelimeVerisi(new[] { "a" }, new[] { "b" }, new[] { new KelimeKaydi("xy", "x", new[] { "y" }) });
 
         Assert.Throws<ArgumentNullException>(() => new KelimeTuru(null!, rastgele));
-        Assert.Throws<ArgumentNullException>(() => new KelimeTuru(Veri(), null!));
+        Assert.Throws<ArgumentNullException>(() => new KelimeTuru(OrnekVeri.Goz(new[] { "göz", "bos" }, "çü"), null!));
         Assert.Throws<InvalidOperationException>(() => new KelimeTuru(koksuz, rastgele));
         Assert.Throws<ArgumentNullException>(() => Olustur().Gonder(null!));
     }
@@ -133,7 +124,7 @@ public class KelimeTuruTests
     {
         for (var tohum = 0; tohum < 20; tohum++)
         {
-            var tur = new KelimeTuru(Veri(), new Random(tohum));
+            var tur = new KelimeTuru(OrnekVeri.Goz(new[] { "göz", "bos" }, "çü"), new Random(tohum));
             Assert.Equal("göz", tur.Kok);
         }
     }

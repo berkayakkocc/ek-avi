@@ -1,3 +1,5 @@
+using KelimeOyunu.Metinler;
+
 namespace KelimeOyunu.Models;
 
 /// <summary>Kelime listesindeki tek bir satır: kök kutusu, ek kutuları ve durum bilgisi.</summary>
@@ -23,17 +25,17 @@ public sealed class KelimeSatiri
 	public string Kelime { get; }
 
 	/// <summary>Bulunma sonucu: satırın "✓ kelime" metni.</summary>
-	public string BulunduMetni => $"✓ {Kelime}";
+	public string BulunduMetni => UiMetinleri.BulunduSatiri(Kelime);
 
 	/// <summary>Bulunmamış satırdaki "(2 ekli)" açıklaması.</summary>
-	public string EkSayisiMetni => $"({EkKutulari.Count} ekli)";
+	public string EkSayisiMetni => UiMetinleri.EkSayisi(EkKutulari.Count);
 
 	/// <summary>Satır bu gönderimde yeni bulunduysa true; görünüm bunu animasyon için kullanır.</summary>
 	public bool YeniBulundu { get; }
 
 	public static KelimeSatiri BulunmamisOlustur(string kok, int ekSayisi)
 	{
-		var bosKutular = Enumerable.Repeat(new EkKutusu("?", false), Math.Max(ekSayisi, 0)).ToList();
+		var bosKutular = Enumerable.Repeat(new EkKutusu(UiMetinleri.BosEk, false), Math.Max(ekSayisi, 0)).ToList();
 		return new KelimeSatiri(kok, bosKutular, false, string.Empty);
 	}
 

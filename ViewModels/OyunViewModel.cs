@@ -7,6 +7,7 @@ using KelimeOyunu.Application.Services;
 using KelimeOyunu.Domain.Models;
 using KelimeOyunu.Domain.Rules;
 using KelimeOyunu.Domain.Services;
+using KelimeOyunu.Metinler;
 using KelimeOyunu.Models;
 using Microsoft.Extensions.Logging;
 
@@ -14,12 +15,14 @@ namespace KelimeOyunu.ViewModels;
 
 public sealed class OyunViewModel : INotifyPropertyChanged
 {
-	private const string IslemHataMesaji = "İşlem sırasında bir hata oluştu. Lütfen tekrar dene.";
 	private const int UyariHamleEsigi = 3;
 	private const int KartSutunSayisi = 4;
-	private static readonly Color VarsayilanMesajRengi = Color.FromArgb("#1A1A1A");
-	private static readonly Color GecerliMesajRengi = Color.FromArgb("#2E9E4F");
-	private static readonly Color HataMesajRengi = Color.FromArgb("#C62828");
+
+	private static Color VarsayilanMesajRengi => KaynakRengi("Metin");
+
+	private static Color GecerliMesajRengi => KaynakRengi("Bulundu");
+
+	private static Color HataMesajRengi => KaynakRengi("Warn");
 
 	private readonly IKelimeVerisiSaglayici _veriSaglayici;
 	private readonly OyunServisi _oyun;
@@ -111,7 +114,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		}
 	}
 
-	/// <summary>Hamle azaldığında (3 ve altı) skor satırında uyarı rengi için true olur.</summary>
+	/// <summary>Hamle azaldığında skor satırında uyarı rengi için true olur.</summary>
 	public bool KalanHamleUyari => _hazir && _kalanHamle <= UyariHamleEsigi;
 
 	public ICommand BulunanlariDegistirKomutu => _bulunanlariDegistirKomutu;
@@ -133,7 +136,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	public bool BulunanlarVar => OncekiKoklerinKelimeleri.Count > 0;
 
 	public string BulunanlarBasligi
-		=> $"{(_bulunanlarAcikMi ? "▼" : "▶")} Bu turda bulunanlar ({OncekiKoklerinKelimeleri.Count})";
+		=> UiMetinleri.BulunanlarBasligi(_bulunanlarAcikMi, OncekiKoklerinKelimeleri.Count);
 
 	/// <summary>Önizlemedeki sabit yuvalar: seçilen ek kadar dolu, kalanı boş.</summary>
 	public IReadOnlyList<EkKutusu> Yuvalar
@@ -143,7 +146,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 
 	public string SecimSayaci => $"{SecilenEkler.Count}/{OyunKurallari.EnFazlaEkSayisi}";
 
-	/// <summary>Kartların 4 sütunlu ızgaradaki satır ve sütun konumlarıyla listesi.</summary>
+	/// <summary>Kartların ızgaradaki satır ve sütun konumlarıyla listesi.</summary>
 	public IReadOnlyList<KartOgesi> KartOgeleri
 		=> Kartlar.Select((kart, sira) => new KartOgesi(kart, sira / KartSutunSayisi, sira % KartSutunSayisi)).ToList();
 
@@ -202,7 +205,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		catch (Exception ex)
 		{
 			_logger.LogError(ex, "Kelime verisi yüklenemedi.");
-			Mesaj = "Kelime verisi yüklenemedi. Lütfen uygulamayı yeniden başlatın.";
+			Mesaj = UiMetinleri.VeriYuklenemedi;
 			return;
 		}
 		finally
@@ -212,7 +215,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 
 		Hazir = true;
 		TurDurumunuYenile();
-		Mesaj = "Kartlara dokunarak kelimeyi oluştur.";
+		Mesaj = UiMetinleri.OyunaBasla;
 		KomutlariYenile();
 	}
 
@@ -225,7 +228,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 
 		if (SecilenEkler.Count >= OyunKurallari.EnFazlaEkSayisi)
 		{
-			Mesaj = $"En fazla {OyunKurallari.EnFazlaEkSayisi} ek seçebilirsin.";
+			Mesaj = UiMetinleri.EnFazlaEk(OyunKurallari.EnFazlaEkSayisi);
 			return;
 		}
 
@@ -256,13 +259,13 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 			SecilenEkler.Clear();
 			TurDurumunuYenile();
 			_yeniKayit = null;
-			var sonucMetni = sonuc.KokDegisti ? $"{SonucMesaji(sonuc)} Yeni kök: {_oyun.Kok}" : SonucMesaji(sonuc);
+			var sonucMetni = sonuc.KokDegisti ? UiMetinleri.YeniKokEkli(SonucMesaji(sonuc), _oyun.Kok) : SonucMesaji(sonuc);
 			MesajiRenkliGoster(sonucMetni, SonucRengi(sonuc.Durum));
 		}
 		catch (Exception ex)
 		{
 			_logger.LogError(ex, "Gönderim sırasında hata oluştu.");
-			Mesaj = IslemHataMesaji;
+			Mesaj = UiMetinleri.IslemHatasi;
 		}
 	}
 
@@ -284,21 +287,21 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 			BulunanKelimeler.Clear();
 			KalanKelimeYerTutuculari.Clear();
 			SecilenEkler.Clear();
-			Mesaj = "Yeni oyun başladı.";
+			Mesaj = UiMetinleri.YeniOyunBasladi;
 			TurDurumunuYenile();
 		}
 		catch (Exception ex)
 		{
 			_logger.LogError(ex, "Yeni oyun başlatılırken hata oluştu.");
-			Mesaj = IslemHataMesaji;
+			Mesaj = UiMetinleri.IslemHatasi;
 		}
 	}
 
 	private static string SonucMesaji(GonderimSonucu sonuc) => sonuc.Durum switch
 	{
-		GonderimDurumu.Gecerli => $"Geçerli kelime! +{sonuc.Puan} puan.",
-		GonderimDurumu.ZatenBulundu => "Bu kelimeyi zaten buldun.",
-		_ => "Geçersiz kelime.",
+		GonderimDurumu.Gecerli => UiMetinleri.GecerliKelime(sonuc.Puan),
+		GonderimDurumu.ZatenBulundu => UiMetinleri.ZatenBulundu,
+		_ => UiMetinleri.GecersizKelime,
 	};
 
 	private static Color SonucRengi(GonderimDurumu durum) => durum switch
@@ -307,6 +310,17 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		GonderimDurumu.ZatenBulundu => HataMesajRengi,
 		_ => HataMesajRengi,
 	};
+
+	private static Color KaynakRengi(string anahtar)
+	{
+		var kaynaklar = Microsoft.Maui.Controls.Application.Current?.Resources;
+		if (kaynaklar is not null && kaynaklar.TryGetValue(anahtar, out var deger) && deger is Color renk)
+		{
+			return renk;
+		}
+
+		return Colors.Black;
+	}
 
 	// Mesaj setter'ı rengi varsayılana çektiği için renk her zaman mesajdan SONRA atanır.
 	private void MesajiRenkliGoster(string mesaj, Color renk)
@@ -329,7 +343,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 			KalanHamle = _oyun.KalanHamle;
 			TurBitti = _oyun.TurBittiMi;
 			YuksekSkor = _oyun.YuksekSkoriGetir();
-			KokIlerlemesi = $"Kök {_oyun.KokBulunanSayisi}/{_oyun.KokToplamSayisi}";
+			KokIlerlemesi = UiMetinleri.KokIlerlemesi(_oyun.KokBulunanSayisi, _oyun.KokToplamSayisi);
 			KelimeListeleriniYenile();
 
 			Kartlar.Clear();
@@ -343,7 +357,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		catch (Exception ex)
 		{
 			_logger.LogError(ex, "Tur durumu yenilenirken hata oluştu.");
-			Mesaj = IslemHataMesaji;
+			Mesaj = UiMetinleri.IslemHatasi;
 		}
 
 		Bildir(nameof(Onizleme));

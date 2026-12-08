@@ -1,46 +1,18 @@
 using KelimeOyunu.Application.Ports;
 using KelimeOyunu.Application.Services;
 using KelimeOyunu.Domain.Models;
+using KelimeOyunu.TestHelpers.Fakes;
+using KelimeOyunu.TestHelpers.Veri;
 
 namespace KelimeOyunu.Application.Tests.Services;
 
 public class OyunServisiTests
 {
-    // Aşama 5'te TestHelpers'a taşınacak.
-    private sealed class SahteSkorDeposu : IEnYuksekSkorDeposu
-    {
-        public int Skor { get; set; }
-        public int OkumaSayisi { get; private set; }
-        public List<int> Yazilanlar { get; } = new();
-
-        public int YuksekSkoriGetir()
-        {
-            OkumaSayisi++;
-            return Skor;
-        }
-
-        public void YuksekSkoriKaydet(int skor)
-        {
-            Yazilanlar.Add(skor);
-            Skor = skor;
-        }
-    }
-
-    private static KelimeVerisi Veri() => new(
-        new[] { "göz" },
-        new[] { "lük", "cü", "ler", "x" },
-        new[]
-        {
-            new KelimeKaydi("gözlük", "göz", new[] { "lük" }),
-            new KelimeKaydi("gözlükcü", "göz", new[] { "lük", "cü" }),
-            new KelimeKaydi("gözlükcüler", "göz", new[] { "lük", "cü", "ler" }),
-        });
-
     private static (OyunServisi Servis, SahteSkorDeposu Depo) Olustur(int mevcutSkor = 0)
     {
         var depo = new SahteSkorDeposu { Skor = mevcutSkor };
         var servis = new OyunServisi(depo);
-        servis.Baslat(Veri(), new Random(7));
+        servis.Baslat(OrnekVeri.Goz(), new Random(7));
         return (servis, depo);
     }
 
@@ -156,7 +128,7 @@ public class OyunServisiTests
     public void Baslat_RastgeleVerilmezse_Calisir()
     {
         var servis = new OyunServisi(new SahteSkorDeposu());
-        servis.Baslat(Veri());
+        servis.Baslat(OrnekVeri.Goz());
 
         Assert.Equal("göz", servis.Kok);
     }

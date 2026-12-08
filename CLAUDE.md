@@ -36,7 +36,7 @@ Bu dosya proje kökünden okunur. Genel geliştirme akışı kullanıcının `~/
 
 - `KelimeOyunu.Core` UI bağımlılığı taşımaz. MAUI kodu yalnızca `KelimeOyunu` projesinde bulunur.
 - Arayüzde `FlexLayout` kullanılmaz; Android'de çöküyor. `Grid`, `HorizontalStackLayout` ve `VerticalStackLayout` kullanılır.
-- Mesaj rengi ViewModel'de hesaplanır ve XAML'e bağlanır. Renk, mesaj metni atandıktan sonra ayarlanır; çünkü `Mesaj` ataması rengi varsayılana sıfırlar.
+- Mesaj rengi ViewModel'de seçilir ve XAML'e bağlanır; ViewModel rengi hex olarak değil, `Colors.xaml` anahtarıyla (ör. `Bulundu`, `Warn`, `Metin`) okur. Renk, mesaj metni atandıktan sonra ayarlanır; çünkü `Mesaj` ataması rengi varsayılana sıfırlar.
 
 ## Komutlar
 
@@ -51,3 +51,14 @@ Bu dosya proje kökünden okunur. Genel geliştirme akışı kullanıcının `~/
 - Gönder ve Temizle alt yarıda durur; telefonda kaydırmadan sığar.
 - Tur sonu paneli üst katmanda gösterilir.
 - Ayrıntılar ve değerler: `docs/tasarim.md`.
+
+## Tek kaynak (DRY)
+
+- Oyun sabitleri (hamle sınırı, en fazla ek sayısı, puan formülü) Domain'de tek bir sabitler sınıfında tanımlanır; başka yerde sayı olarak yazılmaz. (Domain katmanı henüz yok; bugün bu sabitler `KelimeOyunu.Core` içinde.)
+- Türkçe metin işlemleri yalnızca `TurkceMetin` üzerinden yapılır.
+- Renkler yalnızca `Resources/Styles/Colors.xaml` içinde tanımlanır. C# kodunda hex değeri yazılmaz; kaynak anahtarıyla erişilir.
+- Görsel stiller `Resources/Styles/Styles.xaml` içinde tanımlanır.
+- Tekrar eden UI parçaları `Controls/` içinde tek yerde tutulur.
+- Kullanıcıya gösterilen mesaj metinleri tek bir metinler sınıfında tutulur.
+- Testlerde ortak veri `TestHelpers/` klasöründe bulunur.
+- Yeni kod yazmadan önce mevcut bir karşılığı olup olmadığına bakılır.

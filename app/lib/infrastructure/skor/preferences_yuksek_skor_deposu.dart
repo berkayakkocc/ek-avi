@@ -32,6 +32,7 @@ final class PreferencesYuksekSkorDeposu implements IEnYuksekSkorDeposu {
 
   @override
   Future<void> yuksekSkoriKaydet(int skor) async {
+    if (skor <= _enYuksekSkor) return;
     await _tercihler.setInt(_anahtar, skor);
     // Eşzamanlı yazmalarda geç biten düşük skor rekoru geriletmez.
     if (skor > _enYuksekSkor) _enYuksekSkor = skor;

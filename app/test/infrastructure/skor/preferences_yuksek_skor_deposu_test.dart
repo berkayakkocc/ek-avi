@@ -110,6 +110,18 @@ void main() {
     expect((okunan: okunan, kalici: kalici), (okunan: 10, kalici: 10));
   });
 
+  test('rekordan düşük ya da eşit skor kalıcı depoya yazılmaz', () async {
+    final platform = _YazamayanDepo({'yuksek_skor': 10});
+    SharedPreferencesAsyncPlatform.instance = platform;
+    final depo = await PreferencesYuksekSkorDeposu.olustur();
+
+    // Yazma denenseydi bu depo hata verirdi.
+    await expectLater(depo.yuksekSkoriKaydet(7), completes);
+    await expectLater(depo.yuksekSkoriKaydet(10), completes);
+
+    expect(depo.yuksekSkoriGetir(), 10);
+  });
+
   test('eşzamanlı yazmalarda okunan rekor gerilemez', () async {
     _kur();
     final depo = await PreferencesYuksekSkorDeposu.olustur();

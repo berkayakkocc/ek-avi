@@ -33,6 +33,28 @@ void main() {
     },
   );
 
+  test('infrastructure katmanını yalnızca main.dart görür', () {
+    final yonerge = RegExp(r'''(import|export)\s+['"][^;]*infrastructure/''');
+    final dosyalar = [
+      for (final dosya in _dartDosyalari('lib'))
+        if (!dosya.uri.path.startsWith('lib/infrastructure/') &&
+            dosya.uri.path != 'lib/main.dart')
+          dosya,
+    ];
+
+    expect(
+      dosyalar.map((d) => d.uri.path),
+      contains('lib/presentation/view_models/oyun_view_model.dart'),
+    );
+    for (final dosya in dosyalar) {
+      expect(
+        yonerge.hasMatch(dosya.readAsStringSync()),
+        isFalse,
+        reason: dosya.path,
+      );
+    }
+  });
+
   test('infrastructure presentation katmanına bağlanmaz', () {
     final dosyalar = _dartDosyalari('lib/infrastructure');
 

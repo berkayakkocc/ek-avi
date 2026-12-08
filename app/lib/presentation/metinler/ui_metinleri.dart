@@ -1,0 +1,44 @@
+/// Arayüzde kullanıcıya gösterilen tüm metinlerin tek kaynağı.
+abstract final class UiMetinleri {
+  static const String uygulamaAdi = 'Ek Avı';
+
+  static const String islemHatasi =
+      'İşlem sırasında bir hata oluştu. Lütfen tekrar dene.';
+  static const String veriYuklenemedi =
+      'Kelime verisi yüklenemedi. Lütfen uygulamayı yeniden başlatın.';
+  static const String oyunaBasla = 'Kartlara dokunarak kelimeyi oluştur.';
+  static const String yeniOyunBasladi = 'Yeni oyun başladı.';
+  static const String zatenBulundu = 'Bu kelimeyi zaten buldun.';
+  static const String gecersizKelime = 'Geçersiz kelime.';
+
+  static const String bosEk = '?';
+
+  static const String turBitti = 'Tur bitti!';
+
+  static String puan(int puan) => 'Puan $puan';
+
+  static String kalan(int hamle) => 'Kalan $hamle';
+
+  static String turSkoru(int skor) => 'Tur skoru: $skor';
+
+  static String yuksekSkor(int skor) => 'En yüksek skor: $skor';
+
+  static String gecerliKelime(int puan) => 'Geçerli kelime! +$puan puan.';
+
+  static String yeniKokEkli(String sonucMetni, String kok) =>
+      '$sonucMetni Yeni kök: $kok';
+
+  static String enFazlaEk(int sinir) => 'En fazla $sinir ek seçebilirsin.';
+
+  static String kokIlerlemesi(int bulunan, int toplam) =>
+      'Kök $bulunan/$toplam';
+
+  static String secimSayaci(int secilen, int sinir) => '$secilen/$sinir';
+
+  static String bulunanlarBasligi(bool acik, int sayi) =>
+      '${acik ? '▼' : '▶'} Bu turda bulunanlar ($sayi)';
+
+  static String bulunduSatiri(String kelime) => '✓ $kelime';
+
+  static String ekSayisi(int sayi) => '($sayi ekli)';
+}

@@ -28,6 +28,7 @@
 1. **Tur türü:** Hamle sınırlı. Tur başına 10 hamle. Bir hamle, oyuncunun bir kelime gönderme denemesidir (geçerli ya da geçersiz).
 2. **Ek zinciri:** Bir kelimede en fazla 3 ek kartı kullanılabilir.
 3. **En yüksek skor:** Cihazda Preferences ile saklanır. Yalnızca en yüksek skor saklanır; tur geçmişi tutulmaz.
+4. **Puan formülü:** Puan = ek sayısı + 1.
 
 ## Varsayımlar
 

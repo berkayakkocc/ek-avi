@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using KelimeOyunu.Domain.Models;
 
-namespace KelimeOyunu.Core.Infrastructure;
+namespace KelimeOyunu.Infrastructure.Veri;
 
 public static class KelimeDeposu
 {

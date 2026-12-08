@@ -1,4 +1,4 @@
-namespace KelimeOyunu.Abstractions;
+namespace KelimeOyunu.Application.Ports;
 
 public interface IKelimeAkisSaglayici
 {

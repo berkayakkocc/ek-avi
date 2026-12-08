@@ -20,8 +20,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\KelimeOyunu.Domain\KelimeOyunu.Domain.csproj" />
-    <!-- Gecici: GercekVeri KelimeDeposu.Yukle'yi kullanir; Asama 2'de kalkacak -->
-    <ProjectReference Include="..\KelimeOyunu.Core\KelimeOyunu.Core.csproj" />
+    <!-- Gecici: GercekVeri KelimeDeposu.Yukle'yi kullanir; Asama 5'te TestHelpers'a tasinacak -->
+    <ProjectReference Include="..\KelimeOyunu.Infrastructure\KelimeOyunu.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

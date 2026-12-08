@@ -1,4 +1,4 @@
-using KelimeOyunu.Core.Abstractions;
+using KelimeOyunu.Application.Ports;
 
 namespace KelimeOyunu.Infrastructure;
 

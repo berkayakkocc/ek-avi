@@ -1,5 +1,5 @@
-﻿using KelimeOyunu.Abstractions;
-using KelimeOyunu.Core.Abstractions;
+﻿using KelimeOyunu.Application.Ports;
+using KelimeOyunu.Application.Services;
 using KelimeOyunu.Infrastructure;
 using KelimeOyunu.ViewModels;
 using KelimeOyunu.Views;
@@ -22,6 +22,7 @@ public static class MauiProgram
 
 		builder.Services.AddSingleton<IEnYuksekSkorDeposu, PreferencesYuksekSkorDeposu>();
 		builder.Services.AddSingleton<IKelimeAkisSaglayici, UygulamaPaketiKelimeAkisSaglayici>();
+		builder.Services.AddSingleton<OyunServisi>();
 		builder.Services.AddSingleton<OyunViewModel>();
 		builder.Services.AddTransient<MainPage>();
 

@@ -2,9 +2,9 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
-using KelimeOyunu.Abstractions;
-using KelimeOyunu.Core.Abstractions;
-using KelimeOyunu.Core.Infrastructure;
+using KelimeOyunu.Application.Ports;
+using KelimeOyunu.Application.Services;
+using KelimeOyunu.Infrastructure.Veri;
 using KelimeOyunu.Domain.Models;
 using KelimeOyunu.Domain.Rules;
 using KelimeOyunu.Domain.Services;
@@ -23,14 +23,13 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	private static readonly Color HataMesajRengi = Color.FromArgb("#C62828");
 
 	private readonly IKelimeAkisSaglayici _akisSaglayici;
-	private readonly IEnYuksekSkorDeposu _skorDeposu;
+	private readonly OyunServisi _oyun;
 	private readonly ILogger<OyunViewModel> _logger;
 	private readonly Random _rastgele;
 	private readonly Command _gonderKomutu;
 	private readonly Command _temizleKomutu;
 	private readonly Command<string> _kartSecKomutu;
 	private readonly Command _yeniOyunKomutu;
-	private KelimeTuru? _tur;
 	private string _kok = string.Empty;
 	private string _mesaj = string.Empty;
 	private Color _mesajRengi = VarsayilanMesajRengi;
@@ -47,10 +46,10 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	private readonly Command _bulunanlariDegistirKomutu;
 	private bool _bulunanlarAcikMi = true;
 
-	public OyunViewModel(IKelimeAkisSaglayici akisSaglayici, IEnYuksekSkorDeposu skorDeposu, ILogger<OyunViewModel> logger, Random? rastgele = null)
+	public OyunViewModel(IKelimeAkisSaglayici akisSaglayici, OyunServisi oyun, ILogger<OyunViewModel> logger, Random? rastgele = null)
 	{
 		_akisSaglayici = akisSaglayici ?? throw new ArgumentNullException(nameof(akisSaglayici));
-		_skorDeposu = skorDeposu ?? throw new ArgumentNullException(nameof(skorDeposu));
+		_oyun = oyun ?? throw new ArgumentNullException(nameof(oyun));
 		_logger = logger ?? throw new ArgumentNullException(nameof(logger));
 		_rastgele = rastgele ?? Random.Shared;
 		_kartSecKomutu = new Command<string>(KartSec, _ => KartEklenebilirMi);
@@ -186,7 +185,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 
 	public async Task BaslatAsync(CancellationToken iptalBelirteci = default)
 	{
-		if (_tur is not null || _yukleniyor)
+		if (_oyun.Baslatildi || _yukleniyor)
 		{
 			return;
 		}
@@ -196,16 +195,14 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		{
 			await using var akis = await _akisSaglayici.AkisAcAsync(iptalBelirteci);
 			var veri = KelimeDeposu.Yukle(akis);
-			_tur = new KelimeTuru(veri, _rastgele);
+			_oyun.Baslat(veri, _rastgele);
 		}
 		catch (OperationCanceledException)
 		{
-			_tur = null;
 			throw;
 		}
 		catch (Exception ex)
 		{
-			_tur = null;
 			_logger.LogError(ex, "Kelime verisi yüklenemedi.");
 			Mesaj = "Kelime verisi yüklenemedi. Lütfen uygulamayı yeniden başlatın.";
 			return;
@@ -239,17 +236,16 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 
 	private void Gonder()
 	{
-		if (_tur is null || SecilenEkler.Count == 0)
+		if (!_oyun.Baslatildi || SecilenEkler.Count == 0)
 		{
 			return;
 		}
 
 		try
 		{
-			var gonderilenKok = _tur.Kok;
+			var gonderilenKok = _oyun.Kok;
 			var gonderilenEkler = SecilenEkler.ToList();
-			var sonuc = _tur.Gonder(gonderilenEkler);
-			TurBittiyseSkoruKaydet(_tur);
+			var sonuc = _oyun.Gonder(gonderilenEkler);
 			if (sonuc.Durum == GonderimDurumu.Gecerli)
 			{
 				_yeniKayit = new BulunanKelimeKaydi(gonderilenKok, gonderilenEkler);
@@ -262,7 +258,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 			SecilenEkler.Clear();
 			TurDurumunuYenile();
 			_yeniKayit = null;
-			var sonucMetni = sonuc.KokDegisti ? $"{SonucMesaji(sonuc)} Yeni kök: {_tur.Kok}" : SonucMesaji(sonuc);
+			var sonucMetni = sonuc.KokDegisti ? $"{SonucMesaji(sonuc)} Yeni kök: {_oyun.Kok}" : SonucMesaji(sonuc);
 			MesajiRenkliGoster(sonucMetni, SonucRengi(sonuc.Durum));
 		}
 		catch (Exception ex)
@@ -276,14 +272,14 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 
 	private void YeniOyun()
 	{
-		if (_tur is null)
+		if (!_oyun.Baslatildi)
 		{
 			return;
 		}
 
 		try
 		{
-			_tur.YeniTur();
+			_oyun.YeniTur();
 			_oncekiKoklerinKelimeSayisi = 0;
 			_bulunanKayitlar.Clear();
 			OncekiKoklerinKelimeleri.Clear();
@@ -321,34 +317,25 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		MesajRengi = renk;
 	}
 
-	// Gecici kopru (Asama 2'de OyunServisi'ne tasinacak): tur artik skor kaydetmez.
-	private void TurBittiyseSkoruKaydet(KelimeTuru tur)
-	{
-		if (tur.TurBittiMi && tur.ToplamSkor > _skorDeposu.YuksekSkoriGetir())
-		{
-			_skorDeposu.YuksekSkoriKaydet(tur.ToplamSkor);
-		}
-	}
-
 	private void TurDurumunuYenile()
 	{
-		if (_tur is null)
+		if (!_oyun.Baslatildi)
 		{
 			return;
 		}
 
 		try
 		{
-			Kok = _tur.Kok;
-			ToplamSkor = _tur.ToplamSkor;
-			KalanHamle = _tur.KalanHamle;
-			TurBitti = _tur.TurBittiMi;
-			YuksekSkor = _skorDeposu.YuksekSkoriGetir();
-			KokIlerlemesi = $"Kök {_tur.KokBulunanSayisi}/{_tur.KokToplamSayisi}";
-			KelimeListeleriniYenile(_tur);
+			Kok = _oyun.Kok;
+			ToplamSkor = _oyun.ToplamSkor;
+			KalanHamle = _oyun.KalanHamle;
+			TurBitti = _oyun.TurBittiMi;
+			YuksekSkor = _oyun.YuksekSkoriGetir();
+			KokIlerlemesi = $"Kök {_oyun.KokBulunanSayisi}/{_oyun.KokToplamSayisi}";
+			KelimeListeleriniYenile();
 
 			Kartlar.Clear();
-			foreach (var kart in _tur.Kartlar)
+			foreach (var kart in _oyun.Kartlar)
 			{
 				Kartlar.Add(kart);
 			}
@@ -365,12 +352,12 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		KomutlariYenile();
 	}
 
-	private void KelimeListeleriniYenile(KelimeTuru tur)
+	private void KelimeListeleriniYenile()
 	{
 		var ayrimNoktasi = Math.Clamp(_oncekiKoklerinKelimeSayisi, 0, _bulunanKayitlar.Count);
 		Doldur(OncekiKoklerinKelimeleri, _bulunanKayitlar.Take(ayrimNoktasi).Select(KayittanSatirOlustur));
 		Doldur(BulunanKelimeler, _bulunanKayitlar.Skip(ayrimNoktasi).Select(KayittanSatirOlustur));
-		Doldur(KalanKelimeYerTutuculari, tur.BulunmamisEkSayilari.Select(ekSayisi => KelimeSatiri.BulunmamisOlustur(tur.Kok, ekSayisi)));
+		Doldur(KalanKelimeYerTutuculari, _oyun.BulunmamisEkSayilari.Select(ekSayisi => KelimeSatiri.BulunmamisOlustur(_oyun.Kok, ekSayisi)));
 	}
 
 	private KelimeSatiri KayittanSatirOlustur(BulunanKelimeKaydi kayit)

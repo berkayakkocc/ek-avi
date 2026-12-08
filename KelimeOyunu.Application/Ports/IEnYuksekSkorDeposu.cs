@@ -1,4 +1,4 @@
-namespace KelimeOyunu.Core.Abstractions;
+namespace KelimeOyunu.Application.Ports;
 
 public interface IEnYuksekSkorDeposu
 {

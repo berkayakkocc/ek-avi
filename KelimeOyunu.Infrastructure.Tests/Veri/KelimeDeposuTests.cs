@@ -1,8 +1,8 @@
 using System.Text;
 using KelimeOyunu.Domain.Models;
-using KelimeOyunu.Core.Infrastructure;
+using KelimeOyunu.Infrastructure.Veri;
 
-namespace KelimeOyunu.Core.Tests.Infrastructure;
+namespace KelimeOyunu.Infrastructure.Tests.Veri;
 
 public class KelimeDeposuTests
 {

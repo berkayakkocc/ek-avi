@@ -4,34 +4,36 @@ import '../../application/ports/i_en_yuksek_skor_deposu.dart';
 
 /// En yüksek skoru `shared_preferences` ile saklar.
 final class PreferencesYuksekSkorDeposu implements IEnYuksekSkorDeposu {
-  PreferencesYuksekSkorDeposu._(this._tercihler);
+  PreferencesYuksekSkorDeposu._(this._tercihler, this._enYuksekSkor);
 
   static const String _anahtar = 'yuksek_skor';
 
   final SharedPreferencesWithCache _tercihler;
 
-  /// Kayıtlı değeri önbelleğe yükler; okuma bundan sonra senkrondur.
-  static Future<PreferencesYuksekSkorDeposu> olustur() async =>
-      PreferencesYuksekSkorDeposu._(
-        await SharedPreferencesWithCache.create(
-          cacheOptions: const SharedPreferencesWithCacheOptions(
-            allowList: {_anahtar},
-          ),
-        ),
-      );
+  /// Kalıcı depoya yazıldığı bilinen en yüksek skor. Paket önbelleği yazmadan
+  /// önce güncellendiği için okumalar oradan değil, bu alandan yapılır.
+  int _enYuksekSkor;
+
+  /// Kayıtlı değeri bir kez yükler; okuma bundan sonra senkrondur.
+  static Future<PreferencesYuksekSkorDeposu> olustur() async {
+    final tercihler = await SharedPreferencesWithCache.create(
+      cacheOptions: const SharedPreferencesWithCacheOptions(
+        allowList: {_anahtar},
+      ),
+    );
+    return PreferencesYuksekSkorDeposu._(
+      tercihler,
+      tercihler.getInt(_anahtar) ?? 0,
+    );
+  }
 
   @override
-  int yuksekSkoriGetir() => _tercihler.getInt(_anahtar) ?? 0;
+  int yuksekSkoriGetir() => _enYuksekSkor;
 
   @override
   Future<void> yuksekSkoriKaydet(int skor) async {
-    try {
-      await _tercihler.setInt(_anahtar, skor);
-    } catch (_) {
-      // Paket önbelleği yazmadan önce günceller; kalıcı değere geri dönülür.
-      // Yenileme de başarısız olursa asıl yazma hatası korunur.
-      await _tercihler.reloadCache().onError((_, _) {});
-      rethrow;
-    }
+    await _tercihler.setInt(_anahtar, skor);
+    // Eşzamanlı yazmalarda geç biten düşük skor rekoru geriletmez.
+    if (skor > _enYuksekSkor) _enYuksekSkor = skor;
   }
 }

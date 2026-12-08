@@ -19,6 +19,30 @@ base class _YazamayanDepo extends InMemorySharedPreferencesAsync {
   ) => Future.error(hata);
 }
 
+/// İlk yazması başarısız olan, sonrasında önbellek yenilemesi de yapılamayan
+/// bellek deposu.
+base class _BirKezBozulanDepo extends InMemorySharedPreferencesAsync {
+  _BirKezBozulanDepo(super.data) : super.withData();
+
+  final hata = Exception('yazılamadı');
+  bool _bozuldu = false;
+
+  @override
+  Future<bool> setInt(String key, int value, SharedPreferencesOptions options) {
+    if (_bozuldu) return super.setInt(key, value, options);
+    _bozuldu = true;
+    return Future.error(hata);
+  }
+
+  @override
+  Future<Map<String, Object>> getPreferences(
+    GetPreferencesParameters parameters,
+    SharedPreferencesOptions options,
+  ) => _bozuldu
+      ? Future.error(Exception('yenilenemedi'))
+      : super.getPreferences(parameters, options);
+}
+
 InMemorySharedPreferencesAsync _kur([Map<String, Object> veri = const {}]) {
   final platform = InMemorySharedPreferencesAsync.withData(veri);
   SharedPreferencesAsyncPlatform.instance = platform;
@@ -67,5 +91,31 @@ void main() {
     await expectLater(depo.yuksekSkoriKaydet(9), throwsA(same(platform.hata)));
 
     expect(depo.yuksekSkoriGetir(), 4);
+  });
+
+  test('yazma ve yenileme birlikte hata verirse eski rekor korunur', () async {
+    final platform = _BirKezBozulanDepo({'yuksek_skor': 10});
+    SharedPreferencesAsyncPlatform.instance = platform;
+    final depo = await PreferencesYuksekSkorDeposu.olustur();
+
+    await expectLater(depo.yuksekSkoriKaydet(20), throwsA(same(platform.hata)));
+    final okunan = depo.yuksekSkoriGetir();
+    // OyunServisi akışı: yalnızca okunan rekordan yüksek skor kaydedilir.
+    if (5 > depo.yuksekSkoriGetir()) await depo.yuksekSkoriKaydet(5);
+    final kalici = await platform.getInt(
+      'yuksek_skor',
+      const SharedPreferencesOptions(),
+    );
+
+    expect((okunan: okunan, kalici: kalici), (okunan: 10, kalici: 10));
+  });
+
+  test('eşzamanlı yazmalarda okunan rekor gerilemez', () async {
+    _kur();
+    final depo = await PreferencesYuksekSkorDeposu.olustur();
+
+    await Future.wait([depo.yuksekSkoriKaydet(20), depo.yuksekSkoriKaydet(15)]);
+
+    expect(depo.yuksekSkoriGetir(), 20);
   });
 }

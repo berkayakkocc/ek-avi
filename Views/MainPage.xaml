@@ -44,7 +44,7 @@
         <!-- Gönder: Primary dolgu -->
         <Style x:Key="GonderDugmesi" TargetType="Button">
             <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
-            <Setter Property="TextColor" Value="White" />
+            <Setter Property="TextColor" Value="{StaticResource White}" />
             <Setter Property="FontSize" Value="18" />
             <Setter Property="FontAttributes" Value="Bold" />
             <Setter Property="CornerRadius" Value="12" />
@@ -112,10 +112,10 @@
                     <RoundRectangle CornerRadius="12" />
                 </Border.StrokeShape>
                 <Grid ColumnDefinitions="*,*,*">
-                    <Label Grid.Column="0" Text="{Binding ToplamSkor, StringFormat='Puan {0}'}"
+                    <Label Grid.Column="0" Text="{Binding PuanMetni}"
                            Style="{StaticResource SkorSatiriYazisi}"
                            HorizontalOptions="Center" VerticalOptions="Center" />
-                    <Label Grid.Column="1" Text="{Binding KalanHamle, StringFormat='Kalan {0}'}"
+                    <Label Grid.Column="1" Text="{Binding KalanMetni}"
                            Style="{StaticResource SkorSatiriYazisi}"
                            HorizontalOptions="Center" VerticalOptions="Center">
                         <Label.Triggers>
@@ -136,7 +136,7 @@
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
-                <Label Text="{Binding Kok}" FontSize="32" FontAttributes="Bold" TextColor="White"
+                <Label Text="{Binding Kok}" FontSize="32" FontAttributes="Bold" TextColor="{StaticResource White}"
                        HorizontalOptions="Center" VerticalOptions="Center" />
             </Border>
 

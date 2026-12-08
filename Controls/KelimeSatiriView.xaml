@@ -23,7 +23,7 @@
                     <Grid Margin="0,2,0,2">
                         <!-- Boş kutu: kesik gri çerçeve ve "?" -->
                         <Border IsVisible="{Binding Bos}" Stroke="{StaticResource BosCerceve}"
-                                StrokeThickness="2" StrokeDashArray="3,2" BackgroundColor="White"
+                                StrokeThickness="2" StrokeDashArray="3,2" BackgroundColor="{StaticResource White}"
                                 MinimumWidthRequest="36" Padding="8,4">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="{StaticResource KutuKoseYaricapi}" />

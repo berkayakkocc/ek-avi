@@ -12,6 +12,9 @@ public static class UiMetinleri
 
 	public const string BosEk = "?";
 
+	public const string PuanBicimi = "Puan {0}";
+	public const string KalanBicimi = "Kalan {0}";
+
 	public const string TurBitti = "Tur bitti!";
 	public const string TurSkoruBicimi = "Tur skoru: {0}";
 	public const string YuksekSkorBicimi = "En yüksek skor: {0}";

@@ -17,12 +17,13 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 {
 	private const int UyariHamleEsigi = 3;
 	private const int KartSutunSayisi = 4;
+	private const string VarsayilanRenkAnahtari = "Metin";
 
-	private static Color VarsayilanMesajRengi => KaynakRengi("Metin");
+	private Color VarsayilanMesajRengi => KaynakRengi("Metin");
 
-	private static Color GecerliMesajRengi => KaynakRengi("Bulundu");
+	private Color GecerliMesajRengi => KaynakRengi("Bulundu");
 
-	private static Color HataMesajRengi => KaynakRengi("Warn");
+	private Color HataMesajRengi => KaynakRengi("Warn");
 
 	private readonly IKelimeVerisiSaglayici _veriSaglayici;
 	private readonly OyunServisi _oyun;
@@ -34,7 +35,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	private readonly Command _yeniOyunKomutu;
 	private string _kok = string.Empty;
 	private string _mesaj = string.Empty;
-	private Color _mesajRengi = VarsayilanMesajRengi;
+	private Color _mesajRengi = Colors.Black;
 	private string _kokIlerlemesi = string.Empty;
 	private int _toplamSkor;
 	private int _kalanHamle;
@@ -54,6 +55,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		_oyun = oyun ?? throw new ArgumentNullException(nameof(oyun));
 		_logger = logger ?? throw new ArgumentNullException(nameof(logger));
 		_rastgele = rastgele ?? Random.Shared;
+		_mesajRengi = VarsayilanMesajRengi;
 		_kartSecKomutu = new Command<string>(KartSec, _ => KartEklenebilirMi);
 		_gonderKomutu = new Command(Gonder, () => OyunAktifMi && SecilenEkler.Count > 0);
 		_temizleKomutu = new Command(Temizle, () => OyunAktifMi && SecilenEkler.Count > 0);
@@ -100,7 +102,21 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	/// <summary>Mesaj rengi: geçerli kelime yeşil, geçersiz ve zaten bulundu kırmızı, diğerleri varsayılan.</summary>
 	public Color MesajRengi { get => _mesajRengi; private set => Ayarla(ref _mesajRengi, value); }
 
-	public int ToplamSkor { get => _toplamSkor; private set => Ayarla(ref _toplamSkor, value); }
+	public int ToplamSkor
+	{
+		get => _toplamSkor;
+		private set
+		{
+			if (Ayarla(ref _toplamSkor, value))
+			{
+				Bildir(nameof(PuanMetni));
+			}
+		}
+	}
+
+	public string PuanMetni => string.Format(UiMetinleri.PuanBicimi, _toplamSkor);
+
+	public string KalanMetni => string.Format(UiMetinleri.KalanBicimi, _kalanHamle);
 
 	public int KalanHamle
 	{
@@ -110,6 +126,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 			if (Ayarla(ref _kalanHamle, value))
 			{
 				Bildir(nameof(KalanHamleUyari));
+				Bildir(nameof(KalanMetni));
 			}
 		}
 	}
@@ -304,23 +321,42 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		_ => UiMetinleri.GecersizKelime,
 	};
 
-	private static Color SonucRengi(GonderimDurumu durum) => durum switch
+	private Color SonucRengi(GonderimDurumu durum) => durum switch
 	{
 		GonderimDurumu.Gecerli => GecerliMesajRengi,
 		GonderimDurumu.ZatenBulundu => HataMesajRengi,
 		_ => HataMesajRengi,
 	};
 
-	private static Color KaynakRengi(string anahtar)
+	private Color KaynakRengi(string anahtar)
 	{
-		var kaynaklar = Microsoft.Maui.Controls.Application.Current?.Resources;
-		if (kaynaklar is not null && kaynaklar.TryGetValue(anahtar, out var deger) && deger is Color renk)
+		if (KaynaktanRenkOku(anahtar) is Color renk)
 		{
 			return renk;
 		}
 
+		KaynakRengiUyarisiYaz(anahtar);
+		if (anahtar != VarsayilanRenkAnahtari && KaynaktanRenkOku(VarsayilanRenkAnahtari) is Color varsayilanRenk)
+		{
+			return varsayilanRenk;
+		}
+
+		if (anahtar != VarsayilanRenkAnahtari)
+		{
+			KaynakRengiUyarisiYaz(VarsayilanRenkAnahtari);
+		}
+
 		return Colors.Black;
 	}
+
+	private static Color? KaynaktanRenkOku(string anahtar)
+	{
+		var kaynaklar = Microsoft.Maui.Controls.Application.Current?.Resources;
+		return kaynaklar is not null && kaynaklar.TryGetValue(anahtar, out var deger) && deger is Color renk ? renk : null;
+	}
+
+	private void KaynakRengiUyarisiYaz(string anahtar)
+		=> _logger.LogWarning("Renk kaynağı bulunamadı veya Application.Current yok: {Anahtar}", anahtar);
 
 	// Mesaj setter'ı rengi varsayılana çektiği için renk her zaman mesajdan SONRA atanır.
 	private void MesajiRenkliGoster(string mesaj, Color renk)

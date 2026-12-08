@@ -255,7 +255,8 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 			SecilenEkler.Clear();
 			TurDurumunuYenile();
 			_yeniKayit = null;
-			Mesaj = sonuc.KokDegisti ? $"{SonucMesaji(sonuc)} Yeni kök: {_tur.Kok}" : SonucMesaji(sonuc);
+			var sonucMetni = sonuc.KokDegisti ? $"{SonucMesaji(sonuc)} Yeni kök: {_tur.Kok}" : SonucMesaji(sonuc);
+			MesajiRenkliGoster(sonucMetni, SonucRengi(sonuc.Durum));
 		}
 		catch (Exception ex)
 		{
@@ -299,8 +300,19 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		_ => "Geçersiz kelime.",
 	};
 
-	private static Color SonucRengi(GonderimDurumu durum)
-		=> durum == GonderimDurumu.Gecerli ? GecerliMesajRengi : HataMesajRengi;
+	private static Color SonucRengi(GonderimDurumu durum) => durum switch
+	{
+		GonderimDurumu.Gecerli => GecerliMesajRengi,
+		GonderimDurumu.ZatenBulundu => HataMesajRengi,
+		_ => HataMesajRengi,
+	};
+
+	// Mesaj setter'ı rengi varsayılana çektiği için renk her zaman mesajdan SONRA atanır.
+	private void MesajiRenkliGoster(string mesaj, Color renk)
+	{
+		Mesaj = mesaj;
+		MesajRengi = renk;
+	}
 
 	private void TurDurumunuYenile()
 	{

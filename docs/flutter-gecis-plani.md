@@ -55,8 +55,9 @@ MAUI projesi `api/KelimeOyunu/` altında duruyor ve en son, Flutter tarafı pari
 - **Amaç:** `flutter create` ile Windows ve Android hedefli proje. Katman klasörleri (`domain/`, `application/`, `infrastructure/`, `presentation/`). Boş bir ekran ve bir örnek test.
 - **Yapan:** flutter-developer (generic). Aşama 4'ten önce kurulur.
 - **Bitti kriteri:** `flutter test` ve `flutter build windows` çalışır. `flutter analyze` hatasız.
-- **Risk:** Flutter sürümü değişirse paketler güncellenir. Sürüm `pubspec.yaml` ve `.fvmrc` ile sabitlenir.
+- **Risk:** Flutter sürümü değişirse paketler güncellenir. Asgari sürüm `pubspec.yaml` (`environment`) ile belirtilir.
 - **Flutter notu:** `pubspec.yaml` paket bağımlılıklarını, `main()` ise giriş noktasını tanımlar. Widget her şeydir: arayüz ve düzen de widget'tır.
+- **Not:** Android emülatör doğrulaması bekliyor (NDK + disk).
 
 ### Aşama 5 — Domain (Dart)
 - **Amaç:** `TurkceMetin` (tr-TR normalizasyonu), `OyunKurallari` sabitleri (10 hamle, en fazla 3 ek, puan = ek + 1), `KelimeDenetleyici`, `KelimeTuru` modelleri.

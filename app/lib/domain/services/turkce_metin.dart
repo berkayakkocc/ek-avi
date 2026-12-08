@@ -1,5 +1,5 @@
 /// Türkçe metin işlemlerinin tek kaynağı.
-/// Türkçe ve Latin karakterlerde C# ile aynı sonucu verir (`TurkceMetin`).
+/// Türk alfabesinde C# ile aynı sonucu verir (`TurkceMetin`).
 abstract final class TurkceMetin {
   static const int _buyukI = 0x49; // I
   static const int _kucukI = 0x69; // i

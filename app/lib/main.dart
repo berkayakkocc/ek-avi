@@ -12,9 +12,6 @@ class EkAviApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      title: 'Ek Avı',
-      home: AnaEkran(),
-    );
+    return const MaterialApp(title: 'Ek Avı', home: AnaEkran());
   }
 }

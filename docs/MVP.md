@@ -31,6 +31,7 @@
 4. **Puan formülü:** Puan = ek sayısı + 1.
 5. 3'ten fazla ek içeren gönderim geçersiz sayılır ve 1 hamle düşer. Arayüz 4. kartın eklenmesini engellemelidir.
 6. Bir kökün listedeki tüm geçerli kelimeleri bulununca aynı tur içinde yeni bir kök ve onun ek kartları gelir; tur yine toplam 10 hamle sürer. Yeni kök, o turda daha önce çıkmamış köklerden seçilir. Ekranda bulunan kelimeler listesi ve mevcut kökün ilerlemesi (ör. 2/3) gösterilir.
+7. Mevcut kökün henüz bulunmamış her kelimesi için ekranda kelimeyi ele vermeyen bir yer tutucu gösterilir: kök + ek sayısı kadar '?' (ör. 'umut + ? + ?') ve '2 ekli' bilgisi. Kelime bulununca yer tutucu bulunan kelimeye dönüşür.
 
 ## Varsayımlar
 

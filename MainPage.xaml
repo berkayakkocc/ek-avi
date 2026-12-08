@@ -12,16 +12,16 @@
             <Label Text="{Binding Kok}" FontSize="36" FontAttributes="Bold" />
 
             <Label Text="Ek kartları (dokunarak ekle)" FontSize="14" />
-            <FlexLayout BindableLayout.ItemsSource="{Binding Kartlar}" Wrap="Wrap">
+            <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Kartlar}" Spacing="8">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="x:String">
-                        <Button Text="{Binding .}" Margin="4"
+                        <Button Text="{Binding .}" Padding="12,0" MinimumWidthRequest="48"
                                 IsEnabled="{Binding KartEklenebilirMi, Source={RelativeSource AncestorType={x:Type local:OyunViewModel}}}"
                                 Command="{Binding KartSecKomutu, Source={RelativeSource AncestorType={x:Type local:OyunViewModel}}}"
                                 CommandParameter="{Binding .}" />
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
-            </FlexLayout>
+            </HorizontalStackLayout>
 
             <Label Text="Önizleme" FontSize="14" />
             <Label Text="{Binding Onizleme}" FontSize="28" />
@@ -36,11 +36,29 @@
             <Label Text="{Binding KalanHamle, StringFormat='Kalan hamle: {0}'}" FontSize="18" />
             <Label Text="{Binding KokIlerlemesi}" FontSize="18" />
 
-            <Label Text="Bulunan kelimeler" FontSize="14" />
+            <Label Text="Bu kökte bulunanlar" FontSize="14" />
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding BulunanKelimeler}" Spacing="2">
                 <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="x:String">
-                        <Label Text="{Binding .}" FontSize="18" />
+                    <DataTemplate x:DataType="local:KelimeSatiri">
+                        <local:KelimeSatiriView />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Text="Kalan kelimeler" FontSize="14" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding KalanKelimeYerTutuculari}" Spacing="2">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="local:KelimeSatiri">
+                        <local:KelimeSatiriView />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Text="Bu turda bulunanlar" FontSize="14" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding OncekiKoklerinKelimeleri}" Spacing="2">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="local:KelimeSatiri">
+                        <local:KelimeSatiriView />
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>

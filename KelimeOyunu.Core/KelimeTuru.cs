@@ -54,6 +54,20 @@ public sealed class KelimeTuru
     public int KokToplamSayisi => _kokKelimeleri.Count;
 
     /// <summary>
+    /// Mevcut kökün henüz bulunmamış kelimelerinin ek sayıları, küçükten büyüğe sıralı.
+    /// Kelimelerin kendisi ve ek dizileri açığa çıkarılmaz.
+    /// </summary>
+    public IReadOnlyList<int> BulunmamisEkSayilari
+        => _kokKelimeleri.Keys
+            .Where(anahtar => !_bulunanlar.Contains(anahtar))
+            .Select(EkSayisi)
+            .Order()
+            .ToList();
+
+    private static int EkSayisi(string ekAnahtari)
+        => ekAnahtari.Length == 0 ? 0 : ekAnahtari.Count(karakter => karakter == '+') + 1;
+
+    /// <summary>
     /// Yeni kök gerekip de turda kullanılmamış kök kalmadıysa true olur. Bu durumda kök
     /// değişmez, tamamlanmış olarak ekranda kalır (bulunan kelimeler tekrar ZatenBulundu döner)
     /// ve tur kalan hamlelerle sürer. 10 hamlede bu duruma ulaşmak pratikte mümkün değildir:

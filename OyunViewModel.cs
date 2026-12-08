@@ -29,6 +29,9 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	private bool _turBitti;
 	private bool _hazir;
 	private bool _yukleniyor;
+	private int _oncekiKoklerinKelimeSayisi;
+	private readonly List<BulunanKelimeKaydi> _bulunanKayitlar = new();
+	private BulunanKelimeKaydi? _yeniKayit;
 
 	public OyunViewModel(IKelimeAkisSaglayici akisSaglayici, IEnYuksekSkorDeposu skorDeposu, ILogger<OyunViewModel> logger, Random? rastgele = null)
 	{
@@ -49,7 +52,11 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 
 	public ObservableCollection<string> SecilenEkler { get; } = new();
 
-	public ObservableCollection<string> BulunanKelimeler { get; } = new();
+	public ObservableCollection<KelimeSatiri> BulunanKelimeler { get; } = new();
+
+	public ObservableCollection<KelimeSatiri> OncekiKoklerinKelimeleri { get; } = new();
+
+	public ObservableCollection<KelimeSatiri> KalanKelimeYerTutuculari { get; } = new();
 
 	public string KokIlerlemesi { get => _kokIlerlemesi; private set => Ayarla(ref _kokIlerlemesi, value); }
 
@@ -165,9 +172,21 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 
 		try
 		{
-			var sonuc = _tur.Gonder(SecilenEkler.ToList());
+			var gonderilenKok = _tur.Kok;
+			var gonderilenEkler = SecilenEkler.ToList();
+			var sonuc = _tur.Gonder(gonderilenEkler);
+			if (sonuc.Durum == GonderimDurumu.Gecerli)
+			{
+				_yeniKayit = new BulunanKelimeKaydi(gonderilenKok, gonderilenEkler);
+				_bulunanKayitlar.Add(_yeniKayit);
+			}
+			if (sonuc.KokDegisti)
+			{
+				_oncekiKoklerinKelimeSayisi = _bulunanKayitlar.Count;
+			}
 			SecilenEkler.Clear();
 			TurDurumunuYenile();
+			_yeniKayit = null;
 			Mesaj = sonuc.KokDegisti ? $"{SonucMesaji(sonuc)} Yeni kök: {_tur.Kok}" : SonucMesaji(sonuc);
 		}
 		catch (Exception ex)
@@ -189,6 +208,11 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		try
 		{
 			_tur.YeniTur();
+			_oncekiKoklerinKelimeSayisi = 0;
+			_bulunanKayitlar.Clear();
+			OncekiKoklerinKelimeleri.Clear();
+			BulunanKelimeler.Clear();
+			KalanKelimeYerTutuculari.Clear();
 			SecilenEkler.Clear();
 			Mesaj = "Yeni oyun başladı.";
 			TurDurumunuYenile();
@@ -222,11 +246,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 			TurBitti = _tur.TurBittiMi;
 			YuksekSkor = _skorDeposu.YuksekSkoriGetir();
 			KokIlerlemesi = $"Kök ilerlemesi: {_tur.KokBulunanSayisi}/{_tur.KokToplamSayisi}";
-			BulunanKelimeler.Clear();
-			foreach (var kelime in _tur.BulunanKelimeler)
-			{
-				BulunanKelimeler.Add(kelime);
-			}
+			KelimeListeleriniYenile(_tur);
 
 			Kartlar.Clear();
 			foreach (var kart in _tur.Kartlar)
@@ -242,6 +262,26 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 
 		Bildir(nameof(Onizleme));
 		KomutlariYenile();
+	}
+
+	private void KelimeListeleriniYenile(KelimeTuru tur)
+	{
+		var ayrimNoktasi = Math.Clamp(_oncekiKoklerinKelimeSayisi, 0, _bulunanKayitlar.Count);
+		Doldur(OncekiKoklerinKelimeleri, _bulunanKayitlar.Take(ayrimNoktasi).Select(KayittanSatirOlustur));
+		Doldur(BulunanKelimeler, _bulunanKayitlar.Skip(ayrimNoktasi).Select(KayittanSatirOlustur));
+		Doldur(KalanKelimeYerTutuculari, tur.BulunmamisEkSayilari.Select(ekSayisi => KelimeSatiri.BulunmamisOlustur(tur.Kok, ekSayisi)));
+	}
+
+	private KelimeSatiri KayittanSatirOlustur(BulunanKelimeKaydi kayit)
+		=> KelimeSatiri.BulunmusOlustur(kayit, ReferenceEquals(kayit, _yeniKayit));
+
+	private static void Doldur(ObservableCollection<KelimeSatiri> hedef, IEnumerable<KelimeSatiri> kaynak)
+	{
+		hedef.Clear();
+		foreach (var oge in kaynak)
+		{
+			hedef.Add(oge);
+		}
 	}
 
 	private void SecimDegisti()

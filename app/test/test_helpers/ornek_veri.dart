@@ -3,34 +3,45 @@ import 'package:ek_avi/domain/models/kelime_verisi.dart';
 
 /// Domain testlerinde ortak kullanılan küçük kelime kümeleri.
 abstract final class OrnekVeri {
-  static const List<KelimeKaydi> _gozKayitlari = [
-    KelimeKaydi('gözlük', 'göz', ['lük']),
-    KelimeKaydi('gözlükcü', 'göz', ['lük', 'cü']),
-    KelimeKaydi('gözlükcüler', 'göz', ['lük', 'cü', 'ler']),
-  ];
+  /// "göz": 1, 2 ve 3 ekli üç kelime. [kokler] içindeki diğer köklerin
+  /// türetmesi yoktur. [ikinciEkKelimeYazimi] 2 ve 3 ekli kelimelerin yazımını
+  /// değiştirir; ek dizilimi aynı kalır.
+  static KelimeVerisi goz([
+    List<String> kokler = const ['göz'],
+    String ikinciEkKelimeYazimi = 'cü',
+  ]) => KelimeVerisi(
+    kokler,
+    const ['lük', 'cü', 'ler', 'x'],
+    [
+      const KelimeKaydi('gözlük', 'göz', ['lük']),
+      KelimeKaydi('gözlük$ikinciEkKelimeYazimi', 'göz', const ['lük', 'cü']),
+      KelimeKaydi('gözlük${ikinciEkKelimeYazimi}ler', 'göz', const [
+        'lük',
+        'cü',
+        'ler',
+      ]),
+    ],
+  );
 
-  /// Üç kelimeli "göz". [kokler] içindeki diğer köklerin türetmesi yoktur.
-  static KelimeVerisi goz([List<String> kokler = const ['göz']]) =>
-      KelimeVerisi(kokler, const ['lük', 'cü', 'ler'], _gozKayitlari);
-
-  /// "göz" (3 kelime) ve "el" (1 kelime).
+  /// göz: 3 kelime (1, 2, 3 ek), el: 1 kelime (1 ek).
   static KelimeVerisi gozVeEl() =>
-      const KelimeVerisi(['göz', 'el'], ['lük', 'cü', 'ler', 'li'], [
-        ..._gozKayitlari,
-        KelimeKaydi('elli', 'el', ['li']),
+      const KelimeVerisi(['göz', 'el'], ['lük', 'cü', 'ler', 'ci'], [
+        KelimeKaydi('gözlük', 'göz', ['lük']),
+        KelimeKaydi('gözlükcü', 'göz', ['lük', 'cü']),
+        KelimeKaydi('gözlükcüler', 'göz', ['lük', 'cü', 'ler']),
+        KelimeKaydi('elci', 'el', ['ci']),
       ]);
 
-  /// Dört kök; "göz" 2 kelimelidir.
+  /// göz: 2 kelime, el: 1 kelime, ev: 1 kelime, ay: 1 kelime.
   static KelimeVerisi dortKok() => const KelimeVerisi(
-    ['göz', 'el', 'tuz', 'yol'],
-    ['lük', 'cü', 'li', 'luk', 'cu'],
+    ['göz', 'el', 'ev', 'ay'],
+    ['lük', 'cü', 'ci', 'ler', 'lar', 'x'],
     [
       KelimeKaydi('gözlük', 'göz', ['lük']),
       KelimeKaydi('gözlükcü', 'göz', ['lük', 'cü']),
-      KelimeKaydi('elli', 'el', ['li']),
-      KelimeKaydi('tuzluk', 'tuz', ['luk']),
-      KelimeKaydi('yolcu', 'yol', ['cu']),
-      KelimeKaydi('yolculuk', 'yol', ['cu', 'luk']),
+      KelimeKaydi('elci', 'el', ['ci']),
+      KelimeKaydi('evler', 'ev', ['ler']),
+      KelimeKaydi('aylar', 'ay', ['lar']),
     ],
   );
 

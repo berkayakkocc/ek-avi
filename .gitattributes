@@ -1,2 +1,3 @@
 shared/kelimeler.json text eol=lf
 app/assets/kelimeler.json text eol=lf
+app/windows/flutter/** text eol=lf

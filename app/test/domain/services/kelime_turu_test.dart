@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../test_helpers/ornek_veri.dart';
 
 KelimeTuru _olustur() =>
-    KelimeTuru(OrnekVeri.goz(const ['göz', 'bos']), Random(7));
+    KelimeTuru(OrnekVeri.goz(const ['göz', 'bos'], 'çü'), Random(7));
 
 void _hamleDoldur(KelimeTuru tur, int adet) {
   for (var i = 0; i < adet; i++) {
@@ -95,7 +95,7 @@ void main() {
   test('türetmesi olmayan kök seçilmez', () {
     for (var tohum = 0; tohum < 20; tohum++) {
       final tur = KelimeTuru(
-        OrnekVeri.goz(const ['göz', 'bos']),
+        OrnekVeri.goz(const ['göz', 'bos'], 'çü'),
         Random(tohum),
       );
       expect(tur.kok, 'göz');

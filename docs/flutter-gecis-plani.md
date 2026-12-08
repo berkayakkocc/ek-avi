@@ -78,6 +78,7 @@ MAUI projesi `api/KelimeOyunu/` altında duruyor ve en son, Flutter tarafı pari
 - **Yapan:** flutter-developer, test-first.
 - **Bitti kriteri:** Yüksek skor tur sonrası kalıcı. Yeniden açılışta son en yüksek skor okunur (MVP kabul kriteri 8).
 - **Risk:** Flutter asset'leri `app/` dışından okunamaz. Çözüm: `app/assets/kelimeler.json` dosyası `shared/` ile byte-byte eşit olmalı. Bunu Dart testi kontrol eder. Kopyalama betiği gerekmez.
+- **Not:** Yükleyicide `List.unmodifiable` kullan.
 - **Flutter notu:** `Future` ve `async/await` ile dosya ve kalıcı depolama okunur.
 
 ### Aşama 8 — Presentation (ekranlar)

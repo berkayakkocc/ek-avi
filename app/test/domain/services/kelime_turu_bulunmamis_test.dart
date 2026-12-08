@@ -36,6 +36,7 @@ void main() {
     tur.gonder(['lük']);
     expect(tur.bulunmamisEkSayilari, [2, 3]);
     tur.gonder(['lük']);
+    // Başka kökün (el) kartı bu kökte ilerleme sayılmaz.
     tur.gonder(['ci']);
     expect(tur.bulunmamisEkSayilari, [2, 3]);
     tur.gonder(['lük', 'cü']);

@@ -2,5 +2,6 @@
 abstract interface class IEnYuksekSkorDeposu {
   int yuksekSkoriGetir();
 
-  void yuksekSkoriKaydet(int skor);
+  /// Yazma başarısız olursa dönen Future hatayla tamamlanır.
+  Future<void> yuksekSkoriKaydet(int skor);
 }

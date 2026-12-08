@@ -13,7 +13,48 @@ void main() {
       'lib/domain',
     ]);
   });
+
+  test(
+    'shared_preferences ve rootBundle yalnızca infrastructure içindedir',
+    () {
+      final yasak = RegExp(r'package:shared_preferences|\brootBundle\b');
+      final dosyalar = _dartDosyalari('lib');
+
+      expect(dosyalar, isNotEmpty);
+      for (final dosya in dosyalar) {
+        if (!dosya.uri.path.startsWith('lib/infrastructure/')) {
+          expect(
+            yasak.hasMatch(dosya.readAsStringSync()),
+            isFalse,
+            reason: dosya.path,
+          );
+        }
+      }
+    },
+  );
+
+  test('infrastructure presentation katmanına bağlanmaz', () {
+    final dosyalar = _dartDosyalari('lib/infrastructure');
+
+    expect(dosyalar, isNotEmpty);
+    for (final dosya in dosyalar) {
+      expect(
+        dosya.readAsStringSync(),
+        isNot(
+          matches(RegExp(r'''(import|export)\s+['"][^'"]*presentation/''')),
+        ),
+        reason: dosya.path,
+      );
+    }
+  });
 }
+
+List<File> _dartDosyalari(String klasor) =>
+    Directory(klasor)
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((d) => d.path.endsWith('.dart'))
+        .toList();
 
 /// [katman] altındaki her yönerge ya `dart:` (dart:ui hariç) ya da
 /// [izinliKlasorler] içine çözülen göreli bir yol olmalıdır.
@@ -22,11 +63,7 @@ void _bagimliliklariDenetle(String katman, List<String> izinliKlasorler) {
     for (final klasor in izinliKlasorler)
       Directory(klasor).absolute.uri.toString(),
   ];
-  final dosyalar = Directory(katman)
-      .listSync(recursive: true)
-      .whereType<File>()
-      .where((d) => d.path.endsWith('.dart'))
-      .toList();
+  final dosyalar = _dartDosyalari(katman);
   // Direktifin tamamı alınır; koşullu import'taki ikinci hedef de denetlenir.
   final yonerge = RegExp(
     r'''^\s*(?:import|export|part(?:\s+of)?)\s+['"][^;]*;''',

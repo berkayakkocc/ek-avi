@@ -37,9 +37,11 @@ final class OyunServisi {
     _tur = KelimeTuru(veri, rastgele ?? Random());
   }
 
-  GonderimSonucu gonder(Iterable<String> kartlar) {
+  /// Tur durumu ilk `await`'ten önce güncellenir. Skor yazma hatası da
+  /// başlatılmama / tur bitti hataları da dönen Future ile iletilir.
+  Future<GonderimSonucu> gonder(Iterable<String> kartlar) async {
     final sonuc = _aktifTur.gonder(kartlar);
-    _turBittiyseSkoruKaydet();
+    await _turBittiyseSkoruKaydet();
     return sonuc;
   }
 
@@ -47,9 +49,9 @@ final class OyunServisi {
 
   int yuksekSkoriGetir() => _skorDeposu.yuksekSkoriGetir();
 
-  void _turBittiyseSkoruKaydet() {
+  Future<void> _turBittiyseSkoruKaydet() async {
     if (turBittiMi && toplamSkor > _skorDeposu.yuksekSkoriGetir()) {
-      _skorDeposu.yuksekSkoriKaydet(toplamSkor);
+      await _skorDeposu.yuksekSkoriKaydet(toplamSkor);
     }
   }
 }

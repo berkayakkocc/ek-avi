@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:ek_avi/application/services/oyun_servisi.dart';
@@ -14,54 +15,57 @@ import '../../test_helpers/sahte_skor_deposu.dart';
   return (servis, depo);
 }
 
-void _gecersizDoldur(OyunServisi servis, int adet) {
+/// Bir geçerli gönderimden sonra turu bitirmeye yetecek hamle sayısı.
+const _kalanTumHamleler = OyunKurallari.hamleSiniri - 1;
+
+Future<void> _gecersizDoldur(OyunServisi servis, int adet) async {
   for (var i = 0; i < adet; i++) {
-    servis.gonder(['x']);
+    await servis.gonder(['x']);
   }
 }
 
 void main() {
-  test('tur sonu: skor yüksek skordan büyükse yazılır', () {
+  test('tur sonu: skor yüksek skordan büyükse yazılır', () async {
     final (servis, depo) = _olustur(mevcutSkor: 1);
-    servis.gonder(['lük']);
-    _gecersizDoldur(servis, 9);
+    await servis.gonder(['lük']);
+    await _gecersizDoldur(servis, _kalanTumHamleler);
 
     expect(depo.yazilanlar, [2]);
     expect(depo.okumaSayisi, greaterThan(0));
   });
 
-  test('tur sonu: mevcut skor sıfırken yazılır', () {
+  test('tur sonu: mevcut skor sıfırken yazılır', () async {
     final (servis, depo) = _olustur();
-    servis.gonder(['lük']);
-    _gecersizDoldur(servis, 9);
+    await servis.gonder(['lük']);
+    await _gecersizDoldur(servis, _kalanTumHamleler);
 
     expect(servis.turBittiMi, isTrue);
     expect(depo.yazilanlar, [2]);
   });
 
   for (final mevcut in [2, 5, 10]) {
-    test('tur sonu: skor $mevcut değerinden büyük değilse yazılmaz', () {
+    test('tur sonu: skor $mevcut değerinden büyük değilse yazılmaz', () async {
       final (servis, depo) = _olustur(mevcutSkor: mevcut);
-      servis.gonder(['lük']);
-      _gecersizDoldur(servis, 9);
+      await servis.gonder(['lük']);
+      await _gecersizDoldur(servis, _kalanTumHamleler);
 
       expect(depo.yazilanlar, isEmpty);
       expect(depo.skor, mevcut);
     });
   }
 
-  test('tur sonu gelmeden yazılmaz', () {
+  test('tur sonu gelmeden yazılmaz', () async {
     final (servis, depo) = _olustur();
-    servis.gonder(['lük']);
-    _gecersizDoldur(servis, 8);
+    await servis.gonder(['lük']);
+    await _gecersizDoldur(servis, _kalanTumHamleler - 1);
 
     expect(servis.turBittiMi, isFalse);
     expect(depo.yazilanlar, isEmpty);
   });
 
-  test('gonder sonucu ve tur durumunu iletir', () {
+  test('gonder sonucu ve tur durumunu iletir', () async {
     final (servis, _) = _olustur();
-    final sonuc = servis.gonder(['lük']);
+    final sonuc = await servis.gonder(['lük']);
 
     expect(sonuc.durum, GonderimDurumu.gecerli);
     expect(servis.toplamSkor, 2);
@@ -73,9 +77,57 @@ void main() {
     expect(servis.bulunmamisEkSayilari, isNotEmpty);
   });
 
-  test('yeniTur skoru ve hamleyi sıfırlar', () {
+  test('gonder, skor kaydı bitmeden tamamlanmaz', () async {
+    final (servis, depo) = _olustur();
+    await servis.gonder(['lük']);
+    await _gecersizDoldur(servis, _kalanTumHamleler - 1);
+    final engel = depo.yazmaEngeli = Completer<void>();
+
+    var tamamlandi = false;
+    final bekleyen = servis.gonder(['x']).then((_) => tamamlandi = true);
+    await pumpEventQueue();
+
+    expect(depo.yazilanlar, [2]);
+    expect(tamamlandi, isFalse);
+    engel.complete();
+    await bekleyen;
+    expect(tamamlandi, isTrue);
+    expect(depo.skor, 2);
+  });
+
+  test('kayıt sürerken tur durumu günceldir ve ikinci gonder bozmaz', () async {
+    final (servis, depo) = _olustur();
+    await servis.gonder(['lük']);
+    await _gecersizDoldur(servis, _kalanTumHamleler - 1);
+    final engel = depo.yazmaEngeli = Completer<void>();
+
+    final bekleyen = servis.gonder(['x']);
+
+    expect(servis.kalanHamle, 0);
+    expect(servis.turBittiMi, isTrue);
+    await expectLater(servis.gonder(['lük']), throwsStateError);
+    expect(servis.toplamSkor, 2);
+    expect(servis.kalanHamle, 0);
+    engel.complete();
+    expect((await bekleyen).durum, GonderimDurumu.gecersiz);
+    expect(depo.yazilanlar, [2]);
+  });
+
+  test('skor yazma hatası gonder çağırana ulaşır', () async {
+    final (servis, depo) = _olustur();
+    await servis.gonder(['lük']);
+    await _gecersizDoldur(servis, _kalanTumHamleler - 1);
+    final hata = depo.yazmaHatasi = Exception('disk dolu');
+
+    await expectLater(servis.gonder(['x']), throwsA(same(hata)));
+
+    expect(servis.turBittiMi, isTrue);
+    expect(depo.skor, 0);
+  });
+
+  test('yeniTur skoru ve hamleyi sıfırlar', () async {
     final (servis, _) = _olustur();
-    servis.gonder(['lük']);
+    await servis.gonder(['lük']);
     servis.yeniTur();
 
     expect(servis.toplamSkor, 0);
@@ -88,12 +140,12 @@ void main() {
     expect(servis.yuksekSkoriGetir(), 7);
   });
 
-  test('başlatılmadan kullanılırsa StateError verir', () {
+  test('başlatılmadan kullanılırsa StateError verir', () async {
     final servis = OyunServisi(SahteSkorDeposu());
 
     expect(servis.baslatildi, isFalse);
     expect(() => servis.kok, throwsStateError);
-    expect(() => servis.gonder(['lük']), throwsStateError);
+    await expectLater(servis.gonder(['lük']), throwsStateError);
   });
 
   test('baslat sonrası baslatildi true olur', () {

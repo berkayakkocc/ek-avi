@@ -2,10 +2,14 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
-using KelimeOyunu.Core;
+using KelimeOyunu.Abstractions;
+using KelimeOyunu.Core.Abstractions;
+using KelimeOyunu.Core.Infrastructure;
+using KelimeOyunu.Core.Services;
+using KelimeOyunu.Models;
 using Microsoft.Extensions.Logging;
 
-namespace KelimeOyunu;
+namespace KelimeOyunu.ViewModels;
 
 public sealed class OyunViewModel : INotifyPropertyChanged
 {

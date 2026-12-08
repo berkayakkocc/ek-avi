@@ -1,4 +1,8 @@
-﻿using KelimeOyunu.Core;
+﻿using KelimeOyunu.Abstractions;
+using KelimeOyunu.Core.Abstractions;
+using KelimeOyunu.Infrastructure;
+using KelimeOyunu.ViewModels;
+using KelimeOyunu.Views;
 using Microsoft.Extensions.Logging;
 
 namespace KelimeOyunu;

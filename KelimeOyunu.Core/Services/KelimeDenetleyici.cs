@@ -1,4 +1,6 @@
-namespace KelimeOyunu.Core;
+using KelimeOyunu.Core.Models;
+
+namespace KelimeOyunu.Core.Services;
 
 public sealed class KelimeDenetleyici
 {

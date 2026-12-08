@@ -1,7 +1,10 @@
 using System.Globalization;
-using KelimeOyunu.Core;
+using KelimeOyunu.Core.Abstractions;
+using KelimeOyunu.Core.Models;
+using KelimeOyunu.Core.Services;
+using KelimeOyunu.Core.Infrastructure;
 
-namespace KelimeOyunu.Core.Tests;
+namespace KelimeOyunu.Core.Tests.Integration;
 
 internal static class GercekVeri
 {

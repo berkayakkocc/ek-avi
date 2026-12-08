@@ -1,6 +1,6 @@
-using KelimeOyunu.Core;
+using KelimeOyunu.Core.Abstractions;
 
-namespace KelimeOyunu;
+namespace KelimeOyunu.Infrastructure;
 
 public sealed class PreferencesYuksekSkorDeposu : IEnYuksekSkorDeposu
 {

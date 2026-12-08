@@ -1,13 +1,4 @@
-namespace KelimeOyunu;
-
-/// <summary>Bir ek kutusunun görünümünü belirler. Dolu kutuda ekin kendisi, boş kutuda "?" yazar.</summary>
-public sealed record EkKutusu(string Metin, bool Dolu)
-{
-	public bool Bos => !Dolu;
-}
-
-/// <summary>Ek kartı ızgarasındaki bir kart: metni ve 4 sütunlu ızgaradaki konumu.</summary>
-public sealed record KartOgesi(string Metin, int Satir, int Sutun);
+namespace KelimeOyunu.Models;
 
 /// <summary>Kelime listesindeki tek bir satır: kök kutusu, ek kutuları ve durum bilgisi.</summary>
 public sealed class KelimeSatiri
@@ -51,10 +42,4 @@ public sealed class KelimeSatiri
 		var doluKutular = kayit.Ekler.Select(ek => new EkKutusu(ek, true)).ToList();
 		return new KelimeSatiri(kayit.Kok, doluKutular, true, kayit.Kelime, yeniBulundu);
 	}
-}
-
-/// <summary>Bulunan bir kelimenin kök ve ek bilgisi.</summary>
-public sealed record BulunanKelimeKaydi(string Kok, IReadOnlyList<string> Ekler)
-{
-	public string Kelime => Kok + string.Concat(Ekler);
 }

@@ -1,6 +1,9 @@
-using KelimeOyunu.Core;
+using KelimeOyunu.Core.Abstractions;
+using KelimeOyunu.Core.Models;
+using KelimeOyunu.Core.Services;
+using KelimeOyunu.Core.Tests.Integration;
 
-namespace KelimeOyunu.Core.Tests;
+namespace KelimeOyunu.Core.Tests.Services;
 
 public class KelimeTuruKokGecisiTests
 {

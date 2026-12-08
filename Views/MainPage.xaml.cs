@@ -1,4 +1,6 @@
-namespace KelimeOyunu;
+using KelimeOyunu.ViewModels;
+
+namespace KelimeOyunu.Views;
 
 public partial class MainPage : ContentPage
 {

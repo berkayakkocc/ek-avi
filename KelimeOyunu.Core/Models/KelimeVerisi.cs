@@ -1,6 +1,4 @@
-namespace KelimeOyunu.Core;
-
-public sealed record KelimeKaydi(string Word, string Root, IReadOnlyList<string> Affixes);
+namespace KelimeOyunu.Core.Models;
 
 public sealed record KelimeVerisi(
     IReadOnlyList<string> Roots,

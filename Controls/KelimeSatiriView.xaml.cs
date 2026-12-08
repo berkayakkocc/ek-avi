@@ -1,4 +1,6 @@
-namespace KelimeOyunu;
+using KelimeOyunu.Models;
+
+namespace KelimeOyunu.Controls;
 
 /// <summary>Tek bir kelime satırını kutucuklarla çizer. Yeni bulunan satır için kısa büyüme animasyonu oynatır.</summary>
 public partial class KelimeSatiriView : ContentView

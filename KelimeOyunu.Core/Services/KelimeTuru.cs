@@ -1,14 +1,7 @@
-namespace KelimeOyunu.Core;
+using KelimeOyunu.Core.Abstractions;
+using KelimeOyunu.Core.Models;
 
-public enum GonderimDurumu
-{
-    Gecerli,
-    Gecersiz,
-    ZatenBulundu,
-}
-
-/// <param name="KokDegisti">Bu gönderim kökü tamamlayıp yeni köke geçtiyse true.</param>
-public readonly record struct GonderimSonucu(GonderimDurumu Durum, int Puan, bool KokDegisti = false);
+namespace KelimeOyunu.Core.Services;
 
 public sealed class KelimeTuru
 {

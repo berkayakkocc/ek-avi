@@ -1,4 +1,4 @@
-namespace KelimeOyunu.Core;
+namespace KelimeOyunu.Core.Models;
 
 public sealed class KelimeVerisiHatasi : Exception
 {

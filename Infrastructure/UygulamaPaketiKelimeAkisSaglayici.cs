@@ -1,9 +1,6 @@
-namespace KelimeOyunu;
+using KelimeOyunu.Abstractions;
 
-public interface IKelimeAkisSaglayici
-{
-	Task<Stream> AkisAcAsync(CancellationToken iptalBelirteci);
-}
+namespace KelimeOyunu.Infrastructure;
 
 public sealed class UygulamaPaketiKelimeAkisSaglayici : IKelimeAkisSaglayici
 {

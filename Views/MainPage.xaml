@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:local="clr-namespace:KelimeOyunu"
-             x:Class="KelimeOyunu.MainPage"
-             x:DataType="local:OyunViewModel"
+             xmlns:local="clr-namespace:KelimeOyunu.Models"
+             xmlns:vm="clr-namespace:KelimeOyunu.ViewModels"
+             xmlns:controls="clr-namespace:KelimeOyunu.Controls"
+             x:Class="KelimeOyunu.Views.MainPage"
+             x:DataType="vm:OyunViewModel"
              BackgroundColor="{StaticResource Zemin}"
              Title="Kelime Oyunu">
 
@@ -142,14 +144,14 @@
                 <VerticalStackLayout BindableLayout.ItemsSource="{Binding BulunanKelimeler}" Spacing="4">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="local:KelimeSatiri">
-                            <local:KelimeSatiriView KokGoster="False" />
+                            <controls:KelimeSatiriView KokGoster="False" />
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
                 <VerticalStackLayout BindableLayout.ItemsSource="{Binding KalanKelimeYerTutuculari}" Spacing="4">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="local:KelimeSatiri">
-                            <local:KelimeSatiriView KokGoster="False" />
+                            <controls:KelimeSatiriView KokGoster="False" />
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
@@ -197,8 +199,8 @@
                     <DataTemplate x:DataType="local:KartOgesi">
                         <Button Text="{Binding Metin}" Style="{StaticResource KartDugmesi}"
                                 Grid.Row="{Binding Satir}" Grid.Column="{Binding Sutun}"
-                                IsEnabled="{Binding KartEklenebilirMi, Source={RelativeSource AncestorType={x:Type local:OyunViewModel}}}"
-                                Command="{Binding KartSecKomutu, Source={RelativeSource AncestorType={x:Type local:OyunViewModel}}}"
+                                IsEnabled="{Binding KartEklenebilirMi, Source={RelativeSource AncestorType={x:Type vm:OyunViewModel}}}"
+                                Command="{Binding KartSecKomutu, Source={RelativeSource AncestorType={x:Type vm:OyunViewModel}}}"
                                 CommandParameter="{Binding Metin}">
                             <!-- İkinci satır kartları üstten 8 dp boşluk alır; boş satır yer kaplamaz -->
                             <Button.Triggers>
@@ -232,7 +234,7 @@
                     <VerticalStackLayout BindableLayout.ItemsSource="{Binding OncekiKoklerinKelimeleri}" Spacing="4">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="local:KelimeSatiri">
-                                <local:KelimeSatiriView KokGoster="True" />
+                                <controls:KelimeSatiriView KokGoster="True" />
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>

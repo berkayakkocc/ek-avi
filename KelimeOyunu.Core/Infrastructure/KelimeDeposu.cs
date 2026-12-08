@@ -1,7 +1,8 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using KelimeOyunu.Core.Models;
 
-namespace KelimeOyunu.Core;
+namespace KelimeOyunu.Core.Infrastructure;
 
 public static class KelimeDeposu
 {

@@ -1,6 +1,8 @@
-using KelimeOyunu.Core;
+using KelimeOyunu.Core.Abstractions;
+using KelimeOyunu.Core.Models;
+using KelimeOyunu.Core.Services;
 
-namespace KelimeOyunu.Core.Tests;
+namespace KelimeOyunu.Core.Tests.Services;
 
 public class KelimeTuruTests
 {

@@ -6,27 +6,27 @@ Mevcut sorunlar: kök iki kez büyük yazılıyor (Kök + Önizleme), her şey t
 ## Genel kararlar
 - Kök yalnız bir kez büyük yazılır (bölüm 2). Gerekçe: tekrar yer harcar ve kafa karıştırır.
 - Önizleme kökü içermez, yalnız seçilen kartları gösterir (`SecilenEkler`). Gerekçe: kök zaten ekranda.
-- Normal durumda sayfa kaydırılmaz; yalnız bölüm 8 listesi kayar. İstisna: çok küçük ekranda (ya da büyütülmüş yazıda) sıkıştırmalar yetmezse oyun alanı kaydırılır. Tur sonu panelinin içeriği de sığmazsa panel içinde kayar. Gerekçe: oyun alanı mümkün oldukça kaymamalı, ama taşma da olmamalı.
+- Normal durumda sayfa kaydırılmaz; yalnız bölüm 8 listesi kayar. İstisna: çok küçük ekranda (ya da büyütülmüş yazıda) sıkıştırmalar yetmezse oyun alanı kaydırılır. Tur sonu kartının içeriği de sığmazsa kart içinde kayar. Gerekçe: oyun alanı mümkün oldukça kaymamalı, ama taşma da olmamalı.
 - Sayfa kökü `Grid` (satırlar Auto ve Star), `Padding` 16 yatay, üst/alt güvenli alan kadar boşluk. FlexLayout kullanılmaz.
 - Başlıklar ("Kök kelime", "Ek kartları (dokunarak ekle)", "Önizleme") kaldırılır. Gerekçe: görsel hiyerarşi yeterli, ~80 dp kazanılır.
 - "Bu kökte bulunanlar" ile "Kalan kelimeler" tek blokta birleşir (bölüm 3): bulunanlar yeşil, kalanlar kesik "?". Gerekçe: aynı kökün tek bir listesi.
 
 ## Yerleşim (yukarıdan aşağıya)
-Kullanılabilir yükseklik ~730 dp (durum çubuğu ve gezinme çubuğu hariç). Toplam hedef ~700 dp.
+Kullanılabilir yükseklik ~730 dp (durum çubuğu ve gezinme çubuğu hariç). Bölüm 8 listesi artan yeri kullanır.
 
 | # | Bölüm | Yükseklik | Kontroller ve içerik |
 |---|-------|-----------|----------------------|
 | 1 | Skor satırı | 48 | `Grid` 3 eşit `Star` sütun: "Puan 12", "Kalan 7", "Kök 2/3" (`ToplamSkor`, `KalanHamle`, `KokIlerlemesi`). "Kalan N" kalan hamle sayısıdır (10 hamlelik turda N/10 yazılmaz). Sütunlar ortalı, 16 sp, `Metin` rengi, arka plan `Surface` renginde `Border` (RoundRectangle 12). Kalan 3 ve altına inince metin `Warn` renginde. |
 | 2 | Kök kutusu | en az 72 | `Border` (RoundRectangle 16), `Primary` dolgu, ortada `Label` `Kok` 32 sp Bold beyaz. Tüm genişlik. Kökün tek büyük yazıldığı yer. Büyütülmüş yazıda kutu uzar; sığmayan uzun kök küçülür. |
-| 3 | Bu kökün kelimeleri | Auto, ~3 x 44 = 132 | `VerticalStackLayout` (Spacing 4). Önce `BulunanKelimeler`, sonra `KalanKelimeYerTutuculari`. Satır = ek kutuları + yanında "(N ekli)" ya da bulundu metni. Satıra sığmayan uzun kelime kesilmez, satır bütün olarak küçülür. Bu bölümde satırdaki kök kutusu gizlenir (kök bölüm 2'de görünüyor); ek kutuları soldan başlar. |
+| 3 | Bu kökün kelimeleri | Auto, 3 x 44 + 2 x 4 = 140 | `VerticalStackLayout` (Spacing 4). Önce `BulunanKelimeler`, sonra `KalanKelimeYerTutuculari`. Satır = ek kutuları + yanında "(N ekli)" ya da bulundu metni. Satıra sığmayan uzun kelime kesilmez, satır bütün olarak küçülür. Bu bölümde satırdaki kök kutusu gizlenir (kök bölüm 2'de görünüyor); ek kutuları soldan başlar. |
 | 4 | Mesaj | en az 24 | Tek `Label`, `Mesaj`, 14 sp. Normal yazı boyutunda tek satır, sığmazsa sonu "…" ile kısalır. Sistem yazısı büyütülmüşse alt satıra sarılır ve satır uzar (kısalmaz). Renk sonuca göre: geçerli kelime yeşil (`Bulundu`), geçersiz ve zaten bulundu kırmızı (`Warn`); varsayılan `Metin`. Boşken de yer ayırır. |
 | 5 | Önizleme (seçilen kartlar) | 56 | `HorizontalStackLayout` Spacing 8, 3 sabit yuva (`Border` 56 x 48) ve sağda "2/3" sayacı (12 sp). Dolu yuva seçilen kartı gösterir, boş yuva kesik gri çerçeve. Kök tekrar yazılmaz. 3 yuva sınırı görünür kılar. |
-| 6 | Ek kartları | Auto, 2 x 52 + 8 = 112 | `Grid` 4 sütun `Star`, 2 satır `Auto`, Spacing 8. Her kart `Button` (HeightRequest 52, CornerRadius 12, 18 sp SemiBold; `FontFamily` OpenSansSemibold). `BindableLayout` ile `Kartlar`. 3 kart seçilince tüm kartlar pasif (`KartEklenebilirMi` false). |
+| 6 | Ek kartları | Auto, tek satır 52 | 4 eşit sütun, satır sayısı kart sayısına göre (4 karta kadar 1 satır = 52; 5-8 kartta 2 satır, 2 x 52 + 8 = 112), kart ve satır arası 8. Her kart `Button` (yükseklik 52, köşe 12, 18 sp SemiBold). Mevcut kelime verisinde bir kökte 2-4 kart vardır, yani tek satır görünür. 3 kart seçilince tüm kartlar pasif (`KartEklenebilirMi` false). |
 | 7 | Gönder / Temizle | 52 | `Grid` 2 sütun (Star 2 ve Star 1), Spacing 12. Gönder: `Primary` dolgu, Temizle: kenarlıklı ikincil. HeightRequest 52. Alt yarıda, başparmak erişiminde. |
-| 8 | Bu turda bulunanlar | kalan yer (liste 32-80) | Başlık 12 sp: "▼ Bu turda bulunanlar (N)" (açık) ya da "▶ Bu turda bulunanlar (N)" (kapalı); sayı her zaman yazılır. Altında `OncekiKoklerinKelimeleri` listesi: 80 dp, yer azsa 32 dp'ye kadar küçülür. 32 dp yer de yoksa liste gizlenir, başlık "▶" ile kapalı görünür ve dokunuşa tepki vermez (kullanıcının açık/kapalı tercihi değişmez; yer açılınca liste geri gelir). Başlangıçta açık; yer varken başlığa dokunarak daraltılır ve genişletilir. Bu satırlarda kök kutusu görünür (farklı kökler). Liste boşsa bölüm gizlenir. |
-| 9 | Tur sonu paneli | Üst katman | `TurBitti` iken tüm oyun alanının üzerine `Border` panel: "Tur bitti!" 22 sp Bold, tur skoru, en yüksek skor, "Yeni oyun" `Button` en az 52 dp. Oyun alanı pasif: alttaki kart ve düğmeler dokunuş almaz. |
+| 8 | Bu turda bulunanlar | kalan yerin tamamı (liste en az 1 satır) | Başlık 12 sp: "▼ Bu turda bulunanlar (N)" (açık) ya da "▶ Bu turda bulunanlar (N)" (kapalı); sayı her zaman yazılır. Altında `OncekiKoklerinKelimeleri` listesi; satır = kelime kutusu yüksekliği (32 dp, büyütülmüş yazıda uzar), satır arası 4 dp. Liste yüksekliği kalan yere sığan tam satır sayısı kadardır (n x satır + (n - 1) x 4), kelime azsa kelime sayısı kadar; yarım satır görünmez. Sığmayan satırlar kaydırılır ve kaydırma satır sınırında durur. Bir satırlık yer de yoksa liste gizlenir, başlık "▶" ile kapalı görünür ve dokunuşa tepki vermez (kullanıcının açık/kapalı tercihi değişmez; yer açılınca liste geri gelir). Başlangıçta açık; yer varken başlığa dokunarak daraltılır ve genişletilir. Bu satırlarda kök kutusu görünür (farklı kökler). Liste boşsa bölüm gizlenir. |
+| 9 | Tur sonu paneli | Üst katman, kart içeriği kadar | `TurBitti` iken güvenli alanın tamamına (kenar boşlukları ve bilgi satırı dahil) yarı saydam koyu perde (`Perde`) serilir; oyun arkada görünür. Ortada, kenarlardan en az 16 dp içeride, 240-320 dp genişliğinde (dar ekranda ekrana sığacak kadar) ve içeriği kadar yüksek kart: `Surface` zemin, `Primary` çerçeve, köşe 16, iç boşluk 24; "Tur bitti!" 22 sp Bold, tur skoru, en yüksek skor, "Yeni oyun" düğmesi en az 52 dp. İçerik sığmazsa kart içinde kayar. Oyun alanı pasif: alttaki kart ve düğmeler dokunuş almaz, ekran okuyucuya kapalıdır. |
 
-Dikey bütçe: 24 (üst) + 48 + 72 + 132 + 24 + 56 + 112 + 52 + bölüm 8 (24 başlık + 4 + liste 32-80 = 60-108) + 16 (alt) = 596-644 dp içerik + 7 boşluk x 8 dp = 652-700 dp.
+Dikey bütçe (tek satır kart): bölümler 48 + 72 + 140 + 24 + 56 + 52 + 52 + 7 boşluk x 8 + kenar 8 (üst) + 16 (alt) = 524 dp. Bölüm 8 en az 24 başlık + 4 + 32 = 60 dp, toplam en az 584 dp. Artan yer listeye gider: 728 dp yükseklikte listeye 176 dp kalır (tam 5 satır). Kartlar iki satır olursa 60 dp daha gerekir.
 
 **Veri yüklenemezse:** oyun bölümleri çizilmez; hata mesajı ekranın ortasında, ortalı ve gerektiği kadar çok satırlı görünür (kısaltılmaz).
 
@@ -43,6 +43,7 @@ Dikey bütçe: 24 (üst) + 48 + 72 + 132 + 24 + 56 + 112 + 52 + bölüm 8 (24 ba
 | BosYazi | #616161 | "?" ve "(N ekli)" |
 | Surface | #F3F1F8 | Skor satırı zemini |
 | Zemin | #FAFAFA | Sayfa arka planı |
+| Perde | #000000, %60 opaklık | Tur sonu panelinin arkası |
 | Metin | #1A1A1A | Ana metin |
 | Warn | #C62828 | Az kalan hamle (3 ve altı); geçersiz ve zaten bulundu mesajı |
 | Pasif | #9E9E9E, %40 opaklık | Pasif kart ve düğme |
@@ -94,13 +95,13 @@ Yazı tipi OpenSans; Regular (400), Medium (500), SemiBold (600) ve Bold (700) d
 
 ## Öncelik sırası (yer azalırsa)
 Skor satırı, kök kutusu, ek kartları ve Gönder/Temizle küçültülmez. Mesaj satırı ve yardımcı metinler kaldırılmaz. Sırasıyla:
-1. Bölüm 8 listesi kalan yere göre 80 dp'den 32 dp'ye kadar küçülür.
+1. Bölüm 8 listesi kalan yere sığan tam satır sayısına iner (en az 1 satır).
 2. Bu kökün kelime satırları 44 dp'den 40 dp'ye, önizleme alanı 56 dp'den 48 dp'ye birlikte iner.
-3. Bölüm 8 listesine yine 32 dp kalmıyorsa liste gizlenir ve yalnız kapalı başlık kalır.
+3. Bölüm 8 listesine yine bir satır (32 dp) kalmıyorsa liste gizlenir ve yalnız kapalı başlık kalır.
 4. Bölüm araları 8 dp'den 4 dp'ye iner.
 5. Hâlâ sığmıyorsa (çok küçük ekran) oyun alanı kaydırılır.
 
 ## Kararlar
-1. **Ek kartı sayısı:** Bir köke düşen en fazla kart sayısı 4'tür (`bahçe`: li, siz, ci, lik). Eşik 8'in altında; ek kartı ızgarası 4 sütunlu ve tek satır olarak kalır (2 satır x 4 sütun, en fazla 8 kart).
-2. **Tur sonu paneli:** Üst katmanda. Oyun alanının üzerine `Border` panel olarak çıkar; ayrı sayfa değildir.
+1. **Ek kartı sayısı:** Mevcut veride bir köke düşen en fazla kart sayısı 4'tür (`bahçe`: li, siz, ci, lik); ızgara 4 sütunlu olduğu için tek satır görünür. Yerleşim 8 karta kadar 2 satırı destekler.
+2. **Tur sonu paneli:** Üst katmanda, perde üzerinde ortalanmış kart; tüm ekranı kaplamaz ve ayrı sayfa değildir.
 3. **"Bu turda bulunanlar":** Açık başlar. Listeye yer varken başlığa dokunarak daraltılabilir ve genişletilebilir; yer yoksa kapalı görünür ve açılmaz. Liste boşsa bölüm gizlenir.

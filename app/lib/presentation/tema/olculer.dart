@@ -18,10 +18,6 @@ abstract final class Olculer {
   static const double yuvaYuksekligi = 48;
   static const double dugmeYuksekligi = 52;
   static const double bulunanBaslikYuksekligi = 24;
-  static const double bulunanListeYuksekligi = 80;
-
-  /// Bundan az yer kalırsa liste gizlenir, yalnız başlık kalır.
-  static const double bulunanListeEnAz = 32;
 
   static const double kutuYuksekligi = 32;
   static const double kutuEnAzGenislik = 36;
@@ -29,6 +25,9 @@ abstract final class Olculer {
   static const double kutuKose = 8;
   static const double dugmeKose = 12;
   static const double buyukKose = 16;
+
+  static const double panelEnAzGenislik = 240;
+  static const double panelEnFazlaGenislik = 320;
 
   static const double cerceveKalinligi = 2;
   static const double kesikUzunlugu = 6;

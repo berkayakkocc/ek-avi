@@ -4,6 +4,7 @@ import 'package:ek_avi/domain/models/kelime_verisi.dart';
 import 'package:ek_avi/domain/rules/oyun_kurallari.dart';
 import 'package:ek_avi/presentation/ana_ekran.dart';
 import 'package:ek_avi/presentation/metinler/ui_metinleri.dart';
+import 'package:ek_avi/presentation/tema/olculer.dart';
 import 'package:ek_avi/presentation/tema/renkler.dart';
 import 'package:ek_avi/presentation/tema/uygulama_temasi.dart';
 import 'package:ek_avi/presentation/view_models/oyun_view_model.dart';
@@ -332,6 +333,181 @@ void main() {
 
     await _dokun(tester, find.text(UiMetinleri.bulunanlarBasligi(false, 3)));
     expect(listeSatirlari, findsWidgets);
+  });
+
+  /// Üç kökü bitirir: listede 9 kelime olur.
+  Future<void> dokuzKelime(
+    WidgetTester tester, {
+    Size boyut = const Size(360, 800),
+    double yaziOlcegi = 1,
+  }) async {
+    tester.platformDispatcher.textScaleFactorTestValue = yaziOlcegi;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await _ac(
+      tester,
+      veri: OrnekVeri.dortDoluKok(),
+      boyut: boyut,
+      bosluk: const FakeViewPadding(top: 24, bottom: 48),
+    );
+    for (var kok = 0; kok < 3; kok++) {
+      for (final ekler in const [
+        ['lük'],
+        ['lük', 'cü'],
+        ['lük', 'cü', 'ler'],
+      ]) {
+        // Büyütülmüş yazıda oyun alanı kaydırılabilir.
+        await tester.ensureVisible(_dugme(UiMetinleri.gonder));
+        await tester.pump();
+        await _gonder(tester, ekler);
+      }
+    }
+  }
+
+  final liste = find.descendant(
+    of: find.byType(BulunanlarBolumu),
+    matching: find.byType(ListView),
+  );
+
+  /// Görünen her satır görünüm alanının tam içinde ve yükseklik, satır ile
+  /// ayracın tam katı olmalı. Görünen satır sayısını döndürür.
+  int tamSatirlar(WidgetTester tester) {
+    final alan = tester.getRect(liste);
+    final adet = listeSatirlari.evaluate().length;
+    final kutular = [
+      for (var i = 0; i < adet; i++)
+        tester.getRect(
+          find
+              .ancestor(
+                of: listeSatirlari.at(i),
+                matching: find.byType(SizedBox),
+              )
+              .first,
+        ),
+    ];
+    for (final kutu in kutular) {
+      expect(kutu.top, greaterThanOrEqualTo(alan.top - 0.01));
+      expect(kutu.bottom, lessThanOrEqualTo(alan.bottom + 0.01));
+    }
+    final satir = kutular.first.height;
+    expect(
+      alan.height,
+      closeTo(adet * satir + (adet - 1) * Olculer.bosluk4, 0.01),
+    );
+    expect(kutular.first.top, closeTo(alan.top, 0.01));
+    expect(kutular.last.bottom, closeTo(alan.bottom, 0.01));
+    return adet;
+  }
+
+  for (final (olcek, boyut) in const [
+    (1.0, Size(360, 800)),
+    (1.3, Size(360, 800)),
+    (2.0, Size(360, 1100)),
+  ]) {
+    testWidgets('liste satır kesmez, kaydırınca da (yazı $olcek)', (
+      tester,
+    ) async {
+      await dokuzKelime(tester, boyut: boyut, yaziOlcegi: olcek);
+
+      final adet = tamSatirlar(tester);
+      expect(adet, lessThan(9));
+      // Kalan alan kullanılır: altta bir satır daha sığacak yer kalmaz.
+      final satir = tester.getSize(listeSatirlari.first).height;
+      final artan =
+          tester.getRect(find.byType(BulunanlarBolumu)).bottom -
+          tester.getRect(liste).bottom;
+      expect(artan, lessThan(satir + Olculer.bosluk4));
+
+      // Satır arasında bırakılan kaydırma satır sınırına oturur.
+      await tester.drag(liste, const Offset(0, -55));
+      await tester.pumpAndSettle();
+      tamSatirlar(tester);
+
+      await tester.fling(liste, const Offset(0, -600), 2000);
+      await tester.pumpAndSettle();
+      tamSatirlar(tester);
+      final konum = tester
+          .state<ScrollableState>(
+            find.descendant(of: liste, matching: find.byType(Scrollable)),
+          )
+          .position;
+      expect(konum.pixels, konum.maxScrollExtent);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('360x800: listede en az 5 kelime tam görünür', (tester) async {
+    await dokuzKelime(tester);
+
+    expect(tamSatirlar(tester), greaterThanOrEqualTo(5));
+  });
+
+  final perde = find.byWidgetPredicate(
+    (widget) => widget is ColoredBox && widget.color == Renkler.perde,
+  );
+  final panelKarti = find.byKey(TurSonuPaneli.kartAnahtari);
+
+  Future<void> turuBitir(WidgetTester tester) async {
+    for (var i = 0; i < OyunKurallari.hamleSiniri; i++) {
+      await tester.ensureVisible(_dugme(UiMetinleri.gonder));
+      await tester.pump();
+      await _gonder(tester, ['cü']);
+    }
+  }
+
+  testWidgets('tur sonu paneli ortada küçük karttır, perde gövdeyi kaplar', (
+    tester,
+  ) async {
+    await _ac(
+      tester,
+      rekorKalici: false,
+      bosluk: const FakeViewPadding(top: 24, bottom: 48),
+    );
+    expect(perde, findsNothing);
+
+    await turuBitir(tester);
+
+    const govde = Rect.fromLTRB(0, 24, 360, 752);
+    expect(tester.getRect(perde), govde);
+    expect(Renkler.perde.a, inExclusiveRange(0, 1));
+    final kart = tester.getRect(panelKarti);
+    expect(kart.width, lessThan(govde.width));
+    expect(kart.height, lessThan(govde.height / 2));
+    expect(kart.center.dx, closeTo(govde.center.dx, 0.5));
+    expect(kart.center.dy, closeTo(govde.center.dy, 0.5));
+    // Oyun perdenin arkasında çizilmeye devam eder.
+    expect(find.byType(KokKutusu), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(AnaEkran.oyunAlaniAnahtari),
+        matching: find.byType(TurSonuPaneli),
+      ),
+      findsNothing,
+    );
+  });
+
+  testWidgets('küçük ekran ve büyük yazıda panel kartı içinden kaydırılır', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await _ac(tester, boyut: const Size(320, 320));
+
+    await turuBitir(tester);
+
+    expect(tester.takeException(), isNull);
+    final kart = tester.getRect(panelKarti);
+    expect(kart.top, greaterThanOrEqualTo(0));
+    expect(kart.bottom, lessThanOrEqualTo(320));
+    final konum = tester
+        .state<ScrollableState>(
+          find.descendant(of: panelKarti, matching: find.byType(Scrollable)),
+        )
+        .position;
+    expect(konum.maxScrollExtent, greaterThan(0));
+    await tester.ensureVisible(_dugme(UiMetinleri.yeniOyun));
+    await tester.pump();
+    await _dokun(tester, _dugme(UiMetinleri.yeniOyun));
+    expect(find.byType(TurSonuPaneli), findsNothing);
   });
 
   testWidgets('kalıcı depo yoksa engellemeyen bilgi satırı görünür', (

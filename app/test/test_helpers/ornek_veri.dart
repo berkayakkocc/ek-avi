@@ -56,6 +56,23 @@ abstract final class OrnekVeri {
         KelimeKaydi('elsizlerlük', 'el', ['siz', 'ler', 'lük']),
       ]);
 
+  /// Dört kök, her birinde aynı ek dizilimli üçer kelime; kök sırası ne olursa
+  /// olsun "lük", "lük+cü", "lük+cü+ler" gönderimleri kökü bitirir.
+  static KelimeVerisi dortDoluKok() {
+    const kokler = ['göz', 'el', 'ev', 'ay'];
+    return KelimeVerisi(
+      kokler,
+      const ['lük', 'cü', 'ler'],
+      [
+        for (final kok in kokler) ...[
+          KelimeKaydi('${kok}lük', kok, const ['lük']),
+          KelimeKaydi('${kok}lükcü', kok, const ['lük', 'cü']),
+          KelimeKaydi('${kok}lükcüler', kok, const ['lük', 'cü', 'ler']),
+        ],
+      ],
+    );
+  }
+
   /// Tek kök, tek kelime.
   static KelimeVerisi tekKelime() => const KelimeVerisi(['göz'], ['lük'], [
     KelimeKaydi('gözlük', 'göz', ['lük']),

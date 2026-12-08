@@ -6,7 +6,7 @@ import '../tema/renkler.dart';
 import '../tema/uygulama_temasi.dart';
 import 'pasif_soluk.dart';
 
-/// Tur bitince oyun alanının üzerine çıkan panel.
+/// Tur bitince ekranı perdeleyip ortada içeriği kadar yer kaplayan kart.
 class TurSonuPaneli extends StatelessWidget {
   const TurSonuPaneli({
     super.key,
@@ -15,13 +15,27 @@ class TurSonuPaneli extends StatelessWidget {
     required this.onYeniOyun,
   });
 
+  static const Key kartAnahtari = ValueKey('turSonuKarti');
+
   final int turSkoru;
   final int yuksekSkor;
   final VoidCallback? onYeniOyun;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(Olculer.panelIcBosluk),
+  Widget build(BuildContext context) => ColoredBox(
+    color: Renkler.perde,
+    child: Padding(
+      padding: const EdgeInsets.all(Olculer.bosluk16),
+      child: Center(child: _kart()),
+    ),
+  );
+
+  Widget _kart() => Container(
+    key: kartAnahtari,
+    constraints: const BoxConstraints(
+      minWidth: Olculer.panelEnAzGenislik,
+      maxWidth: Olculer.panelEnFazlaGenislik,
+    ),
     decoration: BoxDecoration(
       color: Renkler.surface,
       border: Border.all(
@@ -30,8 +44,9 @@ class TurSonuPaneli extends StatelessWidget {
       ),
       borderRadius: BorderRadius.circular(Olculer.buyukKose),
     ),
-    child: Center(
-      child: SingleChildScrollView(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.all(Olculer.panelIcBosluk),
+      child: IntrinsicWidth(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

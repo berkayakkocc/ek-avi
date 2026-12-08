@@ -9,7 +9,8 @@ import '../tema/yazi_olcegi.dart';
 import 'kelime_kutusu.dart';
 import 'kelime_satiri_gorunumu.dart';
 
-/// Açılıp kapanan "Bu turda bulunanlar" listesi; kalan yere göre küçülür.
+/// Açılıp kapanan "Bu turda bulunanlar" listesi. Kalan yere sığan tam satır
+/// kadar yükselir; sığmayan satırlar kaydırılır.
 class BulunanlarBolumu extends StatelessWidget {
   const BulunanlarBolumu({
     super.key,
@@ -40,18 +41,19 @@ class BulunanlarBolumu extends StatelessWidget {
     yazi: Yazilar.yardimci,
   );
 
-  /// Liste en az bir kelime kutusunu tam gösterebilmelidir.
+  /// Bundan az yer kalırsa liste gizlenir: bir satır tam görünmelidir.
   static double listeEnAz(BuildContext context) =>
-      max(Olculer.bulunanListeEnAz, KelimeKutusu.yukseklik(context));
+      KelimeKutusu.yukseklik(context);
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, kisit) {
       final baslikAlani = baslikYuksekligi(context);
-      final listeYuksekligi = min(
-        max(Olculer.bulunanListeYuksekligi, listeEnAz(context)),
-        kisit.maxHeight - baslikAlani - Olculer.bosluk4,
-      );
+      final satir = KelimeKutusu.yukseklik(context);
+      // Satır ve altındaki ayraç; liste yalnız bunun katlarında durur.
+      final adim = satir + Olculer.bosluk4;
+      final kalan = kisit.maxHeight - baslikAlani - Olculer.bosluk4;
+      final gorunen = min((kalan + Olculer.bosluk4) ~/ adim, satirlar.length);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -72,20 +74,26 @@ class BulunanlarBolumu extends StatelessWidget {
               ),
             ),
           ),
-          if (acik && acilabilir) ...[
+          if (acik && acilabilir && gorunen > 0) ...[
             const SizedBox(height: Olculer.bosluk4),
             SizedBox(
-              height: listeYuksekligi,
+              height: gorunen * adim - Olculer.bosluk4,
               child: ListView.separated(
+                // Yazı ölçeği değişince kaydırma fiziği de yenilenir.
+                key: ValueKey(adim),
+                physics: _SatiraOturanKaydirma(adim: adim),
                 padding: EdgeInsets.zero,
                 itemCount: satirlar.length,
                 separatorBuilder: (_, _) =>
                     const SizedBox(height: Olculer.bosluk4),
-                itemBuilder: (_, sira) => Align(
-                  alignment: Alignment.centerLeft,
-                  child: KelimeSatiriGorunumu(
-                    satir: satirlar[sira],
-                    kokGoster: true,
+                itemBuilder: (_, sira) => SizedBox(
+                  height: satir,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: KelimeSatiriGorunumu(
+                      satir: satirlar[sira],
+                      kokGoster: true,
+                    ),
                   ),
                 ),
               ),
@@ -95,4 +103,44 @@ class BulunanlarBolumu extends StatelessWidget {
       );
     },
   );
+}
+
+/// Kaydırma bırakılınca en yakın satır sınırında durur; yarım satır kalmaz.
+class _SatiraOturanKaydirma extends ScrollPhysics {
+  const _SatiraOturanKaydirma({required this.adim, super.parent});
+
+  /// Bir satır ile ayracının toplam yüksekliği.
+  final double adim;
+
+  /// Serbest kaydırmanın duracağı yeri okumak için yeterince uzak bir an (sn).
+  static const double _sonAn = 10;
+
+  @override
+  _SatiraOturanKaydirma applyTo(ScrollPhysics? ancestor) =>
+      _SatiraOturanKaydirma(adim: adim, parent: buildParent(ancestor));
+
+  @override
+  Simulation? createBallisticSimulation(
+    ScrollMetrics position,
+    double velocity,
+  ) {
+    final serbest = super.createBallisticSimulation(position, velocity);
+    // Sınır dışındaki geri dönüş platform fiziğine bırakılır.
+    if (position.outOfRange) return serbest;
+
+    final durak = serbest?.x(_sonAn) ?? position.pixels;
+    final hedef = ((durak / adim).roundToDouble() * adim).clamp(
+      position.minScrollExtent,
+      position.maxScrollExtent,
+    );
+    final tolerans = toleranceFor(position);
+    if ((hedef - position.pixels).abs() < tolerans.distance) return null;
+    return ScrollSpringSimulation(
+      spring,
+      position.pixels,
+      hedef,
+      velocity,
+      tolerance: tolerans,
+    );
+  }
 }

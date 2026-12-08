@@ -25,21 +25,33 @@ class AnaEkran extends StatelessWidget {
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
         body: SafeArea(
-          child: Column(
+          // Perde, kenar boşlukları dahil gövdenin tamamını örter.
+          child: Stack(
+            fit: StackFit.expand,
             children: [
-              if (!vm.rekorKalici)
-                const BilgiSatiri(metin: UiMetinleri.rekorKaydedilemeyecek),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    Olculer.bosluk16,
-                    Olculer.bosluk8,
-                    Olculer.bosluk16,
-                    Olculer.bosluk16,
+              Column(
+                children: [
+                  if (!vm.rekorKalici)
+                    const BilgiSatiri(metin: UiMetinleri.rekorKaydedilemeyecek),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        Olculer.bosluk16,
+                        Olculer.bosluk8,
+                        Olculer.bosluk16,
+                        Olculer.bosluk16,
+                      ),
+                      child: vm.hazir ? _oyun(vm) : _hazirDegil(vm),
+                    ),
                   ),
-                  child: vm.hazir ? _oyun(vm) : _hazirDegil(vm),
-                ),
+                ],
               ),
+              if (vm.hazir && vm.turBitti)
+                TurSonuPaneli(
+                  turSkoru: vm.toplamSkor,
+                  yuksekSkor: vm.yuksekSkor,
+                  onYeniOyun: vm.yeniOyunBaslatilabilirMi ? vm.yeniOyun : null,
+                ),
             ],
           ),
         ),
@@ -47,23 +59,13 @@ class AnaEkran extends StatelessWidget {
     );
   }
 
-  Widget _oyun(OyunViewModel vm) => Stack(
-    fit: StackFit.expand,
-    children: [
-      AbsorbPointer(
-        absorbing: vm.turBitti,
-        child: ExcludeSemantics(
-          excluding: vm.turBitti,
-          child: OyunAlani(key: oyunAlaniAnahtari, viewModel: vm),
-        ),
-      ),
-      if (vm.turBitti)
-        TurSonuPaneli(
-          turSkoru: vm.toplamSkor,
-          yuksekSkor: vm.yuksekSkor,
-          onYeniOyun: vm.yeniOyunBaslatilabilirMi ? vm.yeniOyun : null,
-        ),
-    ],
+  /// Tur bitince oyun görünür kalır ama dokunuş ve semantik almaz.
+  Widget _oyun(OyunViewModel vm) => AbsorbPointer(
+    absorbing: vm.turBitti,
+    child: ExcludeSemantics(
+      excluding: vm.turBitti,
+      child: OyunAlani(key: oyunAlaniAnahtari, viewModel: vm),
+    ),
   );
 
   /// Yükleme sürerken boş; yükleme hatasında mesajın tamamı görünür.

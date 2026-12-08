@@ -19,6 +19,9 @@ abstract final class Renkler {
   static const Color metin = Color(0xFF1A1A1A);
   static const Color warn = Color(0xFFC62828);
 
+  /// Tur sonu panelinin arkasındaki yarı saydam koyu katman.
+  static const Color perde = Color(0x99000000);
+
   static Color mesaj(MesajRengi renk) => switch (renk) {
     MesajRengi.metin => metin,
     MesajRengi.bulundu => bulundu,

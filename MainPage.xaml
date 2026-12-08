@@ -34,6 +34,16 @@
             <Label Text="{Binding Mesaj}" FontSize="16" />
             <Label Text="{Binding ToplamSkor, StringFormat='Puan: {0}'}" FontSize="18" />
             <Label Text="{Binding KalanHamle, StringFormat='Kalan hamle: {0}'}" FontSize="18" />
+            <Label Text="{Binding KokIlerlemesi}" FontSize="18" />
+
+            <Label Text="Bulunan kelimeler" FontSize="14" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding BulunanKelimeler}" Spacing="2">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Label Text="{Binding .}" FontSize="18" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
 
             <VerticalStackLayout IsVisible="{Binding TurBitti}" Spacing="8">
                 <Label Text="Tur bitti!" FontSize="22" FontAttributes="Bold" />

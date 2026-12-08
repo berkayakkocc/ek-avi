@@ -22,6 +22,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	private KelimeTuru? _tur;
 	private string _kok = string.Empty;
 	private string _mesaj = string.Empty;
+	private string _kokIlerlemesi = string.Empty;
 	private int _toplamSkor;
 	private int _kalanHamle;
 	private int _yuksekSkor;
@@ -47,6 +48,10 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	public ObservableCollection<string> Kartlar { get; } = new();
 
 	public ObservableCollection<string> SecilenEkler { get; } = new();
+
+	public ObservableCollection<string> BulunanKelimeler { get; } = new();
+
+	public string KokIlerlemesi { get => _kokIlerlemesi; private set => Ayarla(ref _kokIlerlemesi, value); }
 
 	public ICommand KartSecKomutu => _kartSecKomutu;
 
@@ -161,9 +166,9 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 		try
 		{
 			var sonuc = _tur.Gonder(SecilenEkler.ToList());
-			Mesaj = SonucMesaji(sonuc);
 			SecilenEkler.Clear();
 			TurDurumunuYenile();
+			Mesaj = sonuc.KokDegisti ? $"{SonucMesaji(sonuc)} Yeni kök: {_tur.Kok}" : SonucMesaji(sonuc);
 		}
 		catch (Exception ex)
 		{
@@ -216,6 +221,13 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 			KalanHamle = _tur.KalanHamle;
 			TurBitti = _tur.TurBittiMi;
 			YuksekSkor = _skorDeposu.YuksekSkoriGetir();
+			KokIlerlemesi = $"Kök ilerlemesi: {_tur.KokBulunanSayisi}/{_tur.KokToplamSayisi}";
+			BulunanKelimeler.Clear();
+			foreach (var kelime in _tur.BulunanKelimeler)
+			{
+				BulunanKelimeler.Add(kelime);
+			}
+
 			Kartlar.Clear();
 			foreach (var kart in _tur.Kartlar)
 			{

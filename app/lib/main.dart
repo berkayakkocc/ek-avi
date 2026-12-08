@@ -12,6 +12,7 @@ import 'infrastructure/veri/kelime_verisi_saglayici.dart';
 import 'infrastructure/veri/uygulama_paketi_kelime_akis_saglayici.dart';
 import 'presentation/ana_ekran.dart';
 import 'presentation/metinler/ui_metinleri.dart';
+import 'presentation/tema/uygulama_temasi.dart';
 import 'presentation/view_models/oyun_view_model.dart';
 
 Future<void> main() async {
@@ -25,12 +26,11 @@ Future<Widget> uygulamaOlustur({
 }) async {
   final skorDeposu = await _skorDeposuOlustur(hataGunlugu);
   return ChangeNotifierProvider<OyunViewModel>(
-    // Boş ekran henüz ViewModel'i okumadığı için hemen kurulur.
-    lazy: false,
     create: (_) {
       final viewModel = OyunViewModel(
         KelimeVerisiSaglayici(UygulamaPaketiKelimeAkisSaglayici()),
         OyunServisi(skorDeposu),
+        rekorKalici: skorDeposu is! BellekYuksekSkorDeposu,
       );
       unawaited(viewModel.baslat());
       return viewModel;
@@ -63,6 +63,11 @@ class EkAviApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(title: UiMetinleri.uygulamaAdi, home: AnaEkran());
+    return MaterialApp(
+      title: UiMetinleri.uygulamaAdi,
+      theme: UygulamaTemasi.tema,
+      debugShowCheckedModeBanner: false,
+      home: const AnaEkran(),
+    );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:ek_avi/main.dart';
 import 'package:ek_avi/presentation/ana_ekran.dart';
+import 'package:ek_avi/presentation/metinler/ui_metinleri.dart';
 import 'package:ek_avi/presentation/view_models/oyun_view_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -58,6 +59,8 @@ void main() {
     await _acVeOyna(tester, hatalar);
 
     expect(hatalar, [isA<FormatException>()]);
+    await tester.pump();
+    expect(find.text(UiMetinleri.rekorKaydedilemeyecek), findsOneWidget);
     expect(platform.yazmaSayisi, 0);
   });
 
@@ -95,6 +98,7 @@ void main() {
 
       expect(vm.hazir, isTrue);
       expect(vm.yuksekSkor, 7);
+      expect(vm.rekorKalici, isTrue);
     });
   });
 }

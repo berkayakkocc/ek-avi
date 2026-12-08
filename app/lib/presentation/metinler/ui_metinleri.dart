@@ -14,6 +14,11 @@ abstract final class UiMetinleri {
   static const String bosEk = '?';
 
   static const String turBitti = 'Tur bitti!';
+  static const String gonder = 'Gönder';
+  static const String temizle = 'Temizle';
+  static const String yeniOyun = 'Yeni oyun';
+  static const String rekorKaydedilemeyecek =
+      'Rekor bu oturumda kaydedilemeyecek.';
 
   static String puan(int puan) => 'Puan $puan';
 

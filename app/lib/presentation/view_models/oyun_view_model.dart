@@ -26,11 +26,15 @@ class OyunViewModel extends ChangeNotifier {
     this._oyun, {
     Random? rastgele,
     HataGunlugu? hataGunlugu,
+    this.rekorKalici = true,
   }) : _rastgele = rastgele ?? Random(),
        _hataGunlugu = hataGunlugu ?? _varsayilanGunluk;
 
   static const int _uyariHamleEsigi = 3;
-  static const int _kartSutunSayisi = 4;
+  static const int kartSutunSayisi = 4;
+
+  /// Skor deposu kalıcı değilse false; rekor yalnızca bu oturumda tutulur.
+  final bool rekorKalici;
 
   final IKelimeVerisiSaglayici _veriSaglayici;
   final OyunServisi _oyun;
@@ -129,7 +133,7 @@ class OyunViewModel extends ChangeNotifier {
   /// Kartların ızgaradaki satır ve sütun konumlarıyla listesi.
   List<KartOgesi> get kartOgeleri => [
     for (final (sira, kart) in _kartlar.indexed)
-      KartOgesi(kart, sira ~/ _kartSutunSayisi, sira % _kartSutunSayisi),
+      KartOgesi(kart, sira ~/ kartSutunSayisi, sira % kartSutunSayisi),
   ];
 
   String get onizleme => _kok + _secilenEkler.join();

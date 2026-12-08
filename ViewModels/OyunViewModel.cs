@@ -19,7 +19,7 @@ public sealed class OyunViewModel : INotifyPropertyChanged
 	private const int KartSutunSayisi = 4;
 	private const string VarsayilanRenkAnahtari = "Metin";
 
-	private Color VarsayilanMesajRengi => KaynakRengi("Metin");
+	private Color VarsayilanMesajRengi => KaynakRengi(VarsayilanRenkAnahtari);
 
 	private Color GecerliMesajRengi => KaynakRengi("Bulundu");
 

@@ -1,22 +1,22 @@
 # Ek Avı — Flutter + .NET API geçiş planı
 
-**Durum:** Aşama 1 uygulandı. Yedek: etiket `maui-v1`.
+**Durum:** Aşama 1–10 uygulandı. Sıradaki: Aşama 11 (ayrı plan). Yedek: etiket `maui-v1`.
 
 ## Hedef yapı
 
 ```
 app/        Flutter uygulaması (Windows + Android)
-api/        .NET: Domain, Application, Infrastructure, TestHelpers, Tests, KelimeOyunu (MAUI, Aşama 10'a kadar), + Api (sonraki faz)
-shared/     kelimeler.json (tek veri kaynağı) + testler/ (ortak test vakaları JSON)
+api/        .NET: Domain, Application, Infrastructure, TestHelpers, Tests, + Api (sonraki faz)
+shared/     kelimeler.json (tek veri kaynağı) + test-vakalari.json (ortak test vakaları)
 docs/       MVP.md, tasarim.md, bu plan
 ```
 
-MAUI projesi `api/KelimeOyunu/` altında duruyor ve en son, Flutter tarafı paritesi kanıtlandıktan sonra kaldırılır (Aşama 10).
+MAUI projesi (`api/KelimeOyunu/`) Aşama 10'da kaldırıldı; geri dönüş için `maui-v1` etiketi var.
 
 ## Alınmış kararlar (plan bunlara uyar)
 
 1. Çevrimdışı oyun: kelime denetimi ve tr-TR normalizasyonu Dart'ta da yazılır. API yalnızca günün kökü, skor tablosu ve kelime listesi güncellemelerini sağlar (sonraki faz).
-2. Tek kaynak: kurallar ve kelimeler `shared/` altında. C# ve Dart testleri `shared/testler/` içindeki aynı vakaları çalıştırır.
+2. Tek kaynak: kurallar ve kelimeler `shared/` altında. C# ve Dart testleri `shared/test-vakalari.json` içindeki aynı vakaları çalıştırır.
 3. Flutter katmanları: `domain / application / infrastructure / presentation`. Soyutlar ayrı klasörde.
 4. MVP.md'deki 7 karar ve tasarim.md aynen korunur.
 5. State management: Provider + ChangeNotifier.
@@ -44,11 +44,11 @@ MAUI projesi `api/KelimeOyunu/` altında duruyor ve en son, Flutter tarafı pari
 - **Bitti kriteri:** `dotnet test` yeşil. Veri tutarlılık testleri (`root + affixes == word`, tekil kelimeler, geçerli kart ve kök referansları) yeni yoldan okur.
 - **Risk:** MAUI'nin `Resources/Raw` paketlemesi bozulabilir. Geçici olarak MAUI bağlantısı (`MauiAsset`) yeni yola yönlendirilir.
 
-### Aşama 3 — Ortak test vakaları (`shared/testler/`)
+### Aşama 3 — Ortak test vakaları (`shared/test-vakalari.json`)
 - **Amaç:** Kurallara dayalı test vakalarını JSON'a taşımak: geçerli kelimeler, 4 kart reddi, tur kuralları (10 hamle, puan, "zaten bulundu", yüksek skor), tr-TR normalizasyonu (`İ==i`, `I==ı`, `i!=ı`).
 - **Yapan:** backend-developer. C# testleri bu JSON'u okuyacak şekilde yeniden bağlanır.
 - **Bitti kriteri:** Aynı JSON'daki vakalar C# testlerinde geçer. Vaka dosyası şeması belgelenmiş.
-- **Risk:** JSON şeması C# ile Dart'ta farklı okunabilir. Şema tek bir yerde (`shared/testler/README.md`) tanımlanır.
+- **Risk:** JSON şeması C# ile Dart'ta farklı okunabilir. Şema tek bir yerde (`shared/test-vakalari.json`) tanımlanır.
 - **Flutter notu:** Dart'ta `dart:io` ile bu JSON okunur. Testler `app/` içinden çalıştığı için göreli yol `../shared` olur.
 
 ### Aşama 4 — Flutter iskeleti (`app/`)
@@ -98,7 +98,7 @@ MAUI projesi `api/KelimeOyunu/` altında duruyor ve en son, Flutter tarafı pari
 ### Aşama 10 — MAUI kaldırma
 - **Amaç:** `api/KelimeOyunu/` altındaki MAUI projesi (`Views/`, `ViewModels/`, `Controls/`, `Platforms/`, `Resources/Styles/`, `Metinler/`, `Infrastructure/`) silinir. Sln'den çıkarılır.
 - **Yapan:** backend-developer (dosya ve sln düzeni).
-- **CLAUDE.md:** Proje kökündeki CLAUDE.md bu aşamada, MAUI kaldırılırken Flutter'a göre yeniden yazılır; o zamana kadar değiştirilmez. Kapsam için aşağıdaki "CLAUDE.md'de değişmesi gerekenler" bölümüne bakılır.
+- **CLAUDE.md:** Proje kökündeki CLAUDE.md bu aşamada Flutter'a göre yeniden yazıldı. Kapsam için aşağıdaki "CLAUDE.md'de değişmesi gerekenler" bölümüne bakılır.
 - **Bitti kriteri:** Aşama 9 bitti. `maui-v1` etiketi yedek olarak duruyor. `api/` ve `app/` derleniyor.
 - **Risk:** Geri alma için yalnızca `maui-v1` etiketi var. Kaldırma ayrı commit olur.
 
@@ -106,11 +106,11 @@ MAUI projesi `api/KelimeOyunu/` altında duruyor ve en son, Flutter tarafı pari
 - **Amaç:** ASP.NET Core Api projesi: günün kökü, skor tablosu, kelime listesi güncellemesi.
 - **Bitti kriteri:** Ayrı plan yazılır. Bu planın konusu değildir.
 
-## CLAUDE.md'de değişmesi gerekenler (şimdi değiştirilmez)
+## CLAUDE.md'de değişmesi gerekenler (Aşama 10'da uygulandı; proje CLAUDE.md'si yazıldı, kullanıcı CLAUDE.md'si kapsam dışı)
 
 Proje CLAUDE.md dosyası:
 - **Proje ve Projeler:** MAUI'den Flutter + `api/` yapısına.
-- **Kaynaklar:** Veri yolu `Resources/Raw/kelimeler.json` → `shared/kelimeler.json`. Ortak testler için `shared/testler/` eklenir.
+- **Kaynaklar:** Veri yolu `Resources/Raw/kelimeler.json` → `shared/kelimeler.json`. Ortak testler için `shared/test-vakalari.json` eklenir.
 - **Alan modeli:** Değişmez.
 - **Zorunlu testler:** Ortak vakaların C# ve Dart'ta aynı şekilde çalıştığı kuralı eklenir.
 - **Mimari sınırlar:** MAUI maddeleri (FlexLayout, `Colors.xaml`, ViewModel renk anahtarı, `KelimeVerisiSaglayici`) Flutter karşılıklarına çevrilir. Proje yolları `api/` altına.

@@ -1,65 +1,53 @@
 # Ek Avı — proje kuralları
 
-Bu dosya proje kökünden okunur. Genel geliştirme akışı kullanıcının `~/.claude/CLAUDE.md` dosyasında; burada yalnızca bu projeye özel kurallar var.
+Ek Avı: çevrimdışı oynanan Türkçe kelime oyunu (Windows + Android). Oyuncu bir kök kelimeye ek kartları ekleyerek kelime türetir. Yedek: MAUI sürümü `maui-v1` etiketinde.
 
-## Proje
-
-- Ek Avı: .NET MAUI ile yazılmış Türkçe kelime oyunu. Oyuncu bir kök kelimeye ek kartı ekleyerek kelime türetir.
-- Projeler: `KelimeOyunu` (MAUI uygulaması; sunum ve composition root), `KelimeOyunu.Domain`, `KelimeOyunu.Application`, `KelimeOyunu.Infrastructure` ve her birinin `.Tests` projesi (xUnit).
-- Hedef platformlar: Windows ve Android.
-
-## Kaynaklar
-
-- Gereksinimler ve kararlar: `docs/MVP.md`
-- Ekran tasarımı (renk, yazı boyutu, boşluk, bileşen durumları, yerleşim): `docs/tasarim.md`
-- Bu değerler yalnızca o dosyalarda tutulur; burada kopyalanmaz.
-
-## Alan modeli
-
-- Bir turda bir kök ve o köke ait ek kartları verilir. Oyuncu kartları sırayla ekleyip kelime gönderir.
-- Bir kelimede en fazla 3 ek kartı. 4 kart içeren gönderim geçersiz sayılır ve 1 hamle düşer.
-- Her gönderim 1 hamledir; tur 10 hamlede biter. Puan = ek sayısı + 1.
-- Aynı kelime bir turda ikinci kez gönderilirse "zaten bulundu" olur ve 0 puan verir.
-- Bir kökün listedeki tüm geçerli kelimeleri bulununca aynı turda yeni kök gelir; hamle sayacı sıfırlanmaz.
-- Veri dosyası: `Resources/Raw/kelimeler.json`. Anahtarlar: `roots`, `cards`, `words` (her kelimede `word`, `root`, `affixes`). Her kökte en az 1 geçerli türetme bulunur; kelime sayısı kökten köke değişebilir.
-- Başlıca tipler: `KelimeDeposu.Yukle`, `KelimeDenetleyici.GecerliMi`, `KelimeTuru`, `IEnYuksekSkorDeposu`.
-- Türkçe metin karşılaştırması `TurkceMetin.Normalize` ile ve `tr-TR` kültürüyle yapılır: `İ` = `i`, `I` = `ı`; `i` ≠ `ı`, `İ` ≠ `ı`, `I` ≠ `i`, `İ` ≠ `I`.
-
-## Zorunlu testler
-
-- Listedeki geçerli kelimeler kabul edilir; listede olmayan 1–3 kartlık birleşimler reddedilir.
-- Veri tutarlılığı: `root + affixes == word`, kelimeler tekil, kart ve kök referansları geçerli.
-- 4 kart reddi, tur kuralları (10 hamle, puan, zaten bulundu, yüksek skor), tr-TR normalizasyonu.
-- Testler uygulama kodunu değiştirmez. Bir hata bulunursa test kırmızı kalır ve raporlanır.
-
-## Mimari sınırlar
-
-- Katmanlar: `KelimeOyunu.Domain` (hiçbir projeye referans vermez), `KelimeOyunu.Application` (yalnızca Domain'e), `KelimeOyunu.Infrastructure` (saf net10.0, yalnızca Domain'e), `KelimeOyunu` (MAUI kökü; composition root, hepsine referans verebilir). Her katmanın `.Tests` projesi vardır.
-- UI bağımlılığı yalnızca `KelimeOyunu` projesindedir. MAUI'ye bağlı altyapı (Preferences, uygulama paketi akışı, `KelimeVerisiSaglayici`) kökteki `Infrastructure/` klasöründedir.
-- Arayüzde `FlexLayout` kullanılmaz; Android'de çöküyor. `Grid`, `HorizontalStackLayout` ve `VerticalStackLayout` kullanılır.
-- Mesaj rengi ViewModel'de seçilir ve XAML'e bağlanır; ViewModel rengi hex olarak değil, `Colors.xaml` anahtarıyla (ör. `Bulundu`, `Warn`, `Metin`) okur. Renk, mesaj metni atandıktan sonra ayarlanır; çünkü `Mesaj` ataması rengi varsayılana sıfırlar.
+## Klasörler
+- `app/`: Flutter uygulaması. Katmanlar `lib/domain`, `lib/application`, `lib/infrastructure`, `lib/presentation`; state Provider + ChangeNotifier. Testler `app/test/` altında.
+- `api/`: C# `KelimeOyunu.Domain`, `.Application`, `.Infrastructure`, `.TestHelpers` ve `.Tests` projeleri. ASP.NET API Aşama 11'de, ayrı planla.
+- `shared/`: tek kaynak. `kelimeler.json` (kelime verisi), `test-vakalari.json` (ortak test vakaları).
+- `docs/`: `MVP.md` (gereksinimler, kararlar), `tasarim.md` (renk, ölçü, yerleşim), `flutter-gecis-plani.md` (aşamalar ve durum).
 
 ## Komutlar
+- `cd app && flutter analyze` → 0 sorun
+- `cd app && flutter test` (testler `../shared` okuduğu için `app/` içinden çalışır)
+- Kökten: `dotnet test KelimeOyunu.sln`
+- Windows derlemesi: `cd app && flutter build windows`
 
-- Tüm testler: `dotnet test KelimeOyunu.sln` (ya da tek proje: `dotnet test KelimeOyunu.Domain.Tests/KelimeOyunu.Domain.Tests.csproj`; aynı şekilde Application ve Infrastructure)
-- Windows derlemesi: `dotnet build KelimeOyunu.csproj -f net10.0-windows10.0.19041.0`
-- Android çalıştırma: `dotnet build KelimeOyunu.csproj -t:Run -f net10.0-android` (`ANDROID_HOME` kullanıcı ortamında tanımlı; emülatörün açık olması gerekir)
+## Katman yönü
+- Dart: `domain` yalnızca Dart SDK'yı import eder (`dart:ui` ve `package:flutter` yok); `application` → `domain`; `infrastructure` → `application`/`domain`, `presentation`'a bağlanmaz; `presentation` `infrastructure`'ı import etmez, onu yalnızca `main.dart` (composition root) görür; `shared_preferences` ve `rootBundle` yalnızca `infrastructure`'da. `app/test/domain/bagimlilik_test.dart` bunu denetler.
+- C#: `Domain` hiçbir projeye referans vermez; `Application` ve `Infrastructure` yalnızca `Domain`'e referans verir.
 
-## Tasarım ilkeleri
+## Tek kaynak
+- Oyun sabitleri (hamle sınırı, en fazla ek, puan formülü) yalnızca `OyunKurallari`'nda.
+- Büyük/küçük harf dönüşümü yalnızca `TurkceMetin` içinde. Tek istisna: `app/lib/infrastructure/veri/kelime_deposu.dart`'taki JSON anahtar karşılaştırması.
+- Renkler yalnızca `app/lib/presentation/tema/renkler.dart`'ta; başka yerde `Color(0x...)` yok.
+- Kullanıcıya görünen metinler yalnızca `app/lib/presentation/metinler/ui_metinleri.dart`'ta.
+- Değerler `docs/tasarim.md` ve bu dosyalarda durur; kopyalanmaz.
 
-- Kök ekranda tek yerde, büyük yazılır; önizleme kökü tekrar etmez.
-- Puan, kalan hamle ve kök ilerlemesi tek satırda okunur.
-- Gönder ve Temizle alt yarıda durur; telefonda kaydırmadan sığar.
-- Tur sonu paneli üst katmanda gösterilir.
-- Ayrıntılar ve değerler: `docs/tasarim.md`.
+## Veri ve ortak vakalar
+- Kelime listesi `shared/kelimeler.json`'da değişir. `app/assets/kelimeler.json` onun byte-byte kopyası olmalı (`kelime_dosyasi_esitligi_test.dart` kontrol eder).
+- Ortak vakalar `shared/test-vakalari.json`'da. Dart `ortak_vaka_test.dart` ve C# `OrtakVakaTestleri` aynı dosyayı çalıştırır; vaka eklenince ikisi de geçmeli.
 
-## Tek kaynak (DRY)
+## Alan modeli (ayrıntı: `docs/MVP.md`)
+- Bir kelimede en fazla 3 ek kartı; 4 kartlık gönderim geçersizdir ve 1 hamle düşer.
+- Her gönderim 1 hamledir, tur 10 hamlede biter. Puan = ek sayısı + 1.
+- Aynı kelime ikinci kez gönderilirse "zaten bulundu" olur, 0 puan.
+- Kökün tüm kelimeleri bulununca aynı turda yeni kök gelir; hamle sayacı sıfırlanmaz.
+- Karşılaştırma `tr-TR`: `İ`=`i`, `I`=`ı`; `i`≠`ı`, `İ`≠`ı`, `I`≠`i`, `İ`≠`I`.
 
-- Oyun sabitleri (hamle sınırı, en fazla ek sayısı, puan formülü) Domain'de `OyunKurallari` sınıfında tanımlanır; başka yerde sayı olarak yazılmaz.
-- Türkçe metin işlemleri yalnızca `TurkceMetin` üzerinden yapılır.
-- Renkler yalnızca `Resources/Styles/Colors.xaml` içinde tanımlanır. C# kodunda hex değeri yazılmaz; kaynak anahtarıyla erişilir.
-- Görsel stiller `Resources/Styles/Styles.xaml` içinde tanımlanır.
-- Tekrar eden UI parçaları `Controls/` içinde tek yerde tutulur.
-- Kullanıcıya gösterilen mesaj metinleri tek bir metinler sınıfında tutulur.
-- Testlerde ortak veri `TestHelpers/` klasöründe bulunur.
-- Yeni kod yazmadan önce mevcut bir karşılığı olup olmadığına bakılır.
+## Çalışma akışı
+- Test-first. Testler uygulamaya uydurulmak için değiştirilmez; hata bulunursa test kırmızı kalır ve raporlanır.
+- Commit yalnızca kullanıcı isteyince atılır.
+- İş, code-reviewer APPROVE vermeden bitmiş sayılmaz.
+
+## "Bitti" kuralı
+- İş bitince `docs/flutter-gecis-plani.md`'deki durum satırı ve gerekiyorsa bu dosya güncellenir.
+- Kanıt olmadan "bitti" denmez: çalıştırılan komutun çıktısı (test sayısı, analyze sonucu) gösterilir. Komut çalıştırılamadıysa bu açıkça söylenir.
+
+## Yapılmayacaklar
+- `app/assets/kelimeler.json`'u tek başına düzenleme (önce `shared/`).
+- Provider dışında state paketi (Riverpod, BLoC) ekleme.
+- Kullanıcıya sormadan yeni paket ekleme.
+- Testi geçirmek için testi değiştirme veya atlama.
+- `maui-v1` etiketine dokunma.

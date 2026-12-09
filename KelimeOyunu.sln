@@ -3,8 +3,6 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu", "api\KelimeOyunu\KelimeOyunu.csproj", "{505E7B75-717F-4E0C-B404-8292EF5F34BD}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Domain", "api\KelimeOyunu.Domain\KelimeOyunu.Domain.csproj", "{B5357022-2A08-4D76-A3E9-B7B08710CEBD}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KelimeOyunu.Domain.Tests", "api\KelimeOyunu.Domain.Tests\KelimeOyunu.Domain.Tests.csproj", "{5B2F8C54-545A-4B03-8481-46EDE2F6386B}"
@@ -29,18 +27,6 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{505E7B75-717F-4E0C-B404-8292EF5F34BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{505E7B75-717F-4E0C-B404-8292EF5F34BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{505E7B75-717F-4E0C-B404-8292EF5F34BD}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{505E7B75-717F-4E0C-B404-8292EF5F34BD}.Debug|x64.Build.0 = Debug|Any CPU
-		{505E7B75-717F-4E0C-B404-8292EF5F34BD}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{505E7B75-717F-4E0C-B404-8292EF5F34BD}.Debug|x86.Build.0 = Debug|Any CPU
-		{505E7B75-717F-4E0C-B404-8292EF5F34BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{505E7B75-717F-4E0C-B404-8292EF5F34BD}.Release|Any CPU.Build.0 = Release|Any CPU
-		{505E7B75-717F-4E0C-B404-8292EF5F34BD}.Release|x64.ActiveCfg = Release|Any CPU
-		{505E7B75-717F-4E0C-B404-8292EF5F34BD}.Release|x64.Build.0 = Release|Any CPU
-		{505E7B75-717F-4E0C-B404-8292EF5F34BD}.Release|x86.ActiveCfg = Release|Any CPU
-		{505E7B75-717F-4E0C-B404-8292EF5F34BD}.Release|x86.Build.0 = Release|Any CPU
 		{B5357022-2A08-4D76-A3E9-B7B08710CEBD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{B5357022-2A08-4D76-A3E9-B7B08710CEBD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B5357022-2A08-4D76-A3E9-B7B08710CEBD}.Debug|x64.ActiveCfg = Debug|Any CPU

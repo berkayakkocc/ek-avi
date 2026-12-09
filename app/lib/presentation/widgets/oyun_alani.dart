@@ -129,8 +129,10 @@ class OyunAlani extends StatelessWidget {
               ),
             ),
             YardimDugmesi(
-              onBasildi: () =>
-                  NasilOynanirDiyalogu.goster(context, vm.nasilOynanirMetni),
+              onBasildi: () => NasilOynanirDiyalogu.goster(
+                context,
+                vm.nasilOynanirMaddeleri,
+              ),
             ),
           ],
         ),

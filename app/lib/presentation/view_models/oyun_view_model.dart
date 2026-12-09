@@ -90,8 +90,8 @@ class OyunViewModel extends ChangeNotifier {
   String get kalanMetni => UiMetinleri.kalan(_kalanHamle);
   String get rekorMetni => UiMetinleri.rekor(_yuksekSkor);
 
-  /// "Nasıl oynanır" metni; kural sayıları [OyunKurallari]'ndan türetilir.
-  String get nasilOynanirMetni => UiMetinleri.nasilOynanir(
+  /// "Nasıl oynanır" maddeleri; kural sayıları [OyunKurallari]'ndan türetilir.
+  List<String> get nasilOynanirMaddeleri => UiMetinleri.nasilOynanirMaddeleri(
     enFazlaEk: OyunKurallari.enFazlaEkSayisi,
     hamleSiniri: OyunKurallari.hamleSiniri,
     enFazlaEkPuani: OyunKurallari.puanHesapla(OyunKurallari.enFazlaEkSayisi),

@@ -56,7 +56,19 @@ Future<void> _gonder(
 
 final Finder _dugme = find.byKey(YardimDugmesi.anahtar);
 final Finder _diyalog = find.byType(AlertDialog);
+
+/// Diyaloğun görünen kartı (AlertDialog widget'ı kendisi ekranı kaplar).
+final Finder _diyalogKarti = find
+    .descendant(of: _diyalog, matching: find.byType(Material))
+    .first;
 final Finder _kapat = find.widgetWithText(TextButton, UiMetinleri.kapat);
+
+/// Her kural maddesi ayrı bir metin olarak aranır.
+void _maddeler(OyunViewModel vm, Matcher beklenen) {
+  for (final madde in vm.nasilOynanirMaddeleri) {
+    expect(find.text(madde), beklenen, reason: madde);
+  }
+}
 
 Future<void> _diyaloguAc(WidgetTester tester) async {
   await tester.tap(_dugme);
@@ -67,19 +79,28 @@ void main() {
   group('metin kuraldan türetilir', () {
     testWidgets('sayılar OyunKurallari ile aynıdır', (tester) async {
       final vm = await _ac(tester);
-      final metin = vm.nasilOynanirMetni;
+      final maddeler = vm.nasilOynanirMaddeleri;
       final enFazla = OyunKurallari.enFazlaEkSayisi;
 
-      expect(metin, contains('en fazla $enFazla ek kartı'));
-      expect(metin, contains('Tur ${OyunKurallari.hamleSiniri} hamledir'));
-      expect(metin, contains('${enFazla + 1}. kart eklenemez, hamle düşmez'));
+      // Altı kural, her biri ayrı madde ve bu sırayla.
+      expect(maddeler, hasLength(6));
+      expect(maddeler[0], contains('en fazla $enFazla ek kartı'));
       expect(
-        metin,
+        maddeler[1],
+        contains('Tur ${OyunKurallari.hamleSiniri} hamledir'),
+      );
+      expect(maddeler[2], contains(UiMetinleri.gonder));
+      expect(maddeler[2], contains('1 hamle düşer'));
+      expect(maddeler[3], contains('${enFazla + 1}. kart eklenemez'));
+      expect(maddeler[3], contains('hamle düşmez'));
+      expect(
+        maddeler[4],
         contains(
           '$enFazla ekli kelime ${OyunKurallari.puanHesapla(enFazla)} puan',
         ),
       );
-      expect(metin, contains(UiMetinleri.gonder));
+      expect(maddeler[5], contains('0 puan'));
+      expect(maddeler.toSet(), hasLength(maddeler.length));
     });
 
     test('puan formülü ek sayısı + 1 olarak ifade edilebilir', () {
@@ -171,10 +192,10 @@ void main() {
       final vm = await _ac(tester);
 
       expect(_diyalog, findsNothing);
-      expect(find.text(vm.nasilOynanirMetni), findsNothing);
+      _maddeler(vm, findsNothing);
     });
 
-    testWidgets('basınca kurallardan türetilen metin ve başlık görünür', (
+    testWidgets('basınca kurallardan türetilen maddeler ve başlık görünür', (
       tester,
     ) async {
       final vm = await _ac(tester);
@@ -183,7 +204,7 @@ void main() {
 
       expect(_diyalog, findsOneWidget);
       expect(find.text(UiMetinleri.nasilOynanirBasligi), findsOneWidget);
-      expect(find.text(vm.nasilOynanirMetni), findsOneWidget);
+      _maddeler(vm, findsOneWidget);
       expect(_kapat, findsOneWidget);
     });
 
@@ -201,7 +222,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(_diyalog, findsNothing);
-      expect(find.text(vm.nasilOynanirMetni), findsNothing);
+      _maddeler(vm, findsNothing);
       expect(vm.secilenEkler, ['lük']);
       expect(vm.kalanHamle, hamle);
       expect(vm.toplamSkor, skor);
@@ -215,7 +236,7 @@ void main() {
       await tester.pumpAndSettle();
       await _diyaloguAc(tester);
 
-      expect(find.text(vm.nasilOynanirMetni), findsOneWidget);
+      _maddeler(vm, findsOneWidget);
     });
 
     testWidgets('düğme yerleşimi değiştirmez: Gönder yerinde kalır', (
@@ -247,7 +268,7 @@ void main() {
 
         expect(tester.takeException(), isNull);
         final alan = Offset.zero & boyut;
-        final diyalog = tester.getRect(_diyalog);
+        final diyalog = tester.getRect(_diyalogKarti);
         expect(diyalog.left, greaterThanOrEqualTo(alan.left));
         expect(diyalog.right, lessThanOrEqualTo(alan.right));
         expect(diyalog.top, greaterThanOrEqualTo(alan.top));
@@ -260,18 +281,62 @@ void main() {
         await tester.tap(_kapat);
         await tester.pumpAndSettle();
         expect(_diyalog, findsNothing);
-        expect(find.text(vm.nasilOynanirMetni), findsNothing);
+        _maddeler(vm, findsNothing);
       });
     }
+
+    testWidgets('her kural ayrı satırda, soldan hizalı ve üst üste değil', (
+      tester,
+    ) async {
+      final vm = await _ac(tester);
+
+      await _diyaloguAc(tester);
+
+      final kutular = [
+        for (final madde in vm.nasilOynanirMaddeleri)
+          tester.getRect(find.text(madde)),
+      ];
+      for (var i = 1; i < kutular.length; i++) {
+        expect(kutular[i].top, greaterThanOrEqualTo(kutular[i - 1].bottom));
+        expect(kutular[i].left, kutular.first.left);
+      }
+      // Her madde kendi işaretiyle başlar.
+      expect(
+        find.text(UiMetinleri.maddeIsareti),
+        findsNWidgets(vm.nasilOynanirMaddeleri.length),
+      );
+    });
+
+    testWidgets('1200 dp pencerede diyalog en çok 480 dp ve ortada açılır', (
+      tester,
+    ) async {
+      const genislik = 1200.0;
+      await _ac(tester, boyut: const Size(genislik, 800));
+
+      await _diyaloguAc(tester);
+
+      final diyalog = tester.getRect(_diyalogKarti);
+      expect(diyalog.width, lessThanOrEqualTo(Olculer.icerikEnFazlaGenislik));
+      expect(diyalog.center.dx, closeTo(genislik / 2, 0.5));
+      expect(diyalog.left, greaterThan(0));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('360 dp telefonda diyalog sınırdan etkilenmez', (tester) async {
+      await _ac(tester);
+
+      await _diyaloguAc(tester);
+
+      final diyalog = tester.getRect(_diyalogKarti);
+      expect(diyalog.width, lessThan(360));
+      expect(diyalog.width, greaterThan(Olculer.diyalogEnAzGenislik - 0.01));
+      expect(diyalog.center.dx, closeTo(180, 0.5));
+    });
 
     testWidgets('küçük ekranda uzun metin diyalog içinde kaydırılabilir', (
       tester,
     ) async {
-      final vm = await _ac(
-        tester,
-        boyut: const Size(320, 320),
-        yaziOlcegi: 2,
-      );
+      final vm = await _ac(tester, boyut: const Size(320, 320), yaziOlcegi: 2);
 
       await _diyaloguAc(tester);
 
@@ -281,7 +346,7 @@ void main() {
           )
           .position;
       expect(konum.maxScrollExtent, greaterThan(0));
-      await tester.ensureVisible(find.text(vm.nasilOynanirMetni));
+      await tester.ensureVisible(find.text(vm.nasilOynanirMaddeleri.last));
       await tester.pump();
       expect(tester.takeException(), isNull);
     });

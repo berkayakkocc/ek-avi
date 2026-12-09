@@ -32,19 +32,25 @@ abstract final class UiMetinleri {
 
   static String yuksekSkor(int skor) => 'En yüksek skor: $skor';
 
-  /// Kural sayıları `OyunKurallari`'ndan gelir; metin onlarla birlikte değişir.
-  /// Her gönderimin 1 hamle düşürdüğü, 4. kartın hamle düşürmediği ve puanın
-  /// ek sayısı + 1 olduğu davranışı ayrı testler sınar.
-  static String nasilOynanir({
+  static const String maddeIsareti = '•';
+
+  /// "Nasıl oynanır" kuralları, her kural ayrı madde. Sayılar `OyunKurallari`'ndan
+  /// gelir; metin onlarla birlikte değişir. Her gönderimin 1 hamle düşürdüğü,
+  /// 4. kartın hamle düşürmediği ve puanın ek sayısı + 1 olduğu davranışı ayrı
+  /// testler sınar.
+  static List<String> nasilOynanirMaddeleri({
     required int enFazlaEk,
     required int hamleSiniri,
     required int enFazlaEkPuani,
-  }) =>
-      'Kökün sonuna en fazla $enFazlaEk ek kartı ekleyip '
-      "$gonder'e bas. Tur $hamleSiniri hamledir; doğru, geçersiz ya da tekrar, "
-      'her gönderim 1 hamle düşer. ${enFazlaEk + 1}. kart eklenemez, hamle '
-      'düşmez. Puan = ek sayısı + 1 ($enFazlaEk ekli kelime $enFazlaEkPuani '
-      'puan); geçersiz ve tekrar 0 puan.';
+  }) => [
+    'Bir kelimeye en fazla $enFazlaEk ek kartı eklenebilir.',
+    'Tur $hamleSiniri hamledir.',
+    "$gonder'e her basış 1 hamle düşer: doğru, geçersiz ya da tekrar fark "
+        'etmez.',
+    '${enFazlaEk + 1}. kart eklenemez ve hamle düşmez.',
+    'Puan = ek sayısı + 1 ($enFazlaEk ekli kelime $enFazlaEkPuani puan).',
+    'Geçersiz ve tekrar gönderim 0 puan verir.',
+  ];
 
   static String gecerliKelime(int puan) => 'Geçerli kelime! +$puan puan.';
 

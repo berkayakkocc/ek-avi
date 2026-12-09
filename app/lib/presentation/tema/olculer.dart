@@ -26,6 +26,10 @@ abstract final class Olculer {
   static const double dugmeKose = 12;
   static const double buyukKose = 16;
 
+  /// Ana ekran içeriğinin (kenar boşlukları dahil) azami genişliği; geniş
+  /// pencerede içerik bu genişlikte ortalanır. Telefonda etkisizdir.
+  static const double icerikEnFazlaGenislik = 480;
+
   static const double panelEnAzGenislik = 240;
   static const double panelEnFazlaGenislik = 320;
 

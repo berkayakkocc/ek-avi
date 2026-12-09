@@ -29,22 +29,33 @@ class AnaEkran extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Column(
-                children: [
-                  if (!vm.rekorKalici)
-                    const BilgiSatiri(metin: UiMetinleri.rekorKaydedilemeyecek),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        Olculer.bosluk16,
-                        Olculer.bosluk8,
-                        Olculer.bosluk16,
-                        Olculer.bosluk16,
-                      ),
-                      child: vm.hazir ? _oyun(vm) : _hazirDegil(vm),
-                    ),
+              // Geniş pencerede içerik tek, ortalanmış sütunda kalır; perde ve
+              // tur sonu paneli sütunun dışında, gövdenin tamamını örter.
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: Olculer.icerikEnFazlaGenislik,
                   ),
-                ],
+                  child: Column(
+                    children: [
+                      if (!vm.rekorKalici)
+                        const BilgiSatiri(
+                          metin: UiMetinleri.rekorKaydedilemeyecek,
+                        ),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            Olculer.bosluk16,
+                            Olculer.bosluk8,
+                            Olculer.bosluk16,
+                            Olculer.bosluk16,
+                          ),
+                          child: vm.hazir ? _oyun(vm) : _hazirDegil(vm),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
               if (vm.hazir && vm.turBitti)
                 TurSonuPaneli(

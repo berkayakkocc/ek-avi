@@ -101,6 +101,13 @@ Skor satırı, kök kutusu, ek kartları ve Gönder/Temizle küçültülmez. Mes
 4. Bölüm araları 8 dp'den 4 dp'ye iner.
 5. Hâlâ sığmıyorsa (çok küçük ekran) oyun alanı kaydırılır.
 
+## Geniş ekran
+- **Azami genişlik:** Ana ekran içeriği (üst bilgi çubuğu, oyun alanı ve kenar boşlukları dahil) en çok 480 dp genişliğindedir ve pencerede yatayda ortalanır. Değer kodda `Olculer.icerikEnFazlaGenislik`'tir (`presentation/tema/olculer.dart`).
+- **Neden:** Tasarım 360 x 800 dp telefon içindir. Web tarayıcısında ve masaüstü penceresinde içerik tüm genişliğe yayılınca kök kutusu, Gönder düğmesi ve bilgi çubuğu aşırı genişliyor, kartlar ve boş yuvalar sola yapışık kalıyordu.
+- **Telefon:** 480 dp ve altında sınır etkisizdir; yerleşim değişmez.
+- **Yükseklik:** Yerleşim yüksekliğe göre hesaplanır ("Öncelik sırası"); genişlik sınırı bu hesabı etkilemez.
+- **Tur sonu paneli:** Sütunun dışındadır. Perde tüm gövdeyi örter, kart 240–320 dp aralığında ortada kalır (değişmedi).
+
 ## Kararlar
 1. **Ek kartı sayısı:** Mevcut veride bir köke düşen en fazla kart sayısı 4'tür (`bahçe`: li, siz, ci, lik); ızgara 4 sütunlu olduğu için tek satır görünür. Yerleşim 8 karta kadar 2 satırı destekler.
 2. **Tur sonu paneli:** Üst katmanda, perde üzerinde ortalanmış kart; tüm ekranı kaplamaz ve ayrı sayfa değildir.

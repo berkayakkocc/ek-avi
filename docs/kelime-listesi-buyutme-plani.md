@@ -4,7 +4,7 @@
 
 ## Mevcut durum (dosyadan okundu)
 
-- 20 kök, 60 kelime, 17 kart. Her kökte tam 3 kelime; kelimeler 1 veya 2 ekli (3 ekli kelime yok).
+- Başlangıçta 20 kök, 60 kelime, 17 kart (Parti 1 sonrası 40 kök, 120 kelime). Her kökte tam 3 kelime vardı; kelimeler 1 veya 2 ekli (3 ekli kelime yok).
 - Kartlar dört türetme ailesi: `lık/lik/luk/lük`, `lı/li/lu/lü`, `çı/çi/çü/cu/ci`, `sız/siz/suz/süz`. Eksik ünlü uyumu biçimleri: `cı`, `cü`, `çu`.
 - Bir turda gösterilen kartlar, o kökün kelimelerindeki eklerin birleşimidir (`kelime_turu.dart`, `_kokSec`). Yani kart kümesini ayrı bir liste değil, kelimeler belirler.
 - Listede olmayan 1–3 kartlık birleşim "geçersiz" sayılır. Oyuncu TDK'da var olan ama listede olmayan bir kelime kurarsa reddedilir.
@@ -15,7 +15,7 @@ Sonuç: 100 kök / 300 kelime, mevcut yoğunlukla (kök başına 3) aynıdır; +
 
 1. **Kök seçimi:** Ek alan, gündelik, 1–3 heceli isim kökleri. Fiil kökü ve kökte sert/yumuşak ünsüz değişimi gerektirenler (`kitap`→`kitabı` gibi) alınmaz, çünkü kartlarda hal eki yok. Mevcut kökler tekrar edilmez.
 2. **Aday üretimi (script):** Her kök için 17 kartın 1–3'lü tüm sıralı birleşimleri üretilir; yalnızca fonolojik olarak geçerli olanlar kalır: ünlü uyumu (son ünlüye göre `lı/li/lu/lü`), `ç/c` seçimi (sert ünsüzden sonra `ç`), ardışık aynı aileden kart yok. Çıktı: `kok, ekler[], kelime` aday listesi. Script `tools/` altında, `shared/` dışında durur.
-3. **Eleme (insan + sözlük):** Adaylar TDK ile işaretlenir (bkz. 2). Yalnızca onaylananlar kayıt olur. Kök başına hedef 2–5 kelime.
+3. **Eleme (insan + sözlük):** Adaylar TDK ile işaretlenir (bkz. 2). Yalnızca onaylananlar kayıt olur. Kök başına **3 kelime** (kural korunuyor; bkz. "Kök başına kelime sayısı").
 4. **Eksik kartlar:** Yeni köklerin ihtiyacı varsa `cı`, `cü`, `çu` eklenir. Yeni bir türetme ailesi (ör. `-ce`, `-ımsı`) bu planın kapsamında değildir; ayrı karar.
 5. **Yazım:** Kayıtlar mevcut sırayı (kök kök, kısadan uzuna) korur. `app/assets/kelimeler.json` kopyası `shared/` ile aynı commit'te güncellenir.
 
@@ -45,12 +45,20 @@ Her partinin geçiş kriteri: `cd app && flutter analyze` 0 sorun, `flutter test
 ## 4. Riskler
 
 - **Eksik liste = haksız ret:** Kök başına geçerli türevler eksik bırakılırsa oyuncu doğru kelimeyi yazıp reddedilir. Önlem: aday üretimi 1–3'lü tüm birleşimleri kapsar, elenenler rapora yazılır.
-- **Denge:** Kök başına 1 kelime çok kolay, 6+ kelime 10 hamlede bitmez. Hedef 2–5. Aynı kökte yalnızca tek aile (hep `sız`) olmasın; çeşitlilik kontrolü rapora girer.
+- **Denge:** Kök başına 1 kelime çok kolay, çok fazla kelime 10 hamlede bitmez. Kural: 3. Aynı kökte yalnızca tek aile (hep `sız`) olmasın; çeşitlilik kontrolü rapora girer.
 - **Kart tekrarı:** Kart kümesi kelimelerden türediği için bir kökte çok fazla farklı ek, ekranda 8'den fazla kart yaratabilir. Mevcut UI testi sekiz kartı iki satırda gösteriyor; üst sınırı koyup ekranda doğrulamak gerekir.
 - **Aynı yüzey, farklı ek dizisi:** İki farklı kart dizisi aynı kelimeyi üretebilir (ör. `lık+çı` ve başka yol). `word` tekilliği testi bunu yakalar; anahtar (`KelimeAnahtari`) ek dizisine göre çalıştığı için tekilliği ek dizisi düzeyinde de denetle.
 - **Eş sesli/yanıltıcı türevler:** Anlamı bozulan (ör. başka bir kökle çakışan) kelimeler insan incelemesinde elenir.
 - **tr-TR:** Büyük `I`/`İ` ile yazılmış kayıt, dosya UTF-8 olmaması veya Windows'ta BOM/CRLF. Test `utf8` baytlarını doğrudan okur; yukarıdaki harf kümesi testi bunu yakalar.
 - **Köklerin tükenmesi:** 100 kök ve 10 hamlelik tur: kökler turda tekrar etmez, 100 kökün tamamını tüketmek pratikte olmaz; risk düşük.
+
+## Kök başına kelime sayısı
+
+Karar: kök başına **3 kelime** kuralı korunuyor. Bu bir teknik zorunluluk değil, veri düzenidir; 3'ten fazlasına geçmek teknik olarak mümkün. Koddan ve testlerden okunanlar:
+- Kök başına kelime sayısı koda gömülü değil: `KelimeTuru.kokToplamSayisi` (`kelime_turu.dart:54`) o kökün kayıtlarından hesaplanır. Seçim yalnızca "o köke ait en az bir kayıt" ister (`_kokSec`).
+- Testlerdeki "3" sayıları kendi örnek verilerini (`OrnekVeri`) sayar; ayrıca 1 kelimelik kökü doğrulayan test var (`kelime_turu_kok_gecisi_test.dart`, `kokToplamSayisi, 1`).
+- `docs/MVP.md` yalnızca "her kök için en az bir geçerli türetme" ister.
+- Sınır: Turda gösterilen kartlar kökün kelimelerindeki eklerin birleşimidir. Çok kelimeli kökte kart sayısı artar; arayüz testi 8 karta kadar iki satırı doğruluyor (`ana_ekran_test.dart`, "sekiz kart iki satıra dizilir"). 8'den fazla kartta ekrana sığma doğrulanmadı. **Kök başına 3'ten fazla kelimeye geçmeden önce** 8'den fazla kart için bir arayüz testi yazılmalı; şimdilik yazılmadı.
 
 ## Kararlar
 

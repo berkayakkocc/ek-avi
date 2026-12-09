@@ -38,14 +38,14 @@ Future<void> _hataBekle(Stream<List<int>> akis) =>
 
 void main() {
   // C# KelimeDeposuTests karşılıkları (1 + 1 + 8 vaka).
-  test('gerçek dosya: 20 kök, 17 kart, 60 kelime', () async {
+  test('gerçek dosya: en az 20 kök, 17 kart, 60 kelime', () async {
     final veri = await KelimeDeposu.yukle(
       File('assets/kelimeler.json').openRead(),
     );
 
-    expect(veri.roots, hasLength(20));
-    expect(veri.cards, hasLength(17));
-    expect(veri.words, hasLength(60));
+    expect(veri.roots.length, greaterThanOrEqualTo(20));
+    expect(veri.cards.length, greaterThanOrEqualTo(17));
+    expect(veri.words.length, greaterThanOrEqualTo(60));
     expect(
       veri.words.any(
         (k) =>

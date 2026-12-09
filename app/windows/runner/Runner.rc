@@ -93,7 +93,7 @@ BEGIN
             VALUE "FileDescription", "Ek Avı" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "ek_avi" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.berkayakkoc. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Berkaycan Akkoç. All rights reserved." "\0"
             VALUE "OriginalFilename", "ek_avi.exe" "\0"
             VALUE "ProductName", "Ek Avı" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"

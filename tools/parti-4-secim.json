@@ -1,0 +1,23 @@
+{
+  "kalıp": ["kalıpçı", "kalıplı", "kalıpsız"],
+  "değer": ["değerli", "değersiz", "değerlilik"],
+  "uyum": ["uyumlu", "uyumsuz", "uyumsuzluk"],
+  "peynir": ["peynirci", "peynirli", "peynirsiz"],
+  "düzen": ["düzenli", "düzensiz", "düzenlilik"],
+  "başarı": ["başarılı", "başarısız", "başarısızlık"],
+  "sepet": ["sepetçi", "sepetli", "sepetsiz"],
+  "bilinç": ["bilinçli", "bilinçsiz", "bilinçlilik"],
+  "saygı": ["saygılı", "saygısız", "saygısızlık"],
+  "boru": ["borucu", "borulu", "borusuz"],
+  "inanç": ["inançlı", "inançsız", "inançlılık"],
+  "anlayış": ["anlayışlı", "anlayışsız", "anlayışsızlık"],
+  "yemek": ["yemekçi", "yemekli", "yemeksiz"],
+  "yarar": ["yararlı", "yararsız", "yararlılık"],
+  "deneyim": ["deneyimli", "deneyimsiz", "deneyimsizlik"],
+  "tuzak": ["tuzaklı", "tuzaksız", "tuzakçı"],
+  "özen": ["özenli", "özensiz", "özenlilik"],
+  "duygu": ["duygulu", "duygusuz", "duygusuzluk"],
+  "izin": ["izinli", "izinsiz", "izinlilik"],
+  "görev": ["görevli", "görevsiz", "görevlilik"],
+  "ün": ["ünlü", "ünsüz", "ünlülük"]
+}

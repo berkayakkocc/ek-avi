@@ -1,0 +1,196 @@
+{
+ "kalıp": [
+  "kalıpçı",
+  "kalıplı",
+  "kalıpsız"
+ ],
+ "değer": [
+  "değerli",
+  "değersiz",
+  "değerlilik"
+ ],
+ "kutu": [
+  "kutucu",
+  "kutulu",
+  "kutusuz"
+ ],
+ "uyum": [
+  "uyumlu",
+  "uyumsuz",
+  "uyumsuzluk"
+ ],
+ "peynir": [
+  "peynirci",
+  "peynirli",
+  "peynirsiz",
+  "peynircilik"
+ ],
+ "başarı": [
+  "başarılı",
+  "başarısız",
+  "başarısızlık"
+ ],
+ "sepet": [
+  "sepetçi",
+  "sepetli",
+  "sepetsiz"
+ ],
+ "saygı": [
+  "saygılı",
+  "saygısız",
+  "saygısızlık"
+ ],
+ "deri": [
+  "derici",
+  "derili",
+  "derisiz"
+ ],
+ "düzen": [
+  "düzenli",
+  "düzensiz",
+  "düzenlilik"
+ ],
+ "iğne": [
+  "iğneci",
+  "iğneli",
+  "iğnesiz"
+ ],
+ "bilinç": [
+  "bilinçli",
+  "bilinçsiz",
+  "bilinçlilik"
+ ],
+ "boru": [
+  "borucu",
+  "borulu",
+  "borusuz"
+ ],
+ "inanç": [
+  "inançlı",
+  "inançsız",
+  "inançlılık"
+ ],
+ "yemek": [
+  "yemekçi",
+  "yemekli",
+  "yemeksiz",
+  "yemekçilik"
+ ],
+ "sorun": [
+  "sorunlu",
+  "sorunsuz"
+ ],
+ "inat": [
+  "inatçı",
+  "inatçılık",
+  "inatlı"
+ ],
+ "yarar": [
+  "yararlı",
+  "yararsız",
+  "yararlılık"
+ ],
+ "tuzak": [
+  "tuzaklı",
+  "tuzaksız",
+  "tuzakçı"
+ ],
+ "anlayış": [
+  "anlayışlı",
+  "anlayışsız",
+  "anlayışsızlık"
+ ],
+ "doku": [
+  "dokulu",
+  "dokusuz",
+  "dokucu"
+ ],
+ "özen": [
+  "özenli",
+  "özensiz",
+  "özenlilik"
+ ],
+ "yaprak": [
+  "yapraklı",
+  "yapraksız",
+  "yaprakçı"
+ ],
+ "izin": [
+  "izinli",
+  "izinsiz",
+  "izinlilik"
+ ],
+ "börek": [
+  "börekçi",
+  "börekçilik",
+  "börekli"
+ ],
+ "görev": [
+  "görevli",
+  "görevsiz",
+  "görevlilik"
+ ],
+ "deneyim": [
+  "deneyimli",
+  "deneyimsiz",
+  "deneyimsizlik"
+ ],
+ "yetki": [
+  "yetkili",
+  "yetkisiz"
+ ],
+ "tutku": [
+  "tutkulu",
+  "tutkusuz"
+ ],
+ "ün": [
+  "ünlü",
+  "ünsüz",
+  "ünlülük"
+ ],
+ "gelir": [
+  "gelirli",
+  "gelirsiz"
+ ],
+ "benek": [
+  "benekli",
+  "beneksiz"
+ ],
+ "çaba": [
+  "çabalı",
+  "çabasız"
+ ],
+ "kıvanç": [
+  "kıvançlı",
+  "kıvançsız"
+ ],
+ "ödül": [
+  "ödüllü",
+  "ödülsüz"
+ ],
+ "duygu": [
+  "duygulu",
+  "duygusuz",
+  "duygusuzluk"
+ ],
+ "düşünce": [
+  "düşünceli",
+  "düşüncesiz",
+  "düşüncesizlik"
+ ],
+ "tutum": [
+  "tutumlu",
+  "tutumsuz",
+  "tutumluluk"
+ ],
+ "istek": [
+  "istekli",
+  "isteksiz",
+  "isteklilik"
+ ],
+ "ilişki": [
+  "ilişkili",
+  "ilişkisiz",
+  "ilişkisizlik"
+ ]
+}

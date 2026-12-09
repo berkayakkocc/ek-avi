@@ -1985,5 +1985,684 @@
    "paslılık"
   ],
   "grup": "parti-3"
+ },
+ "kalıpçı": {
+  "sonuc": "bulundu",
+  "madde": [
+   "kalıpçı"
+  ],
+  "grup": "parti-4"
+ },
+ "kalıplı": {
+  "sonuc": "bulundu",
+  "madde": [
+   "kalıplı"
+  ],
+  "grup": "parti-4"
+ },
+ "kalıpsız": {
+  "sonuc": "bulundu",
+  "madde": [
+   "kalıpsız"
+  ],
+  "grup": "parti-4"
+ },
+ "değerli": {
+  "sonuc": "bulundu",
+  "madde": [
+   "değerli"
+  ],
+  "grup": "parti-4"
+ },
+ "değersiz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "değersiz"
+  ],
+  "grup": "parti-4"
+ },
+ "değerlilik": {
+  "sonuc": "bulundu",
+  "madde": [
+   "değerlilik"
+  ],
+  "grup": "parti-4"
+ },
+ "kutucu": {
+  "sonuc": "bulundu",
+  "madde": [
+   "kutucu"
+  ],
+  "grup": "parti-4"
+ },
+ "kutulu": {
+  "sonuc": "bulundu",
+  "madde": [
+   "kutulu"
+  ],
+  "grup": "parti-4"
+ },
+ "kutusuz": {
+  "sonuc": "bulunamadı",
+  "madde": [],
+  "grup": "parti-4"
+ },
+ "uyumlu": {
+  "sonuc": "bulundu",
+  "madde": [
+   "uyumlu"
+  ],
+  "grup": "parti-4"
+ },
+ "uyumsuz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "uyumsuz"
+  ],
+  "grup": "parti-4"
+ },
+ "uyumsuzluk": {
+  "sonuc": "bulundu",
+  "madde": [
+   "uyumsuzluk"
+  ],
+  "grup": "parti-4"
+ },
+ "peynirci": {
+  "sonuc": "bulundu",
+  "madde": [
+   "peynirci"
+  ],
+  "grup": "parti-4"
+ },
+ "peynirli": {
+  "sonuc": "bulundu",
+  "madde": [
+   "peynirli"
+  ],
+  "grup": "parti-4"
+ },
+ "peynirsiz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "peynirsiz"
+  ],
+  "grup": "parti-4"
+ },
+ "başarılı": {
+  "sonuc": "bulundu",
+  "madde": [
+   "başarılı"
+  ],
+  "grup": "parti-4"
+ },
+ "başarısız": {
+  "sonuc": "bulundu",
+  "madde": [
+   "başarısız"
+  ],
+  "grup": "parti-4"
+ },
+ "başarısızlık": {
+  "sonuc": "bulundu",
+  "madde": [
+   "başarısızlık"
+  ],
+  "grup": "parti-4"
+ },
+ "sepetçi": {
+  "sonuc": "bulundu",
+  "madde": [
+   "sepetçi"
+  ],
+  "grup": "parti-4"
+ },
+ "sepetli": {
+  "sonuc": "bulundu",
+  "madde": [
+   "sepetli"
+  ],
+  "grup": "parti-4"
+ },
+ "sepetsiz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "sepetsiz"
+  ],
+  "grup": "parti-4"
+ },
+ "saygılı": {
+  "sonuc": "bulundu",
+  "madde": [
+   "saygılı"
+  ],
+  "grup": "parti-4"
+ },
+ "saygısız": {
+  "sonuc": "bulundu",
+  "madde": [
+   "saygısız"
+  ],
+  "grup": "parti-4"
+ },
+ "saygısızlık": {
+  "sonuc": "bulundu",
+  "madde": [
+   "saygısızlık"
+  ],
+  "grup": "parti-4"
+ },
+ "derici": {
+  "sonuc": "bulundu",
+  "madde": [
+   "derici"
+  ],
+  "grup": "parti-4"
+ },
+ "derili": {
+  "sonuc": "bulundu",
+  "madde": [
+   "derili"
+  ],
+  "grup": "parti-4"
+ },
+ "derisiz": {
+  "sonuc": "bulunamadı",
+  "madde": [],
+  "grup": "parti-4"
+ },
+ "düzenli": {
+  "sonuc": "bulundu",
+  "madde": [
+   "düzenli"
+  ],
+  "grup": "parti-4"
+ },
+ "düzensiz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "düzensiz"
+  ],
+  "grup": "parti-4"
+ },
+ "düzenlilik": {
+  "sonuc": "bulundu",
+  "madde": [
+   "düzenlilik"
+  ],
+  "grup": "parti-4"
+ },
+ "iğneci": {
+  "sonuc": "bulundu",
+  "madde": [
+   "iğneci"
+  ],
+  "grup": "parti-4"
+ },
+ "iğneli": {
+  "sonuc": "bulundu",
+  "madde": [
+   "iğneli"
+  ],
+  "grup": "parti-4"
+ },
+ "iğnesiz": {
+  "sonuc": "bulunamadı",
+  "madde": [],
+  "grup": "parti-4"
+ },
+ "bilinçli": {
+  "sonuc": "bulundu",
+  "madde": [
+   "bilinçli"
+  ],
+  "grup": "parti-4"
+ },
+ "bilinçsiz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "bilinçsiz"
+  ],
+  "grup": "parti-4"
+ },
+ "bilinçlilik": {
+  "sonuc": "bulundu",
+  "madde": [
+   "bilinçlilik"
+  ],
+  "grup": "parti-4"
+ },
+ "borucu": {
+  "sonuc": "bulundu",
+  "madde": [
+   "borucu"
+  ],
+  "grup": "parti-4"
+ },
+ "borulu": {
+  "sonuc": "bulundu",
+  "madde": [
+   "borulu"
+  ],
+  "grup": "parti-4"
+ },
+ "borusuz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "borusuz"
+  ],
+  "grup": "parti-4"
+ },
+ "inançlı": {
+  "sonuc": "bulundu",
+  "madde": [
+   "inançlı"
+  ],
+  "grup": "parti-4"
+ },
+ "inançsız": {
+  "sonuc": "bulundu",
+  "madde": [
+   "inançsız"
+  ],
+  "grup": "parti-4"
+ },
+ "inançlılık": {
+  "sonuc": "bulundu",
+  "madde": [
+   "inançlılık"
+  ],
+  "grup": "parti-4"
+ },
+ "yemekçi": {
+  "sonuc": "bulundu",
+  "madde": [
+   "yemekçi"
+  ],
+  "grup": "parti-4"
+ },
+ "yemekli": {
+  "sonuc": "bulundu",
+  "madde": [
+   "yemekli"
+  ],
+  "grup": "parti-4"
+ },
+ "yemeksiz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "yemeksiz"
+  ],
+  "grup": "parti-4"
+ },
+ "sorunlu": {
+  "sonuc": "bulundu",
+  "madde": [
+   "sorunlu"
+  ],
+  "grup": "parti-4"
+ },
+ "sorunsuz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "sorunsuz"
+  ],
+  "grup": "parti-4"
+ },
+ "inatçı": {
+  "sonuc": "bulundu",
+  "madde": [
+   "inatçı"
+  ],
+  "grup": "parti-4"
+ },
+ "inatçılık": {
+  "sonuc": "bulundu",
+  "madde": [
+   "inatçılık"
+  ],
+  "grup": "parti-4"
+ },
+ "inatlı": {
+  "sonuc": "bulunamadı",
+  "madde": [],
+  "grup": "parti-4"
+ },
+ "yararlı": {
+  "sonuc": "bulundu",
+  "madde": [
+   "yararlı"
+  ],
+  "grup": "parti-4"
+ },
+ "yararsız": {
+  "sonuc": "bulundu",
+  "madde": [
+   "yararsız"
+  ],
+  "grup": "parti-4"
+ },
+ "yararlılık": {
+  "sonuc": "bulundu",
+  "madde": [
+   "yararlılık"
+  ],
+  "grup": "parti-4"
+ },
+ "tuzaklı": {
+  "sonuc": "bulundu",
+  "madde": [
+   "tuzaklı"
+  ],
+  "grup": "parti-4"
+ },
+ "tuzaksız": {
+  "sonuc": "bulundu",
+  "madde": [
+   "tuzaksız"
+  ],
+  "grup": "parti-4"
+ },
+ "tuzakçı": {
+  "sonuc": "bulundu",
+  "madde": [
+   "tuzakçı"
+  ],
+  "grup": "parti-4"
+ },
+ "anlayışlı": {
+  "sonuc": "bulundu",
+  "madde": [
+   "anlayışlı"
+  ],
+  "grup": "parti-4"
+ },
+ "anlayışsız": {
+  "sonuc": "bulundu",
+  "madde": [
+   "anlayışsız"
+  ],
+  "grup": "parti-4"
+ },
+ "anlayışsızlık": {
+  "sonuc": "bulundu",
+  "madde": [
+   "anlayışsızlık"
+  ],
+  "grup": "parti-4"
+ },
+ "dokulu": {
+  "sonuc": "bulundu",
+  "madde": [
+   "dokulu"
+  ],
+  "grup": "parti-4"
+ },
+ "dokusuz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "dokusuz"
+  ],
+  "grup": "parti-4"
+ },
+ "dokucu": {
+  "sonuc": "bulunamadı",
+  "madde": [],
+  "grup": "parti-4"
+ },
+ "özenli": {
+  "sonuc": "bulundu",
+  "madde": [
+   "özenli"
+  ],
+  "grup": "parti-4"
+ },
+ "özensiz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "özensiz"
+  ],
+  "grup": "parti-4"
+ },
+ "özenlilik": {
+  "sonuc": "bulundu",
+  "madde": [
+   "özenlilik"
+  ],
+  "grup": "parti-4"
+ },
+ "yapraklı": {
+  "sonuc": "bulundu",
+  "madde": [
+   "yapraklı",
+   "Yapraklı"
+  ],
+  "grup": "parti-4"
+ },
+ "yapraksız": {
+  "sonuc": "bulundu",
+  "madde": [
+   "yapraksız"
+  ],
+  "grup": "parti-4"
+ },
+ "yaprakçı": {
+  "sonuc": "bulunamadı",
+  "madde": [],
+  "grup": "parti-4"
+ },
+ "izinli": {
+  "sonuc": "bulundu",
+  "madde": [
+   "izinli"
+  ],
+  "grup": "parti-4"
+ },
+ "izinsiz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "izinsiz"
+  ],
+  "grup": "parti-4"
+ },
+ "izinlilik": {
+  "sonuc": "bulundu",
+  "madde": [
+   "izinlilik"
+  ],
+  "grup": "parti-4"
+ },
+ "börekçi": {
+  "sonuc": "bulundu",
+  "madde": [
+   "börekçi"
+  ],
+  "grup": "parti-4"
+ },
+ "börekçilik": {
+  "sonuc": "bulundu",
+  "madde": [
+   "börekçilik"
+  ],
+  "grup": "parti-4"
+ },
+ "börekli": {
+  "sonuc": "bulunamadı",
+  "madde": [],
+  "grup": "parti-4"
+ },
+ "görevli": {
+  "sonuc": "bulundu",
+  "madde": [
+   "görevli"
+  ],
+  "grup": "parti-4"
+ },
+ "görevsiz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "görevsiz"
+  ],
+  "grup": "parti-4"
+ },
+ "görevlilik": {
+  "sonuc": "bulundu",
+  "madde": [
+   "görevlilik"
+  ],
+  "grup": "parti-4"
+ },
+ "deneyimli": {
+  "sonuc": "bulundu",
+  "madde": [
+   "deneyimli"
+  ],
+  "grup": "parti-4"
+ },
+ "deneyimsiz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "deneyimsiz"
+  ],
+  "grup": "parti-4"
+ },
+ "deneyimsizlik": {
+  "sonuc": "bulundu",
+  "madde": [
+   "deneyimsizlik"
+  ],
+  "grup": "parti-4"
+ },
+ "yetkili": {
+  "sonuc": "bulundu",
+  "madde": [
+   "yetkili"
+  ],
+  "grup": "parti-4"
+ },
+ "yetkisiz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "yetkisiz"
+  ],
+  "grup": "parti-4"
+ },
+ "tutkulu": {
+  "sonuc": "bulundu",
+  "madde": [
+   "tutkulu"
+  ],
+  "grup": "parti-4"
+ },
+ "tutkusuz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "tutkusuz"
+  ],
+  "grup": "parti-4"
+ },
+ "ünlü": {
+  "sonuc": "bulundu",
+  "madde": [
+   "ünlü"
+  ],
+  "grup": "parti-4"
+ },
+ "ünsüz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "ünsüz"
+  ],
+  "grup": "parti-4"
+ },
+ "ünlülük": {
+  "sonuc": "bulundu",
+  "madde": [
+   "ünlülük"
+  ],
+  "grup": "parti-4"
+ },
+ "gelirli": {
+  "sonuc": "bulundu",
+  "madde": [
+   "gelirli"
+  ],
+  "grup": "parti-4"
+ },
+ "gelirsiz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "gelirsiz"
+  ],
+  "grup": "parti-4"
+ },
+ "benekli": {
+  "sonuc": "bulundu",
+  "madde": [
+   "benekli"
+  ],
+  "grup": "parti-4"
+ },
+ "beneksiz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "beneksiz"
+  ],
+  "grup": "parti-4"
+ },
+ "çabalı": {
+  "sonuc": "bulunamadı",
+  "madde": [],
+  "grup": "parti-4"
+ },
+ "çabasız": {
+  "sonuc": "bulundu",
+  "madde": [
+   "çabasız"
+  ],
+  "grup": "parti-4"
+ },
+ "kıvançlı": {
+  "sonuc": "bulundu",
+  "madde": [
+   "kıvançlı"
+  ],
+  "grup": "parti-4"
+ },
+ "kıvançsız": {
+  "sonuc": "bulunamadı",
+  "madde": [],
+  "grup": "parti-4"
+ },
+ "ödüllü": {
+  "sonuc": "bulunamadı",
+  "madde": [],
+  "grup": "parti-4"
+ },
+ "ödülsüz": {
+  "sonuc": "bulunamadı",
+  "madde": [],
+  "grup": "parti-4"
+ },
+ "duygulu": {
+  "sonuc": "bulundu",
+  "madde": [
+   "duygulu"
+  ],
+  "grup": "parti-4"
+ },
+ "duygusuz": {
+  "sonuc": "bulundu",
+  "madde": [
+   "duygusuz"
+  ],
+  "grup": "parti-4"
+ },
+ "duygusuzluk": {
+  "sonuc": "bulundu",
+  "madde": [
+   "duygusuzluk"
+  ],
+  "grup": "parti-4"
  }
 }

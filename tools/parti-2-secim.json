@@ -1,0 +1,22 @@
+{
+  "oyun": ["oyuncu", "oyunculuk", "oyunluk"],
+  "çift": ["çiftçi", "çiftçilik", "çiftlik"],
+  "demir": ["demirci", "demircilik", "demirli"],
+  "sanat": ["sanatçı", "sanatçılık", "sanatsız"],
+  "gemi": ["gemici", "gemicilik", "gemilik"],
+  "sebze": ["sebzeci", "sebzecilik", "sebzelik"],
+  "kalem": ["kalemli", "kalemsiz", "kalemlik"],
+  "bilim": ["bilimci", "bilimcilik", "bilimsiz"],
+  "toprak": ["toprakçı", "toprakçılık", "topraklı"],
+  "şehir": ["şehirci", "şehircilik", "şehirli"],
+  "zeytin": ["zeytinli", "zeytinsiz", "zeytincilik"],
+  "köy": ["köylü", "köylülük", "köylük"],
+  "sınır": ["sınırlı", "sınırsız", "sınırsızlık"],
+  "renk": ["renkli", "renksiz", "renksizlik"],
+  "ses": ["sesli", "sessiz", "sessizlik"],
+  "ayak": ["ayaklı", "ayaksız", "ayaklık"],
+  "mum": ["mumcu", "mumlu", "mumculuk"],
+  "kürk": ["kürkçü", "kürklü", "kürkçülük"],
+  "gümüş": ["gümüşçü", "gümüşlü", "gümüşsüz"],
+  "yağmur": ["yağmurlu", "yağmursuz", "yağmurluk"]
+}

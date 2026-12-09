@@ -90,7 +90,7 @@ def ekle(secim_yolu):
         if '"meyve"\n  ]' in metin else (metin, 0)
     if n != 1:
         # genel durum: roots kapanışından önceki son satırın sonuna ekle
-        metin, n = re.subn(r'(\n\s*"[^"\]]+")\n  \],\n  "cards"', lambda m: m.group(1) + ",\n    " + kok_json + '\n  ],\n  "cards"', metin, count=1)
+        metin, n = re.subn(r'("[^"\]]+")\n  \],\n  "cards"', lambda m: m.group(1) + ",\n    " + kok_json + '\n  ],\n  "cards"', metin, count=1)
         if n != 1:
             sys.exit("HATA: roots bloğu bulunamadı")
     kapanis = "\n  ]\n}"

@@ -9,13 +9,13 @@ public class KelimeDeposuTests
     private static MemoryStream Akis(string json) => new(Encoding.UTF8.GetBytes(json));
 
     [Fact]
-    public void Yukle_GercekDosya_EnAz39Kok17Kart117Kelime()
+    public void Yukle_GercekDosya_EnAz59Kok17Kart177Kelime()
     {
         using var dosya = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "kelimeler.json"));
         var veri = KelimeDeposu.Yukle(dosya);
-        Assert.True(veri.Roots.Count >= 39);
+        Assert.True(veri.Roots.Count >= 59);
         Assert.True(veri.Cards.Count >= 17);
-        Assert.True(veri.Words.Count >= 117);
+        Assert.True(veri.Words.Count >= 177);
         Assert.Contains(veri.Words, k => k.Word == "gözlükçü" && k.Root == "göz" && k.Affixes.SequenceEqual(new[] { "lük", "çü" }));
     }
 

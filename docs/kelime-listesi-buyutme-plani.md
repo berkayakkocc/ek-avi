@@ -1,10 +1,10 @@
 # Kelime listesi büyütme planı (TASLAK)
 
-**Durum:** Taslak, uygulanmadı. Başlangıç hedefi: 100 kök, 300 kelime (bkz. Kararlar). Şema: `shared/README.md`.
+**Durum:** Parti 1 ve Parti 2 tamamlandı (59 kök, 17 kart, 177 kelime). Kalan hedef: 59 kökten 100 köke (+41 kök, +123 kelime; Parti 3–4). Başlangıç hedefi: 100 kök, 300 kelime (bkz. Kararlar). Şema: `shared/README.md`.
 
 ## Mevcut durum (dosyadan okundu)
 
-- Başlangıçta 20 kök, 60 kelime, 17 kart (Parti 1 sonrası 39 kök, 117 kelime). Her kökte tam 3 kelime vardı; kelimeler 1 veya 2 ekli (3 ekli kelime yok).
+- Başlangıçta 20 kök, 60 kelime, 17 kart (Parti 1 sonrası 39 kök, 117 kelime; Parti 2 sonrası 59 kök, 177 kelime). Her kökte tam 3 kelime vardı; kelimeler 1 veya 2 ekli (3 ekli kelime yok).
 - Kartlar dört türetme ailesi: `lık/lik/luk/lük`, `lı/li/lu/lü`, `çı/çi/çü/cu/ci`, `sız/siz/suz/süz`. Eksik ünlü uyumu biçimleri: `cı`, `cü`, `çu`.
 - Bir turda gösterilen kartlar, o kökün kelimelerindeki eklerin birleşimidir (`kelime_turu.dart`, `_kokSec`). Yani kart kümesini ayrı bir liste değil, kelimeler belirler.
 - Listede olmayan 1–3 kartlık birleşim "geçersiz" sayılır. Oyuncu TDK'da var olan ama listede olmayan bir kelime kurarsa reddedilir.
@@ -38,7 +38,9 @@ Her parti: 20 kök (~60 kelime) → script adayları → TDK/insan eleme → `sh
 | Parti | Toplam kök | Toplam kelime (yaklaşık) |
 |---|---|---|
 | Başlangıç | 20 | 60 |
-| 1–4 | 100 | 300 |
+| 1 (tamamlandı; planlanan 20 kökün 19'u, `savaş` kullanıcı kararıyla çıkarıldı) | 39 | 117 |
+| 2 (tamamlandı) | 59 | 177 |
+| 3–4 (kalan, +41 kök) | 100 | 300 |
 
 Her partinin geçiş kriteri: `cd app && flutter analyze` 0 sorun, `flutter test` yeşil, kökten `dotnet test KelimeOyunu.sln` yeşil, çıktılar gösterilir. Parti ayrı commit olur; bir parti kırmızıysa sonraki başlamaz.
 

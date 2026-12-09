@@ -1,0 +1,191 @@
+{
+ "oyun": [
+  "oyunlu",
+  "oyuncu",
+  "oyunculuk",
+  "oyunsuz",
+  "oyunluk"
+ ],
+ "çift": [
+  "çiftli",
+  "çiftçi",
+  "çiftçilik",
+  "çiftlik",
+  "çiftsiz"
+ ],
+ "demir": [
+  "demirci",
+  "demircilik",
+  "demirli",
+  "demirsiz",
+  "demirlik"
+ ],
+ "sanat": [
+  "sanatçı",
+  "sanatçılık",
+  "sanatlı",
+  "sanatsız",
+  "sanatlık"
+ ],
+ "gemi": [
+  "gemici",
+  "gemicilik",
+  "gemili",
+  "gemisiz",
+  "gemilik"
+ ],
+ "sebze": [
+  "sebzeci",
+  "sebzecilik",
+  "sebzeli",
+  "sebzelik",
+  "sebzesiz"
+ ],
+ "temiz": [
+  "temizci",
+  "temizcilik",
+  "temizlik",
+  "temizli",
+  "temizsiz"
+ ],
+ "kalem": [
+  "kalemci",
+  "kalemcilik",
+  "kalemli",
+  "kalemsiz",
+  "kalemlik"
+ ],
+ "bilim": [
+  "bilimci",
+  "bilimcilik",
+  "bilimli",
+  "bilimsiz",
+  "bilimsizlik"
+ ],
+ "toprak": [
+  "toprakçı",
+  "toprakçılık",
+  "topraklı",
+  "topraksız",
+  "topraklık"
+ ],
+ "şehir": [
+  "şehirli",
+  "şehirlilik",
+  "şehirci",
+  "şehircilik",
+  "şehirsiz"
+ ],
+ "zeytin": [
+  "zeytinlik",
+  "zeytinli",
+  "zeytinsiz",
+  "zeytincilik"
+ ],
+ "köy": [
+  "köylü",
+  "köylülük",
+  "köysüz",
+  "köylük"
+ ],
+ "sınır": [
+  "sınırlı",
+  "sınırsız",
+  "sınırlılık",
+  "sınırsızlık",
+  "sınırlık"
+ ],
+ "renk": [
+  "renkli",
+  "renksiz",
+  "renklilik",
+  "renksizlik"
+ ],
+ "ses": [
+  "sesli",
+  "sessiz",
+  "sessizlik",
+  "seslilik"
+ ],
+ "ayak": [
+  "ayaklı",
+  "ayaksız",
+  "ayaklık"
+ ],
+ "süs": [
+  "süslü",
+  "süssüz",
+  "süslük"
+ ],
+ "hayat": [
+  "hayatlı",
+  "hayatsız"
+ ],
+ "kuyu": [
+  "kuyucu",
+  "kuyulu",
+  "kuyusuz",
+  "kuyuculuk"
+ ],
+ "mum": [
+  "mumcu",
+  "mumlu",
+  "mumsuz",
+  "mumculuk"
+ ],
+ "kağıt": [
+  "kağıtçı",
+  "kağıtlı",
+  "kağıtsız",
+  "kağıtçılık"
+ ],
+ "kürk": [
+  "kürkçü",
+  "kürklü",
+  "kürksüz",
+  "kürkçülük"
+ ],
+ "deniz": [
+  "denizci",
+  "denizcilik",
+  "denizli",
+  "denizsiz"
+ ],
+ "gümüş": [
+  "gümüşçü",
+  "gümüşlü",
+  "gümüşsüz"
+ ],
+ "yağmur": [
+  "yağmurlu",
+  "yağmursuz",
+  "yağmurluk"
+ ],
+ "bulut": [
+  "bulutlu",
+  "bulutsuz",
+  "bulutluk"
+ ],
+ "ışık": [
+  "ışıklı",
+  "ışıksız",
+  "ışıklık"
+ ],
+ "gölge": [
+  "gölgeli",
+  "gölgesiz",
+  "gölgelik",
+  "gölgecilik"
+ ],
+ "duman": [
+  "dumanlı",
+  "dumansız",
+  "dumanlık"
+ ],
+ "uyku": [
+  "uykulu",
+  "uykusuz",
+  "uykucu",
+  "uykuculuk"
+ ]
+}

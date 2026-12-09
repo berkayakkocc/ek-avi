@@ -2,7 +2,7 @@ import 'package:ek_avi/presentation/metinler/ui_metinleri.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('biçimli metinler MAUI ile aynıdır', () {
+  test('biçimli metinler beklenen çıktıyı verir', () {
     expect(UiMetinleri.puan(5), 'Puan 5');
     expect(UiMetinleri.kalan(3), 'Kalan 3');
     expect(UiMetinleri.turSkoru(12), 'Tur skoru: 12');

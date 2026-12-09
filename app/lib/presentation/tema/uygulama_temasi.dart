@@ -66,7 +66,7 @@ abstract final class Yazilar {
   static const TextStyle temizle = TextStyle(fontFamily: aile, fontSize: 16);
 }
 
-/// Uygulamanın teması ve düğme stilleri (MAUI `Styles.xaml` karşılığı).
+/// Uygulamanın teması ve düğme stilleri.
 abstract final class UygulamaTemasi {
   static final ThemeData tema = ThemeData(
     fontFamily: Yazilar.aile,

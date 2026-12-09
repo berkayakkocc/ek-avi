@@ -47,8 +47,8 @@ MAUI projesi (`api/KelimeOyunu/`) Aşama 10'da kaldırıldı; geri dönüş içi
 ### Aşama 3 — Ortak test vakaları (`shared/test-vakalari.json`)
 - **Amaç:** Kurallara dayalı test vakalarını JSON'a taşımak: geçerli kelimeler, 4 kart reddi, tur kuralları (10 hamle, puan, "zaten bulundu", yüksek skor), tr-TR normalizasyonu (`İ==i`, `I==ı`, `i!=ı`).
 - **Yapan:** backend-developer. C# testleri bu JSON'u okuyacak şekilde yeniden bağlanır.
-- **Bitti kriteri:** Aynı JSON'daki vakalar C# testlerinde geçer. Vaka dosyası şeması belgelenmiş.
-- **Risk:** JSON şeması C# ile Dart'ta farklı okunabilir. Şema tek bir yerde (`shared/test-vakalari.json`) tanımlanır.
+- **Bitti kriteri:** Aynı JSON'daki vakalar C# testlerinde geçer. Vaka dosyası şeması `shared/README.md` içinde belgelenmiş.
+- **Risk:** JSON şeması C# ile Dart'ta farklı okunabilir. Şema tek bir yerde (`shared/README.md`) tanımlanır.
 - **Flutter notu:** Dart'ta `dart:io` ile bu JSON okunur. Testler `app/` içinden çalıştığı için göreli yol `../shared` olur.
 
 ### Aşama 4 — Flutter iskeleti (`app/`)

@@ -9,7 +9,7 @@
 3. Geçerli kelime puan getirir. Geçersiz kelime puan getirmez ve oyuncuya bildirilir. Aynı kelime bir turda yalnızca bir kez sayılır.
 4. Tur hamle sınırlıdır: tur başına 10 hamle. Tur bitince toplam skor ve "yeni oyun" seçeneği gösterilir.
 5. Tüm veri uygulamayla birlikte paketlenir. İnternet ve hesap gerekmez.
-6. Tek kod tabanıyla (.NET MAUI) Windows ve Android'de çalışır. Arayüz Türkçedir ve Türkçe karakterleri (ç, ğ, ı, ö, ş, ü, İ) doğru işler.
+6. Tek kod tabanıyla (Flutter) Windows ve Android'de çalışır. Arayüz Türkçedir ve Türkçe karakterleri (ç, ğ, ı, ö, ş, ü, İ) doğru işler.
 7. Kelime listesi koddan ayrı bir veri dosyasında tutulur ve kod değişmeden genişletilebilir.
 
 ## Kabul Kriterleri (testle doğrulanabilir)

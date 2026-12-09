@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/mesaj_rengi.dart';
 
-/// Renklerin tek kaynağı; adlar MAUI `Colors.xaml` anahtarlarının karşılığıdır.
+/// Renklerin tek kaynağı; renk değerleri yalnızca bu sınıfta tanımlanır.
 abstract final class Renkler {
   static const Color primary = Color(0xFF512BD4);
   static const Color tertiary = Color(0xFF2B0B98);

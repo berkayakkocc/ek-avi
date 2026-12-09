@@ -26,6 +26,16 @@ Kaynak: `docs/MVP.md` "Kabul Kriterleri" 1–8. Bu belge her kriteri karşılaya
 - **Yalnızca elle (kullanıcı beyanı):** 1.
 - **Otomatik + gerçek cihazda elle (kullanıcı beyanı):** 8.
 
+## Web (arkadaş beta test kanalı)
+
+Web v1 kapsamında değildir (`docs/MVP.md` "Web: arkadaş beta test kanalı"). Kriter 1'deki "uçak modunda" koşulu web için geçerli değildir; ilk açılış internet ister.
+
+| Konu | Kanıt | Boşluk / not |
+|---|---|---|
+| Rekor F5'ten sonra korunuyor, "Yeni oyun"da sıfırlanmıyor | **Tarayıcıda elle doğrulandı (kullanıcı beyanı, 9 Aralık 2026).** | Otomatik web testi yok. Testlerdeki "yeniden açılış" sahte `shared_preferences` deposuyla simüle edilir, gerçek tarayıcı yenilemesi değildir. |
+| Gizli pencerede çalışıyor | **Tarayıcıda elle doğrulandı (kullanıcı beyanı, 9 Aralık 2026).** | Otomatik test yok. |
+| Geniş ekranda 480 dp'lik ortalanmış sütun | **Tarayıcıda elle doğrulandı (kullanıcı beyanı, 9 Aralık 2026).** Ayrıca `presentation/ana_ekran_genis_test.dart` (1200 dp'de içerik 480 dp'yi aşmaz ve ortalanır; 360 dp'de değişmez; tur sonu paneli 240–320 dp). | Test VM'de ölçü doğrular, görünümü değil. |
+
 ## Çalıştırma kanıtı (9 Aralık 2026)
 
 - `cd app && flutter analyze` → "No issues found!"
@@ -33,6 +43,9 @@ Kaynak: `docs/MVP.md` "Kabul Kriterleri" 1–8. Bu belge her kriteri karşılaya
 - `dotnet test KelimeOyunu.sln` → Domain 70, Application 14, Infrastructure 13; hepsi başarılı, 0 başarısız (toplam 97).
 - `cd app && flutter build windows` → `build\windows\x64\runner\Release\ek_avi.exe` derlendi. Sürüm bilgisi: ProductName "Ek Avı", CompanyName "Berkaycan Akkoç".
 
+- `web-beta` branch'i, commit `4ff4c65` (geniş ekran düzeltmesi) sonrası: `flutter analyze` → "No issues found!"; `flutter test` → "+225: All tests passed!"; `dotnet test KelimeOyunu.sln` → 13 + 14 + 70, hepsi başarılı; `flutter build web` → `√ Built build\web`.
+
 ## Henüz yapılmayanlar
 
 - Elle kabulün (kriter 1 ve 8) hangi cihazlarda yapıldığı kayıtlı değil, yalnızca kullanıcı beyanı var.
+- Web elle kabulünün hangi tarayıcı ve sürümlerde yapıldığı kayıtlı değil, yalnızca kullanıcı beyanı var.

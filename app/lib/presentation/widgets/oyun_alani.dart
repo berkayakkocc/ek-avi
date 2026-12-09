@@ -12,6 +12,7 @@ import 'kelime_kutusu.dart';
 import 'kelime_satiri_gorunumu.dart';
 import 'kok_kutusu.dart';
 import 'mesaj_satiri.dart';
+import 'nasil_oynanir_bilgisi.dart';
 import 'onizleme_kutulari.dart';
 import 'skor_satiri.dart';
 
@@ -81,6 +82,33 @@ class OyunAlani extends StatelessWidget {
       final listeSigar =
           gerekli(dar: acikDar, bosluk: boslukSec(acikDar), liste: listeEnAz) <=
           kisit.maxHeight;
+
+      // Kural özeti en düşük öncelikli: yalnız, her şey (liste tüm satırlarıyla)
+      // açık ve geniş yerleşimde bile sığıyorsa görünür; yoksa hiç çizilmez ve
+      // yerleşim bunsuz hesaplanan haliyle kalır.
+      final bilgiMetni = vm.nasilOynanirMetni;
+      final bilgiYuksekligi = NasilOynanirBilgisi.yukseklik(
+        context,
+        bilgiMetni,
+        kisit.maxWidth,
+      );
+      final listeSatiri = vm.oncekiKoklerinKelimeleri.length;
+      final listeTamYuksekligi = vm.bulunanlarAcikMi && listeSigar
+          ? listeSatiri * listeEnAz + max(listeSatiri - 1, 0) * Olculer.bosluk4
+          : 0.0;
+      // Bilgiden önce bir bölüm arası boşluk girer; liste yokken araya Spacer
+      // de girdiği için ikinci bir boşluk daha doğar.
+      final bilgiBosluklari =
+          (vm.bulunanlarVar ? 1 : 2) * Olculer.bosluk8;
+      final bilgiGoster =
+          gerekli(
+                dar: false,
+                bosluk: Olculer.bosluk8,
+                liste: listeTamYuksekligi,
+              ) +
+              bilgiBosluklari +
+              bilgiYuksekligi <=
+          kisit.maxHeight;
       return SingleChildScrollView(
         child: SizedBox(
           height: max(
@@ -92,6 +120,7 @@ class OyunAlani extends StatelessWidget {
             bosluk: bosluk,
             satirYuksekligi: satirYuksekligi(dar),
             listeSigar: listeSigar,
+            bilgiMetni: bilgiGoster ? bilgiMetni : null,
           ),
         ),
       );
@@ -106,6 +135,7 @@ class OyunAlani extends StatelessWidget {
     required double bosluk,
     required double satirYuksekligi,
     required bool listeSigar,
+    required String? bilgiMetni,
   }) {
     final vm = viewModel;
     return Column(
@@ -164,7 +194,10 @@ class OyunAlani extends StatelessWidget {
               satirlar: vm.oncekiKoklerinKelimeleri,
               onDegistir: vm.bulunanlariDegistir,
             ),
-          ),
+          )
+        else if (bilgiMetni != null)
+          const Spacer(),
+        if (bilgiMetni != null) NasilOynanirBilgisi(metin: bilgiMetni),
       ],
     );
   }

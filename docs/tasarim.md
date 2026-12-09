@@ -30,6 +30,8 @@ Dikey bütçe (tek satır kart): bölümler 48 + 72 + 140 + 24 + 56 + 52 + 52 + 
 
 **Veri yüklenemezse:** oyun bölümleri çizilmez; hata mesajı ekranın ortasında, ortalı ve gerektiği kadar çok satırlı görünür (kısaltılmaz).
 
+**Nasıl oynanır bilgisi:** Oyun alanının en altında, 12 sp `BosYazi` renginde, ortalı, küçük bir kural özeti. Metin `UiMetinleri.nasilOynanir`'dadır ve sayıları (en fazla ek, hamle sınırı, en fazla ek puanı) `OyunKurallari`'ndan alır. İçerdiği kurallar koddaki davranışla birebirdir: kelimeye en fazla 3 ek; tur 10 hamle; doğru, geçersiz ya da tekrar her gönderim 1 hamle düşer; 4. kart eklenemez ve hamle düşmez; puan = ek sayısı + 1, geçersiz ve tekrar 0 puan (bu iddiaların her biri `ana_ekran_nasil_oynanir_test.dart`'ta davranışla sınanır). En düşük önceliktir: yalnız, liste tüm satırlarıyla ve bölüm araları 8 dp iken bile sığıyorsa görünür; sığmıyorsa hiç çizilmez ve yerleşim bunsuz haliyle aynı kalır. Bu yüzden küçük ekranda ve bulunan kelime çoğalınca kaybolur.
+
 **Bilgi satırı:** rekor kalıcı olarak kaydedilemeyecekse ekranın en üstünde 12 sp tek satır bilgi görünür; sığmazsa küçülür.
 
 ## Renkler

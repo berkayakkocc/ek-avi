@@ -40,6 +40,15 @@
 - Yalnızca en yüksek skor kalıcı saklanır. Ses, reklam, çevrimiçi sıralama ve iOS yoktur.
 - Ünlü uyumu ve ünsüz yumuşaması uygulanmaz. Yalnızca listedeki biçimler geçerlidir.
 
+## Web: arkadaş beta test kanalı
+
+Web (tarayıcı) sürümü v1 kapsamında değildir. Aynı Flutter kod tabanından (`flutter build web`) üretilir ve yalnızca arkadaşlarla deneme (beta) için bir test kanalıdır. v1'in hedefi Windows ve Android olarak kalır.
+
+- **İlk açılış internet ister.** Uygulama dosyaları ve kelime listesi ilk açılışta sunucudan iner. Bu yüzden gereksinim 5'teki "İnternet ve hesap gerekmez" cümlesi ve kabul kriteri 1'deki "uçak modunda" koşulu web için **geçerli değildir**.
+- **Rekor tarayıcıya ve adrese bağlıdır.** En yüksek skor tarayıcının kendi depolamasında tutulur. Başka tarayıcıda, başka cihazda veya başka bir adreste rekor sıfırdan başlar. Cihazlar arası rekor yoktur.
+- **Geniş ekran:** İçerik, pencere ne kadar geniş olursa olsun ortalanmış tek bir sütunda kalır (`docs/tasarim.md` "Geniş ekran").
+- Diğer tüm gereksinimler ve kabul kriterleri (kelime denetimi, hamle ve puan kuralları, Türkçe karakterler) web için de aynen geçerlidir.
+
 ## Kapsam Dışı
 
 Gerçek morfoloji motoru, çok oyunculu mod, çevrimiçi özellikler, hesap sistemi, iOS/macOS, mağaza yayını ve monetizasyon.

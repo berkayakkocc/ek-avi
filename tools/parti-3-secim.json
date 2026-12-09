@@ -1,0 +1,22 @@
+{
+  "taş": ["taşçı", "taşlı", "taşsız"],
+  "borç": ["borçlu", "borçsuz", "borçluluk"],
+  "çamur": ["çamurlu", "çamursuz", "çamurluk"],
+  "çöp": ["çöpçü", "çöplü", "çöpsüz"],
+  "yürek": ["yürekli", "yüreksiz", "yüreklilik"],
+  "yağ": ["yağlı", "yağsız", "yağlık"],
+  "diş": ["dişçi", "dişli", "dişsiz"],
+  "sevinç": ["sevinçli", "sevinçsiz", "sevinçlilik"],
+  "ışık": ["ışıklı", "ışıksız", "ışıklık"],
+  "bıçak": ["bıçakçı", "bıçaklı", "bıçaksız"],
+  "dert": ["dertli", "dertsiz", "dertlilik"],
+  "gölge": ["gölgeli", "gölgesiz", "gölgelik"],
+  "odun": ["oduncu", "odunlu", "odunsuz"],
+  "yer": ["yerli", "yersiz", "yerlilik"],
+  "acı": ["acılı", "acısız", "acılık"],
+  "ateş": ["ateşçi", "ateşli", "ateşsiz"],
+  "pas": ["paslı", "passız", "paslılık"],
+  "kaygı": ["kaygılı", "kaygısız", "kaygısızlık"],
+  "kum": ["kumlu", "kumluk", "kumcu"],
+  "uyku": ["uykulu", "uykusuz", "uykucu"]
+}

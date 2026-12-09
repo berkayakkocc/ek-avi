@@ -1,0 +1,205 @@
+{
+ "taş": [
+  "taşçı",
+  "taşlı",
+  "taşsız",
+  "taşlık",
+  "taşçılık"
+ ],
+ "çöp": [
+  "çöpçü",
+  "çöplü",
+  "çöpsüz",
+  "çöplük",
+  "çöpçülük"
+ ],
+ "diş": [
+  "dişçi",
+  "dişli",
+  "dişsiz",
+  "dişçilik"
+ ],
+ "bıçak": [
+  "bıçakçı",
+  "bıçaklı",
+  "bıçaksız"
+ ],
+ "kayık": [
+  "kayıkçı",
+  "kayıklı",
+  "kayıksız",
+  "kayıkçılık"
+ ],
+ "odun": [
+  "oduncu",
+  "odunlu",
+  "odunsuz",
+  "odunluk"
+ ],
+ "borç": [
+  "borçlu",
+  "borçsuz",
+  "borçluluk"
+ ],
+ "ateş": [
+  "ateşçi",
+  "ateşli",
+  "ateşsiz"
+ ],
+ "yürek": [
+  "yürekli",
+  "yüreksiz",
+  "yüreklilik"
+ ],
+ "kaygı": [
+  "kaygılı",
+  "kaygısız",
+  "kaygısızlık"
+ ],
+ "çamur": [
+  "çamurlu",
+  "çamursuz",
+  "çamurluk"
+ ],
+ "yaş": [
+  "yaşlı",
+  "yaşlılık",
+  "yaşsız"
+ ],
+ "sevinç": [
+  "sevinçli",
+  "sevinçsiz",
+  "sevinçlilik"
+ ],
+ "tüy": [
+  "tüylü",
+  "tüysüz",
+  "tüylük"
+ ],
+ "yağ": [
+  "yağlı",
+  "yağsız",
+  "yağlık"
+ ],
+ "dert": [
+  "dertli",
+  "dertsiz",
+  "dertlilik"
+ ],
+ "tel": [
+  "telli",
+  "telsiz",
+  "tellik"
+ ],
+ "yer": [
+  "yerli",
+  "yersiz",
+  "yerlilik"
+ ],
+ "gül": [
+  "güllü",
+  "güllük",
+  "gülsüz"
+ ],
+ "çam": [
+  "çamlı",
+  "çamlık",
+  "çamsız"
+ ],
+ "kum": [
+  "kumlu",
+  "kumluk",
+  "kumcu"
+ ],
+ "bulut": [
+  "bulutlu",
+  "bulutsuz",
+  "bulutluk"
+ ],
+ "ışık": [
+  "ışıklı",
+  "ışıksız",
+  "ışıklık"
+ ],
+ "gölge": [
+  "gölgeli",
+  "gölgesiz",
+  "gölgelik",
+  "gölgecilik"
+ ],
+ "duman": [
+  "dumanlı",
+  "dumansız",
+  "dumanlık"
+ ],
+ "uyku": [
+  "uykulu",
+  "uykusuz",
+  "uykucu",
+  "uykuculuk"
+ ],
+ "acı": [
+  "acılı",
+  "acısız",
+  "acılık"
+ ],
+ "öfke": [
+  "öfkeli",
+  "öfkesiz"
+ ],
+ "toz": [
+  "tozlu",
+  "tozsuz",
+  "tozluk"
+ ],
+ "kış": [
+  "kışlık",
+  "kışlı",
+  "kışsız"
+ ],
+ "yaz": [
+  "yazlık",
+  "yazlı",
+  "yazsız"
+ ],
+ "dağ": [
+  "dağlı",
+  "dağlık",
+  "dağsız"
+ ],
+ "orman": [
+  "ormanlı",
+  "ormansız",
+  "ormanlık"
+ ],
+ "kaş": [
+  "kaşlı",
+  "kaşsız",
+  "kaşlık"
+ ],
+ "saç": [
+  "saçlı",
+  "saçsız",
+  "saçlık"
+ ],
+ "sakal": [
+  "sakallı",
+  "sakalsız",
+  "sakallık"
+ ],
+ "pas": [
+  "paslı",
+  "passız",
+  "paslılık"
+ ],
+ "bel": [
+  "belli",
+  "belsiz",
+  "bellik"
+ ],
+ "kuyruk": [
+  "kuyruklu",
+  "kuyruksuz",
+  "kuyrukluk"
+ ]
+}

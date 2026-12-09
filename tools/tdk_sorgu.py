@@ -5,8 +5,9 @@ kok_of = {}
 words = []  # (kelime, grup)
 sec = None
 if md.endswith('.json'):  # {"kök": ["kelime", ...]} biçiminde aday dosyası
+    _m = re.search(r'parti-(\d+)', os.path.basename(md)); _grup = 'parti-' + _m.group(1) if _m else 'aday'
     for _kok, _kelimeler in json.load(open(md, encoding='utf-8')).items():
-        for _w in _kelimeler: words.append((_w, 'parti-2')); kok_of[_w] = _kok
+        for _w in _kelimeler: words.append((_w, _grup)); kok_of[_w] = _kok
 for l in ([] if md.endswith('.json') else open(md, encoding='utf-8')):
     if l.startswith('## Kelimeler'): sec = 'yeni'
     elif l.startswith('## Listeye alınmayan'): sec = 'atlanan'

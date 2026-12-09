@@ -3,7 +3,8 @@
     "göz", "kitap", "çocuk", "ev", "para", "kalp", "iş", "ağaç", "bahçe", "güç",
     "su", "tuz", "sabır", "hak", "yüz", "umut", "şeker", "çiçek", "gönül", "meyve",
     "tat", "dil", "güven", "huzur", "korku", "sevgi", "akıl", "emek", "yol", "bilgi", "anlam", "önem", "kural", "şans", "balık", "ekmek", "yetenek", "ilgi", "süt",
-    "oyun", "çift", "demir", "sanat", "gemi", "sebze", "kalem", "bilim", "toprak", "şehir", "zeytin", "köy", "sınır", "renk", "ses", "ayak", "mum", "kürk", "gümüş", "yağmur"
+    "oyun", "çift", "demir", "sanat", "gemi", "sebze", "kalem", "bilim", "toprak", "şehir", "zeytin", "köy", "sınır", "renk", "ses", "ayak", "mum", "kürk", "gümüş", "yağmur",
+    "taş", "borç", "çamur", "çöp", "yürek", "yağ", "diş", "sevinç", "ışık", "bıçak", "dert", "gölge", "odun", "yer", "acı", "ateş", "pas", "kaygı", "kum", "uyku"
   ],
   "cards": [
     "lık", "lik", "luk", "lük",
@@ -248,6 +249,86 @@
 
     { "word": "yağmurlu", "root": "yağmur", "affixes": ["lu"] },
     { "word": "yağmursuz", "root": "yağmur", "affixes": ["suz"] },
-    { "word": "yağmurluk", "root": "yağmur", "affixes": ["luk"] }
+    { "word": "yağmurluk", "root": "yağmur", "affixes": ["luk"] },
+
+    { "word": "taşçı", "root": "taş", "affixes": ["çı"] },
+    { "word": "taşlı", "root": "taş", "affixes": ["lı"] },
+    { "word": "taşsız", "root": "taş", "affixes": ["sız"] },
+
+    { "word": "borçlu", "root": "borç", "affixes": ["lu"] },
+    { "word": "borçsuz", "root": "borç", "affixes": ["suz"] },
+    { "word": "borçluluk", "root": "borç", "affixes": ["lu", "luk"] },
+
+    { "word": "çamurlu", "root": "çamur", "affixes": ["lu"] },
+    { "word": "çamursuz", "root": "çamur", "affixes": ["suz"] },
+    { "word": "çamurluk", "root": "çamur", "affixes": ["luk"] },
+
+    { "word": "çöpçü", "root": "çöp", "affixes": ["çü"] },
+    { "word": "çöplü", "root": "çöp", "affixes": ["lü"] },
+    { "word": "çöpsüz", "root": "çöp", "affixes": ["süz"] },
+
+    { "word": "yürekli", "root": "yürek", "affixes": ["li"] },
+    { "word": "yüreksiz", "root": "yürek", "affixes": ["siz"] },
+    { "word": "yüreklilik", "root": "yürek", "affixes": ["li", "lik"] },
+
+    { "word": "yağlı", "root": "yağ", "affixes": ["lı"] },
+    { "word": "yağsız", "root": "yağ", "affixes": ["sız"] },
+    { "word": "yağlık", "root": "yağ", "affixes": ["lık"] },
+
+    { "word": "dişçi", "root": "diş", "affixes": ["çi"] },
+    { "word": "dişli", "root": "diş", "affixes": ["li"] },
+    { "word": "dişsiz", "root": "diş", "affixes": ["siz"] },
+
+    { "word": "sevinçli", "root": "sevinç", "affixes": ["li"] },
+    { "word": "sevinçsiz", "root": "sevinç", "affixes": ["siz"] },
+    { "word": "sevinçlilik", "root": "sevinç", "affixes": ["li", "lik"] },
+
+    { "word": "ışıklı", "root": "ışık", "affixes": ["lı"] },
+    { "word": "ışıksız", "root": "ışık", "affixes": ["sız"] },
+    { "word": "ışıklık", "root": "ışık", "affixes": ["lık"] },
+
+    { "word": "bıçakçı", "root": "bıçak", "affixes": ["çı"] },
+    { "word": "bıçaklı", "root": "bıçak", "affixes": ["lı"] },
+    { "word": "bıçaksız", "root": "bıçak", "affixes": ["sız"] },
+
+    { "word": "dertli", "root": "dert", "affixes": ["li"] },
+    { "word": "dertsiz", "root": "dert", "affixes": ["siz"] },
+    { "word": "dertlilik", "root": "dert", "affixes": ["li", "lik"] },
+
+    { "word": "gölgeli", "root": "gölge", "affixes": ["li"] },
+    { "word": "gölgesiz", "root": "gölge", "affixes": ["siz"] },
+    { "word": "gölgelik", "root": "gölge", "affixes": ["lik"] },
+
+    { "word": "oduncu", "root": "odun", "affixes": ["cu"] },
+    { "word": "odunlu", "root": "odun", "affixes": ["lu"] },
+    { "word": "odunsuz", "root": "odun", "affixes": ["suz"] },
+
+    { "word": "yerli", "root": "yer", "affixes": ["li"] },
+    { "word": "yersiz", "root": "yer", "affixes": ["siz"] },
+    { "word": "yerlilik", "root": "yer", "affixes": ["li", "lik"] },
+
+    { "word": "acılı", "root": "acı", "affixes": ["lı"] },
+    { "word": "acısız", "root": "acı", "affixes": ["sız"] },
+    { "word": "acılık", "root": "acı", "affixes": ["lık"] },
+
+    { "word": "ateşçi", "root": "ateş", "affixes": ["çi"] },
+    { "word": "ateşli", "root": "ateş", "affixes": ["li"] },
+    { "word": "ateşsiz", "root": "ateş", "affixes": ["siz"] },
+
+    { "word": "paslı", "root": "pas", "affixes": ["lı"] },
+    { "word": "passız", "root": "pas", "affixes": ["sız"] },
+    { "word": "paslılık", "root": "pas", "affixes": ["lı", "lık"] },
+
+    { "word": "kaygılı", "root": "kaygı", "affixes": ["lı"] },
+    { "word": "kaygısız", "root": "kaygı", "affixes": ["sız"] },
+    { "word": "kaygısızlık", "root": "kaygı", "affixes": ["sız", "lık"] },
+
+    { "word": "kumlu", "root": "kum", "affixes": ["lu"] },
+    { "word": "kumluk", "root": "kum", "affixes": ["luk"] },
+    { "word": "kumcu", "root": "kum", "affixes": ["cu"] },
+
+    { "word": "uykulu", "root": "uyku", "affixes": ["lu"] },
+    { "word": "uykusuz", "root": "uyku", "affixes": ["suz"] },
+    { "word": "uykucu", "root": "uyku", "affixes": ["cu"] }
   ]
 }

@@ -94,6 +94,7 @@ MAUI projesi (`api/KelimeOyunu/`) Aşama 10'da kaldırıldı; geri dönüş içi
 - **Yapan:** Kullanıcı elle doğrular. flutter-developer kontrol listesini hazırlar.
 - **Bitti kriteri:** Kabul kriterlerinin tamamı işaretli. Tüm testler yeşil.
 - **Risk:** Windows ve Android'de davranış farkı (klavye, yazı tipi).
+- **Kabul eşlemesi:** [asama-9-kabul.md](asama-9-kabul.md) (kriter 1–8, test dosyası:satır, boşluk notları).
 
 ### Aşama 10 — MAUI kaldırma
 - **Amaç:** `api/KelimeOyunu/` altındaki MAUI projesi (`Views/`, `ViewModels/`, `Controls/`, `Platforms/`, `Resources/Styles/`, `Metinler/`, `Infrastructure/`) silinir. Sln'den çıkarılır.

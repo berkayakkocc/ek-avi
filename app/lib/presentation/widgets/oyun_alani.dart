@@ -12,8 +12,10 @@ import 'kelime_kutusu.dart';
 import 'kelime_satiri_gorunumu.dart';
 import 'kok_kutusu.dart';
 import 'mesaj_satiri.dart';
+import 'nasil_oynanir_diyalogu.dart';
 import 'onizleme_kutulari.dart';
 import 'skor_satiri.dart';
+import 'yardim_dugmesi.dart';
 
 /// Oyun bölümlerinin dikey yerleşimi. Yer azalırsa kelime satırları ve
 /// önizleme daralır; yine sığmazsa taşmak yerine kaydırılır.
@@ -88,6 +90,7 @@ class OyunAlani extends StatelessWidget {
             gerekli(dar: dar, bosluk: bosluk, liste: 0),
           ),
           child: _bolumler(
+            context,
             dar: dar,
             bosluk: bosluk,
             satirYuksekligi: satirYuksekligi(dar),
@@ -101,7 +104,8 @@ class OyunAlani extends StatelessWidget {
   static double _onizlemeYuksekligi(bool dar) =>
       dar ? Olculer.onizlemeDarYukseklik : Olculer.onizlemeYuksekligi;
 
-  Widget _bolumler({
+  Widget _bolumler(
+    BuildContext context, {
     required bool dar,
     required double bosluk,
     required double satirYuksekligi,
@@ -112,11 +116,25 @@ class OyunAlani extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: bosluk,
       children: [
-        SkorSatiri(
-          puan: vm.puanMetni,
-          kalan: vm.kalanMetni,
-          ilerleme: vm.kokIlerlemesi,
-          kalanUyari: vm.kalanHamleUyari,
+        Row(
+          spacing: Olculer.bosluk8,
+          children: [
+            Expanded(
+              child: SkorSatiri(
+                puan: vm.puanMetni,
+                kalan: vm.kalanMetni,
+                ilerleme: vm.kokIlerlemesi,
+                rekor: vm.rekorMetni,
+                kalanUyari: vm.kalanHamleUyari,
+              ),
+            ),
+            YardimDugmesi(
+              onBasildi: () => NasilOynanirDiyalogu.goster(
+                context,
+                vm.nasilOynanirMaddeleri,
+              ),
+            ),
+          ],
         ),
         KokKutusu(kok: vm.kok),
         Column(

@@ -88,6 +88,14 @@ class OyunViewModel extends ChangeNotifier {
 
   String get puanMetni => UiMetinleri.puan(_toplamSkor);
   String get kalanMetni => UiMetinleri.kalan(_kalanHamle);
+  String get rekorMetni => UiMetinleri.rekor(_yuksekSkor);
+
+  /// "Nasıl oynanır" maddeleri; kural sayıları [OyunKurallari]'ndan türetilir.
+  List<String> get nasilOynanirMaddeleri => UiMetinleri.nasilOynanirMaddeleri(
+    enFazlaEk: OyunKurallari.enFazlaEkSayisi,
+    hamleSiniri: OyunKurallari.hamleSiniri,
+    enFazlaEkPuani: OyunKurallari.puanHesapla(OyunKurallari.enFazlaEkSayisi),
+  );
 
   /// Hamle azaldığında skor satırında uyarı rengi için true olur.
   bool get kalanHamleUyari => _hazir && _kalanHamle <= _uyariHamleEsigi;

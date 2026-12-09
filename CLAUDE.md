@@ -1,9 +1,9 @@
 # Ek Avı — proje kuralları
 
-Ek Avı: çevrimdışı oynanan Türkçe kelime oyunu (Windows + Android). Oyuncu bir kök kelimeye ek kartları ekleyerek kelime türetir. Yedek: MAUI sürümü `maui-v1` etiketinde.
+Ek Avı: çevrimdışı oynanan Türkçe kelime oyunu (Windows + Android; web yalnızca arkadaş beta test kanalı, v1 kapsamı değil). Oyuncu bir kök kelimeye ek kartları ekleyerek kelime türetir. Yedek: MAUI sürümü `maui-v1` etiketinde.
 
 ## Klasörler
-- `app/`: Flutter uygulaması. Katmanlar `lib/domain`, `lib/application`, `lib/infrastructure`, `lib/presentation`; state Provider + ChangeNotifier. Testler `app/test/` altında.
+- `app/`: Flutter uygulaması. Katmanlar `lib/domain`, `lib/application`, `lib/infrastructure`, `lib/presentation`; state Provider + ChangeNotifier. Testler `app/test/` altında. `app/web/`: web hedefinin dosyaları (`index.html`, `manifest.json`, ikonlar).
 - `api/`: C# `KelimeOyunu.Domain`, `.Application`, `.Infrastructure`, `.TestHelpers` ve `.Tests` projeleri. ASP.NET API Aşama 11'de, ayrı planla.
 - `shared/`: tek kaynak. `kelimeler.json` (kelime verisi), `test-vakalari.json` (ortak test vakaları).
 - `docs/`: `MVP.md` (gereksinimler, kararlar), `tasarim.md` (renk, ölçü, yerleşim), `flutter-gecis-plani.md` (aşamalar ve durum).
@@ -13,6 +13,7 @@ Ek Avı: çevrimdışı oynanan Türkçe kelime oyunu (Windows + Android). Oyunc
 - `cd app && flutter test` (testler `../shared` okuduğu için `app/` içinden çalışır)
 - Kökten: `dotnet test KelimeOyunu.sln`
 - Windows derlemesi: `cd app && flutter build windows`
+- Web derlemesi: `cd app && flutter build web` (çıktı `app/build/web`)
 
 ## Katman yönü
 - Dart: `domain` yalnızca Dart SDK'yı import eder (`dart:ui` ve `package:flutter` yok); `application` → `domain`; `infrastructure` → `application`/`domain`, `presentation`'a bağlanmaz; `presentation` `infrastructure`'ı import etmez, onu yalnızca `main.dart` (composition root) görür; `shared_preferences` ve `rootBundle` yalnızca `infrastructure`'da. `app/test/domain/bagimlilik_test.dart` bunu denetler.
@@ -22,7 +23,7 @@ Ek Avı: çevrimdışı oynanan Türkçe kelime oyunu (Windows + Android). Oyunc
 - Oyun sabitleri (hamle sınırı, en fazla ek, puan formülü) yalnızca `OyunKurallari`'nda.
 - Büyük/küçük harf dönüşümü yalnızca `TurkceMetin` içinde. Tek istisna: `app/lib/infrastructure/veri/kelime_deposu.dart`'taki JSON anahtar karşılaştırması.
 - Renkler yalnızca `app/lib/presentation/tema/renkler.dart`'ta; başka yerde `Color(0x...)` yok.
-- Kullanıcıya görünen metinler yalnızca `app/lib/presentation/metinler/ui_metinleri.dart`'ta.
+- Kullanıcıya görünen metinler yalnızca `app/lib/presentation/metinler/ui_metinleri.dart`'ta. Tek istisna: `app/web/index.html` ve `app/web/manifest.json`'daki başlık, ad ve açıklama metinleri (Dart'tan okunamaz; değişirse üçü elle eşit tutulur).
 - Değerler `docs/tasarim.md` ve bu dosyalarda durur; kopyalanmaz.
 
 ## Veri ve ortak vakalar

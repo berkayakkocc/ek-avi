@@ -16,7 +16,7 @@ Kullanılabilir yükseklik ~730 dp (durum çubuğu ve gezinme çubuğu hariç). 
 
 | # | Bölüm | Yükseklik | Kontroller ve içerik |
 |---|-------|-----------|----------------------|
-| 1 | Skor satırı | 48 | `Grid` 3 eşit `Star` sütun: "Puan 12", "Kalan 7", "Kök 2/3" (`ToplamSkor`, `KalanHamle`, `KokIlerlemesi`). "Kalan N" kalan hamle sayısıdır (10 hamlelik turda N/10 yazılmaz). Sütunlar ortalı, 16 sp, `Metin` rengi, arka plan `Surface` renginde `Border` (RoundRectangle 12). Kalan 3 ve altına inince metin `Warn` renginde. |
+| 1 | Skor satırı | 48 | 4 eşit sütun: "Puan 12", "Kalan 7", "Kök 2/3", "Rekor 25" (`ToplamSkor`, `KalanHamle`, `KokIlerlemesi`, `YuksekSkor`). "Kalan N" kalan hamle sayısıdır (10 hamlelik turda N/10 yazılmaz). "Rekor" kayıtlı en yüksek skordur; tur sürerken değişmez, tur sonunda yeni skor rekoru geçtiyse güncellenir. Her hücrede metin sığmazsa küçülür (taşmaz), hücre içi yatay boşluk 4 dp. Çubuğun sağında 8 dp boşlukla, çubukla aynı yükseklikte "Nasıl oynanır" düğmesi durur (aşağıda); 4 sütun kalan genişliği paylaşır. Sütunlar ortalı, 16 sp, `Metin` rengi, arka plan `Surface` renginde `Border` (RoundRectangle 12). Kalan 3 ve altına inince metin `Warn` renginde. |
 | 2 | Kök kutusu | en az 72 | `Border` (RoundRectangle 16), `Primary` dolgu, ortada `Label` `Kok` 32 sp Bold beyaz. Tüm genişlik. Kökün tek büyük yazıldığı yer. Büyütülmüş yazıda kutu uzar; sığmayan uzun kök küçülür. |
 | 3 | Bu kökün kelimeleri | Auto, 3 x 44 + 2 x 4 = 140 | `VerticalStackLayout` (Spacing 4). Önce `BulunanKelimeler`, sonra `KalanKelimeYerTutuculari`. Satır = ek kutuları + yanında "(N ekli)" ya da bulundu metni. Satıra sığmayan uzun kelime kesilmez, satır bütün olarak küçülür. Bu bölümde satırdaki kök kutusu gizlenir (kök bölüm 2'de görünüyor); ek kutuları soldan başlar. |
 | 4 | Mesaj | en az 24 | Tek `Label`, `Mesaj`, 14 sp. Normal yazı boyutunda tek satır, sığmazsa sonu "…" ile kısalır. Sistem yazısı büyütülmüşse alt satıra sarılır ve satır uzar (kısalmaz). Renk sonuca göre: geçerli kelime yeşil (`Bulundu`), geçersiz ve zaten bulundu kırmızı (`Warn`); varsayılan `Metin`. Boşken de yer ayırır. |
@@ -29,6 +29,8 @@ Kullanılabilir yükseklik ~730 dp (durum çubuğu ve gezinme çubuğu hariç). 
 Dikey bütçe (tek satır kart): bölümler 48 + 72 + 140 + 24 + 56 + 52 + 52 + 7 boşluk x 8 + kenar 8 (üst) + 16 (alt) = 524 dp. Bölüm 8 en az 24 başlık + 4 + 32 = 60 dp, toplam en az 584 dp. Artan yer listeye gider: 728 dp yükseklikte listeye 176 dp kalır (tam 5 satır). Kartlar iki satır olursa 60 dp daha gerekir.
 
 **Veri yüklenemezse:** oyun bölümleri çizilmez; hata mesajı ekranın ortasında, ortalı ve gerektiği kadar çok satırlı görünür (kısaltılmaz).
+
+**Nasıl oynanır (yardım düğmesi):** Skor çubuğunun hemen sağında, çubukla aynı yükseklikte (48 dp, `Olculer.yardimDugmesiBoyutu`) kare bir düğme; `Surface` zemin, köşe 12, içinde 24 dp yardım simgesi (`Metin` rengi). Simge metin değil, çünkü boş ek kutuları "?" metnini kullanır. Basınca bir diyalog açılır: başlık "Nasıl oynanır", gövde her kuralı ayrı madde ("•") olarak gösteren altı satır, altta "Kapat" düğmesi. Diyalog en çok `Olculer.icerikEnFazlaGenislik` (480 dp, içerik sütunuyla aynı) genişliğindedir ve geniş ekranda ortada açılır; en az 280 dp (`Olculer.diyalogEnAzGenislik`). Maddeler `UiMetinleri.nasilOynanirMaddeleri`'ndedir ve sayıları (en fazla ek, hamle sınırı, en fazla ek puanı) `OyunKurallari`'ndan alır. Maddeler sırasıyla: kelimeye en fazla 3 ek; tur 10 hamle; Gönder'e her basış 1 hamle düşer (doğru, geçersiz ya da tekrar); 4. kart eklenemez ve hamle düşmez; puan = ek sayısı + 1; geçersiz ve tekrar 0 puan. Hepsi koddaki davranışla birebirdir (bu iddiaların her biri `ana_ekran_nasil_oynanir_test.dart`'ta davranışla sınanır). Düğme oyun alanında yükseklik kullanmaz (skor çubuğuyla aynı satır), bu yüzden her ekran boyunda erişilebilir ve bulunanlar listesinin yerini yemez. Diyalog içeriği sığmazsa kendi içinde kayar; Kapat her zaman görünür.
 
 **Bilgi satırı:** rekor kalıcı olarak kaydedilemeyecekse ekranın en üstünde 12 sp tek satır bilgi görünür; sığmazsa küçülür.
 
@@ -100,6 +102,13 @@ Skor satırı, kök kutusu, ek kartları ve Gönder/Temizle küçültülmez. Mes
 3. Bölüm 8 listesine yine bir satır (32 dp) kalmıyorsa liste gizlenir ve yalnız kapalı başlık kalır.
 4. Bölüm araları 8 dp'den 4 dp'ye iner.
 5. Hâlâ sığmıyorsa (çok küçük ekran) oyun alanı kaydırılır.
+
+## Geniş ekran
+- **Azami genişlik:** Ana ekran içeriği (üst bilgi çubuğu, oyun alanı ve kenar boşlukları dahil) en çok 480 dp genişliğindedir ve pencerede yatayda ortalanır. Değer kodda `Olculer.icerikEnFazlaGenislik`'tir (`presentation/tema/olculer.dart`).
+- **Neden:** Tasarım 360 x 800 dp telefon içindir. Web tarayıcısında ve masaüstü penceresinde içerik tüm genişliğe yayılınca kök kutusu, Gönder düğmesi ve bilgi çubuğu aşırı genişliyor, kartlar ve boş yuvalar sola yapışık kalıyordu.
+- **Telefon:** 480 dp ve altında sınır etkisizdir; yerleşim değişmez.
+- **Yükseklik:** Yerleşim yüksekliğe göre hesaplanır ("Öncelik sırası"); genişlik sınırı bu hesabı etkilemez.
+- **Tur sonu paneli:** Sütunun dışındadır. Perde tüm gövdeyi örter, kart 240–320 dp aralığında ortada kalır (değişmedi).
 
 ## Kararlar
 1. **Ek kartı sayısı:** Mevcut veride bir köke düşen en fazla kart sayısı 4'tür (`bahçe`: li, siz, ci, lik); ızgara 4 sütunlu olduğu için tek satır görünür. Yerleşim 8 karta kadar 2 satırı destekler.

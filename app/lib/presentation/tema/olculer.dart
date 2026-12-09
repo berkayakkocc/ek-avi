@@ -8,6 +8,9 @@ abstract final class Olculer {
   static const double panelIcBosluk = 24;
 
   static const double skorYuksekligi = 48;
+  /// Skor çubuğunun yanındaki yardım düğmesi; çubukla aynı yükseklik, kare.
+  static const double yardimDugmesiBoyutu = skorYuksekligi;
+  static const double yardimSimgeBoyutu = 24;
   static const double kokYuksekligi = 72;
   static const double kelimeSatiriYuksekligi = 44;
   static const double kelimeSatiriDarYukseklik = 40;

@@ -109,7 +109,7 @@ MAUI projesi (`api/KelimeOyunu/`) Aşama 10'da kaldırıldı; geri dönüş içi
   - `app/web/` eklendi (`flutter create --platforms=web`), başlık ve açıklama "Ek Avı" yapıldı (commit `c814f41`).
   - Geniş ekranda içerik 480 dp'lik ortalanmış sütunda tutuldu; `Olculer.icerikEnFazlaGenislik`, `docs/tasarim.md` "Geniş ekran", `app/test/presentation/ana_ekran_genis_test.dart` (commit `4ff4c65`).
   - Skor satırına "Rekor" göstergesi eklendi (commit `448ecac`).
-  - Oyun alanının altına, kurallardan türetilen küçük "Nasıl oynanır" bilgisi eklendi; yer yoksa gizlenir (`docs/tasarim.md` "Nasıl oynanır bilgisi").
+  - Kurallardan türetilen "Nasıl oynanır" bilgisi, skor çubuğunun yanındaki yardım düğmesiyle açılan diyaloğa taşındı (`docs/tasarim.md` "Nasıl oynanır"). Önceki "altta görünür, yer yoksa gizlenir" sürümü (commit `bc4b624`) kaldırıldı: küçük ekranda ve liste doldukça kayboluyordu.
 - **Bitti kriteri:** `flutter analyze` 0 sorun, `flutter test` yeşil, `flutter build web` derleniyor, tarayıcıda elle kabul (`docs/asama-9-kabul.md` "Web"), code-reviewer APPROVE.
 - **Açık işler:**
   - `app/web/manifest.json`'daki Flutter şablon rengi (`#0175C2`) ve ikonlar uygulamanın gerçek renk ve ikonlarıyla değişmeli.

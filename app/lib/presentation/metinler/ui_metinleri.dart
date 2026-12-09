@@ -17,6 +17,8 @@ abstract final class UiMetinleri {
   static const String gonder = 'Gönder';
   static const String temizle = 'Temizle';
   static const String yeniOyun = 'Yeni oyun';
+  static const String nasilOynanirBasligi = 'Nasıl oynanır';
+  static const String kapat = 'Kapat';
   static const String rekorKaydedilemeyecek =
       'Rekor bu oturumda kaydedilemeyecek.';
 
@@ -38,7 +40,7 @@ abstract final class UiMetinleri {
     required int hamleSiniri,
     required int enFazlaEkPuani,
   }) =>
-      'Nasıl oynanır: Kökün sonuna en fazla $enFazlaEk ek kartı ekleyip '
+      'Kökün sonuna en fazla $enFazlaEk ek kartı ekleyip '
       "$gonder'e bas. Tur $hamleSiniri hamledir; doğru, geçersiz ya da tekrar, "
       'her gönderim 1 hamle düşer. ${enFazlaEk + 1}. kart eklenemez, hamle '
       'düşmez. Puan = ek sayısı + 1 ($enFazlaEk ekli kelime $enFazlaEkPuani '

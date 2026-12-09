@@ -1,0 +1,22 @@
+{
+  "tat": ["tatlı", "tatsız", "tatlılık"],
+  "dil": ["dilsiz", "dilci", "dilcilik"],
+  "güven": ["güvenli", "güvensiz", "güvenlik"],
+  "huzur": ["huzurlu", "huzursuz", "huzursuzluk"],
+  "korku": ["korkulu", "korkusuz", "korkusuzluk"],
+  "sevgi": ["sevgili", "sevgisiz", "sevgisizlik"],
+  "akıl": ["akıllı", "akılsız", "akıllılık"],
+  "emek": ["emekli", "emekçi", "emeklilik"],
+  "yol": ["yolcu", "yolculuk", "yolsuz"],
+  "bilgi": ["bilgili", "bilgisiz", "bilgisizlik"],
+  "anlam": ["anlamlı", "anlamsız", "anlamsızlık"],
+  "önem": ["önemli", "önemsiz", "önemsizlik"],
+  "kural": ["kurallı", "kuralsız", "kuralsızlık"],
+  "şans": ["şanslı", "şanssız", "şanssızlık"],
+  "savaş": ["savaşsız", "savaşçı", "savaşçılık"],
+  "balık": ["balıklı", "balıkçı", "balıkçılık"],
+  "ekmek": ["ekmeklik", "ekmekçi", "ekmekçilik"],
+  "yetenek": ["yetenekli", "yeteneksiz", "yeteneksizlik"],
+  "ilgi": ["ilgili", "ilgisiz", "ilgisizlik"],
+  "süt": ["sütlü", "sütçü", "sütçülük"]
+}

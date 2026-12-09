@@ -4,7 +4,7 @@
 
 ## Mevcut durum (dosyadan okundu)
 
-- Başlangıçta 20 kök, 60 kelime, 17 kart (Parti 1 sonrası 40 kök, 120 kelime). Her kökte tam 3 kelime vardı; kelimeler 1 veya 2 ekli (3 ekli kelime yok).
+- Başlangıçta 20 kök, 60 kelime, 17 kart (Parti 1 sonrası 39 kök, 117 kelime). Her kökte tam 3 kelime vardı; kelimeler 1 veya 2 ekli (3 ekli kelime yok).
 - Kartlar dört türetme ailesi: `lık/lik/luk/lük`, `lı/li/lu/lü`, `çı/çi/çü/cu/ci`, `sız/siz/suz/süz`. Eksik ünlü uyumu biçimleri: `cı`, `cü`, `çu`.
 - Bir turda gösterilen kartlar, o kökün kelimelerindeki eklerin birleşimidir (`kelime_turu.dart`, `_kokSec`). Yani kart kümesini ayrı bir liste değil, kelimeler belirler.
 - Listede olmayan 1–3 kartlık birleşim "geçersiz" sayılır. Oyuncu TDK'da var olan ama listede olmayan bir kelime kurarsa reddedilir.
@@ -41,6 +41,8 @@ Her parti: 20 kök (~60 kelime) → script adayları → TDK/insan eleme → `sh
 | 1–4 | 100 | 300 |
 
 Her partinin geçiş kriteri: `cd app && flutter analyze` 0 sorun, `flutter test` yeşil, kökten `dotnet test KelimeOyunu.sln` yeşil, çıktılar gösterilir. Parti ayrı commit olur; bir parti kırmızıysa sonraki başlamaz.
+
+Alt sınır kuralı: her parti sonunda `kelime_deposu_test.dart` ve `KelimeDeposuTests.cs` içindeki alt sınırlar (kök, kart, kelime) o commit'teki gerçek sayıya yükseltilir; hiçbir zaman düşürülmez. Sınırlar veri ile aynı commit'te güncellenir.
 
 ## 4. Riskler
 

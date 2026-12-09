@@ -24,6 +24,8 @@ abstract final class UiMetinleri {
 
   static String kalan(int hamle) => 'Kalan $hamle';
 
+  static String rekor(int skor) => 'Rekor $skor';
+
   static String turSkoru(int skor) => 'Tur skoru: $skor';
 
   static String yuksekSkor(int skor) => 'En yüksek skor: $skor';

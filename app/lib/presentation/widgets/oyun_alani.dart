@@ -116,6 +116,7 @@ class OyunAlani extends StatelessWidget {
           puan: vm.puanMetni,
           kalan: vm.kalanMetni,
           ilerleme: vm.kokIlerlemesi,
+          rekor: vm.rekorMetni,
           kalanUyari: vm.kalanHamleUyari,
         ),
         KokKutusu(kok: vm.kok),

@@ -40,7 +40,7 @@ Clean Architecture: `domain`, `application`, `infrastructure`, `presentation`. F
 - Windows derlemesi için Visual Studio'nun "Desktop development with C++" bileşeni
 
 ## Testler
-Dart ve C# testleri aynı ortak vaka dosyasını (`shared/test-vakalari.json`) çalıştırır; böylece harf dönüşümü, kelime denetimi ve puanlama için yazılan vakalarda iki dilin ayrışması yakalanır. Son çalıştırmada 253 Flutter ve 97 C# testi geçti.
+Dart ve C# testleri aynı ortak vaka dosyasını (`shared/test-vakalari.json`) çalıştırır; böylece harf dönüşümü, kelime denetimi ve puanlama için yazılan vakalarda iki dilin ayrışması yakalanır. Testler `flutter test` ve `dotnet test` ile çalışır:
 
 ```bash
 cd app

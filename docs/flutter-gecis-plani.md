@@ -1,6 +1,6 @@
 # Ek Avı — Flutter + .NET API geçiş planı
 
-**Durum:** Aşama 1–10 uygulandı. Web beta `web-beta` branch'inde sürüyor (aşağıda "Web beta"). Sıradaki: Aşama 11 (ayrı plan). Yedek: etiket `maui-v1`.
+**Durum:** Aşama 1–10 uygulandı. Web beta `master`'a birleştirildi (commit `4fe5fdb`, aşağıda "Web beta"). Sıradaki: Aşama 11 (ayrı plan). Yedek: etiket `maui-v1`.
 
 ## Hedef yapı
 
@@ -103,7 +103,7 @@ MAUI projesi (`api/KelimeOyunu/`) Aşama 10'da kaldırıldı; geri dönüş içi
 - **Bitti kriteri:** Aşama 9 bitti. `maui-v1` etiketi yedek olarak duruyor. `api/` ve `app/` derleniyor.
 - **Risk:** Geri alma için yalnızca `maui-v1` etiketi var. Kaldırma ayrı commit olur.
 
-### Web beta (v1 dışı, `web-beta` branch'i)
+### Web beta (v1 dışı, `master`'a birleştirildi)
 - **Amaç:** Oyunu tarayıcıda arkadaşlara denetletmek. v1 kapsamı değildir; yalnızca test kanalıdır (`docs/MVP.md` "Web: arkadaş beta test kanalı").
 - **Yapılanlar:**
   - `app/web/` eklendi (`flutter create --platforms=web`), başlık ve açıklama "Ek Avı" yapıldı (commit `c814f41`).
@@ -113,9 +113,8 @@ MAUI projesi (`api/KelimeOyunu/`) Aşama 10'da kaldırıldı; geri dönüş içi
 - **Bitti kriteri:** `flutter analyze` 0 sorun, `flutter test` yeşil, `flutter build web` derleniyor, tarayıcıda elle kabul (`docs/asama-9-kabul.md` "Web"), code-reviewer APPROVE.
 - **Açık işler:**
   - `app/web/manifest.json`'daki Flutter şablon rengi (`#0175C2`) ve ikonlar uygulamanın gerçek renk ve ikonlarıyla değişmeli.
-  - Barındırma yeri seçilmedi (ücretsiz, özel depodan yayın; erişim koruması kararı).
+  - Beta yayında; erişim koruması kararı kayıtlı değil.
   - `flutter test --platform chrome` desteklenmez: `dart:io` kullanan testler yalnızca VM'de koşar. Web için ayrı test stratejisi kararı verilmedi.
-  - `web-beta`, `master`'a birleştirilmedi.
 - **Risk:** Rekor tarayıcıya ve adrese bağlıdır; adres değişirse rekor sıfırlanır. İlk açılış internet ister.
 
 ### Aşama 11 — API (bu planın dışında, ayrı plan)
